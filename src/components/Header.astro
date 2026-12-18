@@ -27,11 +27,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <!-- This small script is the only JavaScript on the site. It runs in the visitor's browser. -->
 <script>
   const button = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  // Show a moon in light mode and a sun in dark mode, so the button says what it will switch to.
+  const showIcon = () => { if (button) button.textContent = root.dataset.theme === 'dark' ? '☀' : '☾'; };
+  showIcon();
   button?.addEventListener('click', () => {
-    const root = document.documentElement;
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     localStorage.setItem('theme', next); // remember the choice for next visit
+    showIcon();
   });
 </script>
 

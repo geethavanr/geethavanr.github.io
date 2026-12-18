@@ -2,6 +2,7 @@
 // index.astro — the home page. Its file name makes its address: src/pages/index.astro → "/"
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import Terminal from '../components/Terminal.astro';
 
 // Runs at build time: grab every note that isn't a draft, newest first, keep 4.
 const notes = (await getCollection('notes', ({ data }) => !data.draft))
@@ -24,6 +25,8 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft && d
       <a href="/about/">About me</a>
     </p>
   </section>
+
+  <Terminal />
 
   <h2>Latest notes</h2>
   <ul class="card-list">
