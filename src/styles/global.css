@@ -7,8 +7,9 @@
   --text: #1c1d1f;
   --muted: #5f6368;
   --border: #e4e4e0;
-  --accent: #1f6feb;
-  --accent-soft: #e8f0fe;
+  --accent: #5b4bdb;
+  --accent-2: #e8590c;
+  --accent-soft: #eeebfc;
   --radius: 12px;
   --max: 44rem;
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -23,8 +24,9 @@
   --text: #e8e8e6;
   --muted: #9a9ca1;
   --border: #2c2d31;
-  --accent: #6ea8ff;
-  --accent-soft: #1c2a40;
+  --accent: #9d8cff;
+  --accent-2: #ff9a5c;
+  --accent-soft: #25214a;
   color-scheme: dark;
 }
 
@@ -41,7 +43,10 @@ body {
 }
 
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--accent-soft); color: var(--text); }
+html { scroll-behavior: smooth; }
 
 .container { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 
@@ -49,7 +54,15 @@ main { padding: 3rem 0 4rem; min-height: 70vh; }
 
 h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
 h1 { font-size: 2.1rem; margin: 0 0 0.5rem; }
+/* Fun touch: the home greeting gets a colour sweep. Pure CSS, no extra load. */
+.hero h1 {
+  font-size: 2.8rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  width: fit-content;
+}
 h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; }
+h2::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.55rem; border-radius: 50%; background: var(--accent-2); vertical-align: 0.1em; }
 
 .muted { color: var(--muted); }
 .lede { font-size: 1.2rem; color: var(--muted); margin-top: 0; }
@@ -63,9 +76,10 @@ h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; }
   border-radius: var(--radius);
   padding: 1rem 1.15rem;
   color: inherit;
-  transition: border-color 0.15s, transform 0.15s;
+  border-left: 4px solid var(--accent);
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-.card:hover { border-color: var(--accent); transform: translateY(-1px); text-decoration: none; }
+.card:hover { border-color: var(--accent-2); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(91, 75, 219, 0.12); text-decoration: none; }
 .card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
 .card p { margin: 0; color: var(--muted); }
 
@@ -87,7 +101,12 @@ h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; }
 .prose table { border-collapse: collapse; width: 100%; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
 
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
 @media (max-width: 600px) {
   h1 { font-size: 1.75rem; }
+  .hero h1 { font-size: 2.2rem; }
   main { padding-top: 2rem; }
 }
