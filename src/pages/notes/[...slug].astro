@@ -1,0 +1,29 @@
+---
+// [...slug].astro — ONE file that makes a page for EVERY note.
+// The square brackets mean "fill this part of the address in for each note".
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+// Astro calls this at build time to learn which pages to make.
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note); // turns the Markdown into HTML
+const date = note.data.date.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout title={note.data.title} description={note.data.summary}>
+  <a href="/notes/" class="back">← All notes</a>
+  <h1>{note.data.title}</h1>
+  <p class="muted">{note.data.topic}{note.data.course && ` · ${note.data.course}`} · {date}</p>
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .back { display: inline-block; margin-bottom: 1rem; font-size: 0.95rem; }
+</style>

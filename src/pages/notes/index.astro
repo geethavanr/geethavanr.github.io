@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const notes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Group notes by their "topic" field: { "Digital logic": [note, note], ... }
+const byTopic = Object.groupBy(notes, (n) => n.data.topic);
+const topics = Object.keys(byTopic).sort();
+---
+
+<BaseLayout title="Notes" description="Computer engineering notes, written to be understood.">
+  <h1>Notes</h1>
+  <p class="lede">Course notes and explainers, written the way I'd explain them in a tutorial.</p>
+
+  {topics.map((topic) => (
+    <section>
+      <h2>{topic}</h2>
+      <ul class="card-list">
+        {byTopic[topic]!.map((note) => (
+          <li>
+            <a class="card" href={`/notes/${note.id}/`}>
+              <h3>{note.data.title}</h3>
+              <p>{note.data.summary}</p>
+              {note.data.course && <ul class="tags"><li class="tag">{note.data.course}</li></ul>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

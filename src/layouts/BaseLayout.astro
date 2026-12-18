@@ -1,0 +1,39 @@
+---
+// BaseLayout.astro — the frame every page sits inside.
+// A page passes in a title (and an optional description) as "props",
+// and its own content drops into the <slot /> below.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Computer engineering student at TMU. Projects, notes and how I work.' } = Astro.props;
+const fullTitle = title === 'Home' ? 'Geethavan Rajakumar' : `${title} · Geethavan Rajakumar`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Pick light or dark before the page paints, so it never flashes the wrong colour. -->
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved ?? (prefersDark ? 'dark' : 'light');
+    </script>
+  </head>
+  <body>
+    <Header />
+    <main class="container">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+// Shown until real projects exist. Delete this list once you've published a few.
+const placeholders = [
+  { title: 'Project coming soon', summary: 'Building this over the winter break. The write-up will cover the problem, what I tried, what broke and how I fixed it.' },
+  { title: 'Project coming soon', summary: 'Another one in progress. Check back in January.' },
+];
+---
+
+<BaseLayout title="Projects" description="Things I've built, and how I got there.">
+  <h1>Projects</h1>
+  <p class="lede">Each project is told as a short story: the problem, what I tried, what broke, and the fix.</p>
+
+  <ul class="card-list">
+    {projects.map((p) => (
+      <li>
+        <a class="card" href={`/projects/${p.id}/`}>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.summary}</p>
+          {p.data.tags.length > 0 && (
+            <ul class="tags">{p.data.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+          )}
+        </a>
+      </li>
+    ))}
+    {projects.length === 0 && placeholders.map((p) => (
+      <li>
+        <div class="card placeholder">
+          <h3>{p.title}</h3>
+          <p>{p.summary}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  .placeholder { border-style: dashed; }
+  .placeholder:hover { transform: none; border-color: var(--border); }
+</style>

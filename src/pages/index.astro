@@ -1,0 +1,61 @@
+---
+// index.astro — the home page. Its file name makes its address: src/pages/index.astro → "/"
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+// Runs at build time: grab every note that isn't a draft, newest first, keep 4.
+const notes = (await getCollection('notes', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured));
+---
+
+<BaseLayout title="Home">
+  <section class="hero">
+    <h1>Hi, I'm Geethavan.</h1>
+    <p class="lede">
+      I study computer engineering at Toronto Metropolitan University. This is where I keep my notes and the
+      things I build, so you can see how I think through a problem, not just the final answer.
+    </p>
+    <p class="links">
+      <a href="/notes/">Read my notes →</a>
+      <a href="https://github.com/geethavanr">GitHub</a>
+      <a href="/about/">About me</a>
+    </p>
+  </section>
+
+  <h2>Latest notes</h2>
+  <ul class="card-list">
+    {notes.map((note) => (
+      <li>
+        <a class="card" href={`/notes/${note.id}/`}>
+          <h3>{note.data.title}</h3>
+          <p>{note.data.summary}</p>
+          <ul class="tags"><li class="tag">{note.data.topic}</li></ul>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Things I've worked on</h2>
+  {projects.length > 0 ? (
+    <ul class="card-list">
+      {projects.map((p) => (
+        <li>
+          <a class="card" href={`/projects/${p.id}/`}>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="muted">New projects are on the way this winter. <a href="/projects/">See what's coming</a>.</p>
+  )}
+</BaseLayout>
+
+<style>
+  .hero { padding: 1.5rem 0 0.5rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-weight: 500; }
+</style>
