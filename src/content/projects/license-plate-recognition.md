@@ -31,3 +31,20 @@ We tested everything on 45 photos of Ontario plates that we took and labelled ou
 ## The fix
 
 We added a step that matches each reading to the official Ontario plate formats. Exact reads rose to 31.2%. We designed that step after looking at the errors on our test photos, so the result is probably a bit optimistic.
+
+## Photos
+
+![A tilted licence plate with its four corners marked](/projects/license-plate-recognition/corners.png)
+![The same plate after straightening with homography](/projects/license-plate-recognition/straightened.png)
+
+*Finding the corners, then straightening the plate.*
+
+![A plate with light motion blur](/projects/license-plate-recognition/blur-light.png)
+![A plate with heavy motion blur](/projects/license-plate-recognition/blur-heavy.png)
+
+*Part of the motion blur experiment.*
+
+## Code and report
+
+- [Read the full report (PDF)](/projects/license-plate-recognition/report.pdf)
+- [Code and project files (Google Drive)](https://drive.google.com/drive/folders/1Wp1VpQ097de_GRPTTFtwW7Vcg-CHStO-?usp=drive_link)
