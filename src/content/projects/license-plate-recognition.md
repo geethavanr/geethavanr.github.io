@@ -16,14 +16,18 @@ I saw a parking enforcement officer get out of his car and write down a licence 
 
 Photos of licence plates are often blurry, tilted or small. Ontario plates add their own trouble: a crown sits between the letters and numbers, and there is extra text printed around them.
 
-## What we tried
+## How we built it
 
-The pipeline has two stages: find the plate, then read it.
-
-- **Finding it:** we fine-tuned a YOLOv8n detector on a public dataset of 433 images, and compared it with a classical detector based on edges, thresholding and morphology.
-- **Reading it:** we straightened angled plates with homography, then read the characters with EasyOCR.
+1. **Finding the plate.** We took a small detection model (YOLOv8n) that already recognized everyday objects and trained it further on 368 public photos with the plates boxed, so it learned to spot plates. We also built a simpler detector from class techniques (edges, thresholding and morphology) to compare.
+2. **Straightening it.** For angled plates, we looked for the four corners and used homography to stretch the plate back to a front view. The corners were only found on 12 of 48 plates; the rest were read as they were.
+3. **Reading it.** An existing text reader, EasyOCR, read the letters and numbers.
+4. **Cleaning it up.** We checked each reading against the official Ontario plate formats, which fixed mistakes like the crown being read as a letter.
 
 We tested everything on 45 photos of Ontario plates that we took and labelled ourselves.
+
+## My part
+
+I worked on straightening the plates, reading the characters and the Ontario format correction. All three of us took and labelled the test photos.
 
 ## What broke
 
