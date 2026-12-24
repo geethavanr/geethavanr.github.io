@@ -1,0 +1,33 @@
+---
+title: "Reading Ontario licence plates"
+summary: "A computer vision course project: find the plate in a photo, straighten it and read it."
+tags: ["Computer vision", "YOLOv8", "OpenCV", "Python"]
+date: 2026-12-24
+featured: true
+---
+
+I built this with two teammates for an introductory computer vision course at TMU.
+
+## The problem
+
+Photos of licence plates are often blurry, tilted or small. Ontario plates add their own trouble: a crown sits between the letters and numbers, and there is extra text printed around them.
+
+## What we tried
+
+The pipeline has two stages: find the plate, then read it.
+
+- **Finding it:** we fine-tuned a YOLOv8n detector on a public dataset of 433 images, and compared it with a classical detector based on edges, thresholding and morphology.
+- **Reading it:** we straightened angled plates with homography, then read the characters with EasyOCR.
+
+We tested everything on 45 photos of Ontario plates that we took and labelled ourselves.
+
+## What broke
+
+- On our photos, the fine-tuned detector reached an F1 score of 0.60, against 0.10 for the classical one.
+- The detector still did much worse on our photos than on the public validation images (mAP@0.5 fell from 0.88 to 0.60).
+- Reading was the weakest part. Only 8.3% of plates were read exactly, mostly because the crown and plate frame were read as extra characters.
+- Adding 5 px of motion blur hurt reading far more than detection.
+
+## The fix
+
+We added a step that matches each reading to the official Ontario plate formats. Exact reads rose to 31.2%. We designed that step after looking at the errors on our test photos, so the result is probably a bit optimistic.
