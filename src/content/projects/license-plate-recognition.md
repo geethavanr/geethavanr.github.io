@@ -18,10 +18,12 @@ Photos of licence plates are often blurry, tilted or small. Ontario plates add t
 
 ## How we built it
 
-1. **Finding the plate.** We took a small detection model (YOLOv8n) that already recognized everyday objects and trained it further on 368 public photos with the plates boxed, so it learned to spot plates. We also built a simpler detector from class techniques (edges, thresholding and morphology) to compare.
-2. **Straightening it.** For angled plates, we looked for the four corners and used homography to stretch the plate back to a front view. The corners were only found on 12 of 48 plates; the rest were read as they were.
-3. **Reading it.** An existing text reader, EasyOCR, read the letters and numbers.
-4. **Cleaning it up.** We checked each reading against the official Ontario plate formats, which fixed mistakes like the crown being read as a letter.
+It works like an assembly line with four steps: find, straighten, read, clean up.
+
+1. **Find the plate.** We started with a small YOLOv8n model that already recognized everyday objects. We fed it 368 car photos along with a box drawn around each plate, so it had the right answers to check itself against. This is called fine-tuning. We held other photos back to check that it wasn't just memorizing. We also built a simpler detector from class techniques (edges, thresholding and morphology) to compare.
+2. **Straighten it.** A plate photographed at an angle looks squished. If we could find its four corners, a homography (a bit of math that maps those corners onto a flat rectangle) made it look like it was shot head-on. We only found the corners on 12 of 48 test plates, so the rest were read as they were.
+3. **Read it.** We handed the plate to EasyOCR, a ready-made text reader, which gives back the letters and numbers.
+4. **Clean it up.** Ontario plates follow set patterns, such as four letters then three numbers. We checked each reading against those patterns and fixed what didn't fit, like a letter sitting where a number should be, or the crown being read as an extra letter.
 
 We tested everything on 45 photos of Ontario plates that we took and labelled ourselves.
 
