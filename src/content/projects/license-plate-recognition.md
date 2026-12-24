@@ -29,7 +29,7 @@ We tested everything on 45 photos of Ontario plates that we took and labelled ou
 
 ## My part
 
-I worked on straightening the plates, reading the characters and the Ontario format correction. All three of us took and labelled the test photos.
+I worked on training the plate detector, straightening the plates, reading the characters and the Ontario format correction. All three of us took and labelled the test photos.
 
 ## What broke
 
