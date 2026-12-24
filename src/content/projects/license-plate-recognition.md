@@ -8,6 +8,10 @@ featured: true
 
 I built this with two teammates for an introductory computer vision course at TMU.
 
+## Where the idea came from
+
+I saw a parking enforcement officer get out of his car and write down a licence plate to issue a ticket. I thought it would be faster to automate that step with licence plate detection. I'm sure the technology already exists and is probably used all the time, but that moment was the inspiration for this project.
+
 ## The problem
 
 Photos of licence plates are often blurry, tilted or small. Ontario plates add their own trouble: a crown sits between the letters and numbers, and there is extra text printed around them.
