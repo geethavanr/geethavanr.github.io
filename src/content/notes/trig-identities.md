@@ -2,14 +2,14 @@
 title: "Trig identities: derive them on the spot"
 topic: "Introductory calculus"
 order: 2
-summary: "Memorize a small core, then derive the rest when you need it."
+summary: "Remember a few key formulas, then work out the rest when you need them."
 date: 2026-12-25
 draft: false
 ---
 
 **Read first:** [functions](/notes/functions-refresher/).
 
-Memorize a small core, then derive the rest when you need it.
+Remember a few key formulas, then work out the rest when you need them.
 
 ## Know these by heart
 
@@ -32,8 +32,8 @@ $$
 \end{aligned}
 $$
 
-- **Sine** pairs sin with cos, and keeps the sign. Subtraction inside means subtraction outside.
-- **Cosine** pairs cos with cos and sin with sin, and flips the sign. Addition inside means subtraction outside, and the reverse.
+- **Sine** mixes sin with cos, and keeps the sign. A minus inside the bracket means a minus outside.
+- **Cosine** pairs cos with cos and sin with sin, and flips the sign. A plus inside gives a minus outside, and a minus inside gives a plus.
 
 ## Derive: tan and cot identities
 
@@ -75,7 +75,7 @@ $$
 
 ### Power-reducing forms
 
-Rearrange those last two. These are handy when you need to integrate sin²x or cos²x.
+Move the terms around in those last two. This helps when you need to integrate sin²x or cos²x.
 
 $$
 \sin^2 x = \frac{1-\cos 2x}{2} \qquad \cos^2 x = \frac{1+\cos 2x}{2}
@@ -83,10 +83,10 @@ $$
 
 ## On any exam
 
-1. When the exam starts, write the Pythagorean identity and the sum and difference identities in the margin.
-2. Look at what the question has, and what form you want it in.
-3. Squares of tan, sec, cot or csc: divide the Pythagorean identity by cos²x or sin²x.
-4. A 2x inside the function: set A = B in a sum identity.
-5. Need only sin or only cos: substitute with the Pythagorean identity.
-6. A lone sin²x or cos²x to integrate: rearrange cos 2x.
-7. Check your result with an easy angle, such as x = 0 or 45°. A mismatch means a mistake, though a match alone is not proof.
+1. When the exam starts, write the Pythagorean identity and the sum and difference identities at the side of your page.
+2. Look at what the question gives you, and what you want to turn it into.
+3. See tan, sec, cot or csc squared? Divide the Pythagorean identity by cos²x or sin²x.
+4. See 2x inside? Set A = B in a sum formula.
+5. Want only sin or only cos? Use the Pythagorean identity to swap one for the other.
+6. Need to integrate sin²x or cos²x on its own? Rearrange the cos 2x formula.
+7. Test your answer with an easy angle, such as x = 0 or 45°. If the two sides differ, there is a mistake. If they match, it is a good sign but not proof.

@@ -7,7 +7,7 @@ date: 2026-12-25
 draft: false
 ---
 
-A **program** is a list of instructions for the computer. C is a small language that stays close to how the hardware works. 
+A **program** is a list of instructions for the computer. C is a small programming language that stays close to how the hardware works.
 
 **Read first:** [algorithms and problem solving](/notes/algorithms-and-problem-solving/).
 
@@ -22,10 +22,10 @@ int main(void) {
 }
 ```
 
-- `#include <stdio.h>` brings in the standard input and output functions, such as `printf`.
+- `#include <stdio.h>` adds the ready-made input and output tools, such as `printf`.
 - `main` is where the program starts.
 - `\n` ends the line, and `;` ends a statement.
-- `return 0` reports that the program succeeded.
+- `return 0` says the program finished without problems.
 
 ## Compile and run
 
@@ -36,11 +36,11 @@ gcc -Wall hello.c -o hello
 ./hello
 ```
 
-`-Wall` turns on many useful warnings. Read them: they usually point at real mistakes.
+`-Wall` turns on many helpful warnings. Read them: they usually point at real mistakes.
 
 ## `#include` and `#define`
 
-Lines starting with `#` are handled by the **preprocessor**, which edits the text before compiling. `#include` pastes in a header file. `#define` replaces a name with text.
+Lines starting with `#` are handled first by the **preprocessor**, which edits the text before compiling. `#include` pastes in another file (a header file). `#define` swaps a name for some text.
 
 ```c
 #include <stdio.h>
@@ -55,11 +55,11 @@ int main(void) {
 }
 ```
 
-This prints `area = 12.57`. A `#define` has no `=` and no `;`. Keep the brackets in macros: without them, `SQUARE(1 + 2)` would expand to `1 + 2 * 1 + 2`, which is 5 instead of 9.
+This prints `area = 12.57`. A `#define` has no `=` and no `;`. Keep the brackets in macros (a `#define` that takes inputs). Without them, `SQUARE(1 + 2)` turns into `1 + 2 * 1 + 2`, which is 5 instead of 9.
 
 ## Variables and types
 
-A variable is a named box in memory. Its type says what fits in it.
+A **variable** is a named box in memory. Its type says what kind of value fits in it.
 
 | Type | Holds | `printf` format |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ A variable is a named box in memory. Its type says what fits in it.
 | `double` | numbers with decimals | `%f` |
 | `char` | one character | `%c` |
 
-Dividing two integers drops the fraction: `7 / 2` is 3, while `7 / 2.0` is 3.5. `7 % 2` is the remainder, 1.
+Dividing two whole numbers throws away the fraction: `7 / 2` is 3, but `7 / 2.0` is 3.5. `7 % 2` is the remainder, 1.
 
 ## Input
 

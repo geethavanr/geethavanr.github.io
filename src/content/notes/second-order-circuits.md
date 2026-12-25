@@ -2,12 +2,12 @@
 title: "Second-order circuits and transients"
 topic: "Circuits"
 order: 12
-summary: "Transient analysis of RLC circuits: initial and final conditions, the differential equation and the three kinds of response."
+summary: "How RLC circuits behave after a switch: starting and ending values, the differential equation and the three kinds of response."
 date: 2026-12-25
 draft: false
 ---
 
-A second-order circuit has two independent energy-storing parts, such as an inductor and a capacitor. Its behaviour follows a second-order differential equation.
+A second-order circuit has two separate parts that store energy, such as an inductor and a capacitor. It is described by a second-order differential equation (one with a second derivative).
 
 **Read first:** [Capacitors, inductors and transformers](/notes/capacitors-inductors-transformers/), [Differential equations](/notes/differential-equations/).
 
@@ -18,7 +18,7 @@ A second-order circuit has two independent energy-storing parts, such as an indu
 | Capacitor | i = C dv/dt | voltage | holds its voltage (a short if uncharged) | open circuit |
 | Inductor | v = L di/dt | current | holds its current (an open if it had none) | short circuit |
 
-The capacitor stores energy in an electric field, ½Cv², and the inductor in a magnetic field, ½Li². With both, energy can slosh back and forth, which is why the circuit can ring. The resistor burns it off.
+The capacitor stores energy in an electric field, ½Cv², and the inductor in a magnetic field, ½Li². With both, energy can move back and forth between them, which is why the circuit can **ring** (swing up and down). The resistor uses the energy up as heat.
 
 ## Initial and final conditions
 
@@ -45,7 +45,7 @@ For a parallel RLC circuit, $\alpha = \dfrac{1}{2RC}$ instead.
 
 ## Three kinds of response
 
-Solve $s^2 + 2\alpha s + \omega_0^2 = 0$. The answer is the final value plus one of these:
+Solve $s^2 + 2\alpha s + \omega_0^2 = 0$. The answer is the final value plus one of these three:
 
 | Case | Condition | Natural response |
 | --- | --- | --- |
@@ -59,11 +59,11 @@ Here $\omega_d = \sqrt{\omega_0^2-\alpha^2}$.
 
 ## Steps
 
-1. Find the capacitor voltage and inductor current just before the switch.
-2. Find the value and first derivative of your variable at $0^+$.
+1. Find the capacitor voltage and inductor current just before the switch moves.
+2. Find your variable and its first derivative just after ($0^+$).
 3. Find the final value.
 4. Write the differential equation and get α and ω₀.
-5. Pick the case, then solve for A and B using step 2.
+5. Pick which of the three cases it is, then use step 2 to find A and B.
 
 ## Worked example
 
@@ -83,7 +83,7 @@ $$
 
 ## Source-free parallel RLC
 
-With no source, the circuit runs on the energy already stored. All three parts share the voltage v, so KCL (Kirchhoff’s current law) gives:
+With no source, the circuit runs on energy that is already stored. All three parts share the voltage v, so KCL (Kirchhoff’s current law) gives:
 
 $$
 \frac{v}{R} + i_L + C\frac{dv}{dt} = 0 \;\Rightarrow\; \frac{d^2v}{dt^2} + \frac{1}{RC}\frac{dv}{dt} + \frac{1}{LC}v = 0
@@ -103,7 +103,7 @@ $$
 
 ## Gain
 
-Gain is output divided by input. For sine waves it depends on frequency, and it has a size and a phase shift. In decibels:
+**Gain** is output divided by input. For sine waves it depends on the frequency. It has a size and a shift in timing (**phase shift**). In decibels:
 
 $$
 \text{gain (dB)} = 20\log_{10}\left|\frac{V_{out}}{V_{in}}\right|
@@ -117,8 +117,8 @@ $$
 
 - At low frequency the gain is about 1.
 - At ω = ω₀ the size is Q = (1/R)√(L/C), so a small R gives a sharp peak.
-- At high frequency it falls by 40 dB (decibels) per tenfold rise in frequency. This is a second-order low-pass filter.
+- At high frequency the gain drops by 40 dB (decibels) each time the frequency goes up 10 times. This is a second-order low-pass filter.
 
 ## Fun fact
 
-A car's suspension obeys the same equation: the mass acts like the inductor, the spring like the capacitor and the shock absorber like the resistor.
+A car's suspension follows the same equation: the mass acts like the inductor, the spring like the capacitor and the shock absorber like the resistor.

@@ -2,7 +2,7 @@
 title: "Latches, flip-flops, registers and counters"
 topic: "Digital logic"
 order: 10
-summary: "Building memory up step by step: SR and D latches, edge triggering, D, T and JK flip-flops, registers and counters."
+summary: "Building memory up step by step: SR and D latches, triggering on a clock edge, D, T and JK flip-flops, registers and counters."
 date: 2026-12-25
 draft: false
 ---
@@ -24,15 +24,15 @@ Feed two NOR (NOT OR) gates into each other and the circuit remembers.
 | 0 | 1 | 0 (reset) |
 | 1 | 1 | not allowed |
 
-With S = R = 1 both outputs go to 0, and if both then drop together the final state is unpredictable.
+With S = R = 1 both outputs go to 0. If both then drop at the same time, you cannot predict where it ends up.
 
 ## Gated SR latch
 
-AND both inputs with a clock (or enable). While Clk = 0 the latch holds whatever S and R do. While Clk = 1 it acts like the basic latch.
+Put an AND gate on each input, together with a clock (or enable) signal. While Clk = 0 the latch holds, whatever S and R do. While Clk = 1 it acts like the basic latch.
 
 ## Gated D latch
 
-Make S = D and R = D'. The forbidden case can no longer happen.
+Set S = D and R = D'. The forbidden case can no longer happen.
 
 <figure class="diagram"><svg viewBox="0 0 640 195" role="img" aria-label="Gated D latch made of four NAND gates and an inverter"><path d="M250 21H272A24 24 0 0 1 272 69H250Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M220 33H250M220 57H250" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="301" cy="45" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M306 45H331" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M250 121H272A24 24 0 0 1 272 169H250Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M220 133H250M220 157H250" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="301" cy="145" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M306 145H331" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M420 21H442A24 24 0 0 1 442 69H420Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M390 33H420M390 57H420" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="471" cy="45" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M476 45H501" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M420 121H442A24 24 0 0 1 442 169H420Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M390 133H420M390 157H420" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="471" cy="145" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M476 145H501" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M100 33H220M110 33V157H130M170 157H220M331 45H355V33H390M331 145H355V157H390M501 45H560M501 145H560M80 95H200V57H220M200 95V133H220" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M130 143L170 157L130 171Z" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="175" cy="157" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M530 45V75L390 133M530 145V115L390 57" style="stroke:var(--accent-2);stroke-width:2;fill:none"/><circle cx="110" cy="33" r="4" style="fill:var(--accent-2)"/><circle cx="200" cy="95" r="4" style="fill:var(--accent-2)"/><text x="95" y="38" text-anchor="end" style="fill:var(--text);font-size:14px">D</text><text x="72" y="100" text-anchor="end" style="fill:var(--text);font-size:14px">Clk</text><text x="568" y="50" text-anchor="start" style="fill:var(--text);font-size:14px">Q</text><text x="568" y="150" text-anchor="start" style="fill:var(--text);font-size:14px">Q′</text></svg></figure>
 
@@ -40,13 +40,13 @@ While Clk = 1, Q follows D. While Clk = 0, Q holds.
 
 ## Level sensitive versus edge triggered
 
-A **latch** is level sensitive: it is open for the whole time the clock is high. A **flip-flop** is edge triggered: it looks only at the moment the clock changes.
+A **latch** is **level sensitive**: it is open for the whole time the clock is high. A **flip-flop** is **edge triggered**: it only looks at the moment the clock changes.
 
 <figure class="diagram"><svg viewBox="0 0 640 170" role="img" aria-label="A level sensitive latch follows D while the clock is high, a flip flop only at rising edges"><path d="M100 28H132V28H164V10H196V10H228V10H260V10H292V28H324V28H356V28H388V28H420V10H452V10H484V10H516V10H548V28H580V28H612" style="stroke:var(--text);stroke-width:2.5;fill:none"/><text x="90" y="24" text-anchor="end" style="fill:var(--text);font-size:14px">CLK</text><text x="116" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="148" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="180" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="212" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="244" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="276" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="308" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="340" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="372" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="404" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="436" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="468" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="500" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="532" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="564" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="596" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><path d="M100 62H132V44H164V44H196V62H228V44H260V44H292V44H324V62H356V62H388V62H420V62H452V44H484V62H516V62H548V62H580V62H612" style="stroke:var(--text);stroke-width:2.5;fill:none"/><text x="90" y="58" text-anchor="end" style="fill:var(--text);font-size:14px">D</text><text x="116" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="148" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="180" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="212" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="244" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="276" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="308" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="340" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="372" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="404" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="436" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="468" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="500" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="532" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="564" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="596" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><path d="M100 96H132V96H164V78H196V96H228V78H260V78H292V78H324V78H356V78H388V78H420V96H452V78H484V96H516V96H548V96H580V96H612" style="stroke:var(--accent-2);stroke-width:2.5;fill:none"/><text x="90" y="92" text-anchor="end" style="fill:var(--text);font-size:14px">Q latch</text><text x="116" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="148" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="180" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="212" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="244" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="276" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="308" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="340" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="372" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="404" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="436" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="468" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="500" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="532" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="564" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="596" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><path d="M100 130H132V130H164V112H196V112H228V112H260V112H292V112H324V112H356V112H388V112H420V130H452V130H484V130H516V130H548V130H580V130H612" style="stroke:var(--accent-2);stroke-width:2.5;fill:none"/><text x="90" y="126" text-anchor="end" style="fill:var(--text);font-size:14px">Q flip-flop</text><text x="116" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="148" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="180" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="212" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="244" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="276" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="308" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="340" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="372" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="404" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="436" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="468" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="500" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="532" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="564" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="596" y="143" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text></svg></figure>
 
 ## Edge triggered D flip-flop
 
-Put two D latches in a row with opposite clocks. Here the master is open while Clk = 0 and the slave while Clk = 1, so only the value of D at the **rising edge** gets through.
+Put two D latches in a row with opposite clocks. Here the first one (the master) is open while Clk = 0 and the second (the slave) while Clk = 1. So only the value of D at the **rising edge** gets through.
 
 <figure class="diagram"><svg viewBox="0 0 640 180" role="img" aria-label="Master slave flip flop made of two D latches with opposite clocks"><rect x="160" y="40" width="100" height="80" style="fill:var(--surface);stroke:var(--accent-2);stroke-width:2"/><text x="210" y="85" text-anchor="middle" style="fill:var(--text);font-size:14px">master</text><rect x="360" y="40" width="100" height="80" style="fill:var(--surface);stroke:var(--accent-2);stroke-width:2"/><text x="410" y="85" text-anchor="middle" style="fill:var(--text);font-size:14px">slave</text><path d="M90 60H160M260 60H360M460 60H540" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="82" y="65" text-anchor="end" style="fill:var(--text);font-size:14px">D</text><text x="548" y="65" text-anchor="start" style="fill:var(--text);font-size:14px">Q</text><text x="310" y="52" text-anchor="middle" style="fill:var(--text);font-size:12px">Qm</text><path d="M60 160H410V120M210 160V153M210 137V120" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M200 153L220 153L210 137Z" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="210" cy="132" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M210 127V120" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="52" y="165" text-anchor="end" style="fill:var(--text);font-size:14px">Clk</text><circle cx="210" cy="160" r="4" style="fill:var(--accent-2)"/></svg></figure>
 
@@ -54,7 +54,7 @@ D must be steady for the **setup time** before the edge and the **hold time** af
 
 ## Clear and preset
 
-**Clear** forces Q = 0 and **preset** forces Q = 1. They are often active low. An **asynchronous** clear acts immediately; a **synchronous** one waits for the clock edge.
+**Clear** forces Q = 0 and **preset** forces Q = 1. They are often **active low** (they work when the signal is 0). An **asynchronous** clear acts right away. A **synchronous** one waits for the clock edge.
 
 ## T and JK flip-flops
 
@@ -68,7 +68,7 @@ A T flip-flop is a D flip-flop with D = T XOR Q. A JK is one with D = JQ' + K'Q.
 
 ## Registers
 
-A register is n flip-flops sharing a clock, storing an n-bit word. A **load** (enable) signal chooses between taking new data and keeping the old, using a multiplexer in front of each D input.
+A **register** is n flip-flops sharing one clock, storing an n-bit number (a word). A **load** (enable) signal chooses between taking new data and keeping the old, using a multiplexer in front of each D input.
 
 ## Shift registers
 
@@ -85,7 +85,7 @@ Shifting in 1, 0, 1, 1, 0, 0:
 | 5 | 0 | 0110 |
 | 6 | 0 | 0011 |
 
-They convert serial data to parallel and back.
+A **shift register** like this turns data sent one bit at a time (serial) into all bits at once (parallel), and back.
 
 ## Counters
 
@@ -97,7 +97,7 @@ $$
 T_0 = 1 \qquad T_1 = Q_0 \qquad T_2 = Q_0Q_1
 $$
 
-A **ripple counter** instead clocks each stage from the one before. It is simpler but slower to settle than a **synchronous counter**, where every stage shares the clock.
+A **ripple counter** instead clocks each stage from the one before. It is simpler, but takes longer to settle than a **synchronous counter**, where every stage shares the clock.
 
 More on ripple, BCD (binary coded decimal) and Johnson counters on the [counters](/notes/counters/) page.
 

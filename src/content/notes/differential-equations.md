@@ -2,18 +2,18 @@
 title: "Differential equations"
 topic: "Advanced calculus"
 order: 4
-summary: "A differential equation relates a function to its own derivatives, and solving it means finding the function."
+summary: "A differential equation links a function to its own derivatives. Solving it means finding the function."
 date: 2026-12-25
 draft: false
 ---
 
 **Read first:** [derivatives](/notes/derivatives/), [integrals](/notes/integrals/).
 
-A differential equation relates a function to its own derivatives, and solving it means finding the function.
+A differential equation links a function to its own derivatives. Solving it means finding the function.
 
 ## Separable: growth and decay
 
-For dy/dt = ky, gather y on one side and integrate:
+For dy/dt = ky, move everything with y to one side, then integrate:
 
 $$
 \int \frac{dy}{y} = \int k\,dt \;\Rightarrow\; y = Ce^{kt}
@@ -21,11 +21,11 @@ $$
 
 ## First-order linear
 
-For y’ + p(t)y = q(t), multiply by the integrating factor e^(∫p dt). The left side becomes one derivative that you can integrate.
+For y’ + p(t)y = q(t), multiply both sides by e^(∫p dt), called the **integrating factor**. The left side turns into a single derivative that you can integrate.
 
 ## Example: charging a capacitor
 
-A step of V through a resistor into an uncharged capacitor gives:
+Suppose a voltage V is suddenly switched on through a resistor into an empty capacitor. Then:
 
 $$
 RC\,\frac{dv}{dt} + v = V, \quad v(0)=0 \;\Rightarrow\; v(t) = V\left(1 - e^{-t/RC}\right)
@@ -45,4 +45,4 @@ For ay’’ + by’ + cy = 0, try y = e^(rt). That leaves ar² + br + c = 0.
 
 ## Fun fact
 
-A mass on a spring with damping and a series RLC (resistor, inductor and capacitor) circuit obey the same form of equation.
+A weight on a spring that slowly stops bouncing follows the same kind of equation as a circuit with a resistor, inductor and capacitor in a row (a series RLC circuit).

@@ -2,14 +2,14 @@
 title: "Algorithms and problem solving"
 topic: "Introduction to programming"
 order: 3
-summary: "Sequence, repetition and decision, the steps for solving a problem, and the main types of algorithms."
+summary: "The three building blocks (in order, repeat and choose), the steps for solving a problem, and the main kinds of algorithms."
 date: 2026-12-25
 draft: false
 ---
 
 **Read first:** [computers and their parts](/notes/computers-and-how-they-work/).
 
-An **algorithm** is a series of steps that solves a problem. You need the algorithm before you can write the program.
+An **algorithm** is a list of steps that solves a problem. You need to work out the steps before you can write the program.
 
 ## The three building blocks
 
@@ -51,11 +51,11 @@ else if it is junk mail
     throw it away
 ```
 
-Every algorithm can be built from these three. The indented, plain-language style above is called **pseudocode**.
+Every algorithm can be built from these three. The indented, everyday-English style above is called **pseudocode**.
 
 ## A good algorithm
 
-It has clear steps, takes defined inputs, produces the right output and always finishes.
+A good algorithm has clear steps, takes known inputs, gives the right output and always finishes.
 
 ## Solving a problem with a program
 
@@ -72,7 +72,7 @@ It has clear steps, takes defined inputs, produces the right output and always f
 | --- | --- | --- |
 | Machine code | 0s and 1s | what the processor runs |
 | Assembly | ADD, MOV | names for machine instructions, specific to a processor |
-| High level | C, Python, Java | closer to human language, translated by a compiler or interpreter |
+| High level | C, Python, Java | closer to human language, translated by another program (a compiler or interpreter) |
 
 ## Types of algorithms
 
@@ -80,19 +80,19 @@ It has clear steps, takes defined inputs, produces the right output and always f
 | --- | --- | --- |
 | Brute force | Try every possibility | Try each 4-digit PIN from 0000 up |
 | Divide and conquer | Split into smaller problems and combine | Binary search, merge sort |
-| Greedy | Take the best-looking choice at each step | Making change with the largest coin first |
+| Greedy | Take the choice that looks best at each step | Making change with the largest coin first |
 | Dynamic programming | Save answers to overlapping subproblems | Fewest coins for any coin set |
 | Recursive | A function solves a smaller copy of the problem by calling itself | Factorial: n! = n × (n − 1)! |
 | Backtracking | Try a choice, undo it at a dead end | Solving a maze or a Sudoku |
 | Randomized | Use random choices | Quicksort with a random pivot |
 
-These overlap: binary search is divide and conquer and can be written recursively.
+These overlap: binary search is divide and conquer, and it can also be written with recursion.
 
-**Greedy is not always best.** With coins 1, 3 and 4, making 6 greedily gives 4 + 1 + 1, which is three coins. The best is 3 + 3, which dynamic programming finds.
+**Greedy is not always best.** With coins 1, 3 and 4, making 6 the greedy way gives 4 + 1 + 1, which is three coins. The best is 3 + 3. **Dynamic programming** finds it.
 
 ## Worked example: binary search
 
-To find a number in a sorted list, check the middle and throw away the half that cannot contain it. A million items take at most 20 checks. This program uses [C](/notes/c-basics/), so come back to it after the next pages.
+To find a number in a sorted list, check the middle. Then throw away the half that cannot have it. A million items take at most 20 checks. This program uses [C](/notes/c-basics/), so come back to it after the next pages.
 
 ```c
 #include <stdio.h>

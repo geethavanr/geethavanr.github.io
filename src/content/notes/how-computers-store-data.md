@@ -42,20 +42,20 @@ Each place is a power of 2.
 | --- | --- | --- | --- | --- | --- |
 | Bits 1101 | 1 | 1 | 0 | 1 | 8 + 4 + 1 = 13 |
 
-**Integer to binary:** divide by 2 again and again and read the remainders from last to first. 25 gives remainders 1, 0, 0, 1, 1, so it is 11001.
+**Whole number to binary:** keep dividing by 2, then read the remainders from last to first. 25 gives remainders 1, 0, 0, 1, 1, so it is 11001.
 
 **Hexadecimal** is base 16, using 0 to 9 then A to F. One hex digit is 4 bits, so 1101 1001 is D9. More practice is on the [number systems](/notes/number-systems-and-boolean-algebra/) page, and negative numbers are on the [signed numbers](/notes/signed-numbers-and-arithmetic/) page.
 
 ## Real numbers: floating point
 
-Fractions use places worth 1/2, 1/4, 1/8 and so on: 13.625 is 1101.101. A **floating point** number stores it like scientific notation, 1.101101 × 2³, in three parts.
+After the point, the places are worth 1/2, 1/4, 1/8 and so on: 13.625 is 1101.101. A **floating point** number stores it like scientific notation, 1.101101 × 2³, in three parts.
 
 | Format | Sign | Exponent | Fraction |
 | --- | --- | --- | --- |
 | Single (32 bits) | 1 | 8 | 23 |
 | Double (64 bits) | 1 | 11 | 52 |
 
-Many decimals, such as 0.1, cannot be stored exactly. That is why 0.1 + 0.2 comes out as 0.30000000000000004 in double precision.
+Many decimals, such as 0.1, cannot be stored exactly. That is why a computer says 0.1 + 0.2 is 0.30000000000000004 (in double precision, the usual 64-bit format).
 
 ## Characters and ASCII
 

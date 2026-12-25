@@ -13,7 +13,7 @@ $$
 F(s) = \int_0^{\infty} f(t)e^{-st}\,dt
 $$
 
-It is defined for the values of s where the integral converges.
+It only exists for values of s where the integral gives a finite answer (**converges**).
 
 **Read first:** [derivatives](/notes/derivatives/), [integrals](/notes/integrals/), [complex numbers](/notes/complex-numbers/), [differential equations](/notes/differential-equations/) and [capacitors and inductors](/notes/capacitors-inductors-transformers/).
 
@@ -35,7 +35,7 @@ $$
 \mathcal{L}\{a\,f(t) + b\,g(t)\} = a\,F(s) + b\,G(s)
 $$
 
-This follows from the integral being linear. So you can transform an equation term by term, and split an answer into simple pieces to invert. It does **not** mean the transform of a product is the product of the transforms.
+This is because the integral is **linear**: you can take it one term at a time and pull numbers out front. So you can transform an equation piece by piece, and split an answer into simple pieces to turn back. It does **not** mean the transform of a product is the product of the transforms.
 
 ## Derivatives become multiplication
 
@@ -43,7 +43,7 @@ $$
 f'(t) \;\to\; sF(s) - f(0)
 $$
 
-With zero initial conditions, differentiating is simply multiplying by s. That is the main reason it helps: v = L di/dt becomes V = sLI, which looks like Ohm's law.
+If everything starts at zero, taking a derivative just becomes multiplying by s. That is the main reason it helps: v = L di/dt becomes V = sLI, which looks like Ohm's law.
 
 ## Common pairs
 
@@ -57,7 +57,7 @@ With zero initial conditions, differentiating is simply multiplying by s. That i
 
 ## Deriving the derivative rule
 
-Integrate by parts, assuming f(t)e^(-st) goes to 0 at infinity:
+Use integration by parts, and assume f(t)e^(-st) goes to 0 as time goes on forever:
 
 $$
 \mathcal{L}\{f'\} = \int_0^\infty f'(t)e^{-st}\,dt = \Big[f(t)e^{-st}\Big]_0^\infty + s\int_0^\infty f(t)e^{-st}\,dt = sF(s) - f(0)
@@ -75,7 +75,7 @@ Inverting each term gives V(1 - e^(-t/RC)).
 
 ## Why it is useful for circuits
 
-DC (direct current) analysis has no time dependence. Transient analysis needs differential equations, and more independent capacitors and inductors raise the order. Laplace handles a linear circuit with constant component values at **any order**, and builds the initial conditions in. It does not solve every differential equation: nonlinear or time-varying ones generally need other methods.
+DC (direct current) analysis has nothing changing over time. Circuits that change over time need differential equations, and each extra separate capacitor or inductor raises the order. Laplace handles a linear circuit with fixed part values at **any order**, and includes the starting values automatically. It does not solve every differential equation: nonlinear ones, or ones whose coefficients change with time, usually need other methods.
 
 For the nth derivative:
 
@@ -100,7 +100,7 @@ Then use the DC tools: KVL (Kirchhoff’s voltage law), KCL (Kirchhoff’s curre
 1. Find the capacitor voltages and inductor currents at the start.
 2. Redraw the circuit in the s-domain.
 3. Solve for the unknown with algebra.
-4. Split it into partial fractions (a sum of simpler fractions).
+4. Split it into **partial fractions** (a sum of simpler fractions).
 5. Invert each term using the table.
 
 ## Worked example: series RLC
@@ -121,7 +121,7 @@ $$
 
 ## Transfer functions
 
-With zero initial conditions, the transfer function is output over input:
+If everything starts at zero, the **transfer function** is output divided by input:
 
 $$
 H(s) = \frac{Y(s)}{X(s)}
@@ -136,7 +136,7 @@ The output for any input is then Y(s) = H(s)X(s).
 | Series RLC (resistor, inductor and capacitor), output across C | 1/(s²LC + sRC + 1) |
 | Inverting integrator | −1/(sRC) |
 
-Put s = jω to get the frequency response used in [Bode plots](/notes/frequency-domain-and-bode-plots/). This works for stable circuits.
+Put s = jω to get the **frequency response** used in [Bode plots](/notes/frequency-domain-and-bode-plots/). This works for stable circuits.
 
 ## More examples
 
@@ -164,7 +164,7 @@ $$
 
 ## Poles and stability
 
-Poles are where a transfer function’s denominator is zero. A causal system (one that does not respond before its input arrives) with a rational transfer function is stable when every pole is in the left half-plane.
+Poles are the values that make the bottom of a transfer function zero. Take a **causal** system (one that does not respond before its input arrives) whose transfer function is a fraction of polynomials. It is stable when every pole is in the left half of the s-plane.
 
 <figure class="diagram"><svg viewBox="0 0 760 340" role="img" aria-label="Poles on the left are stable" font-size="13"><text x="24" y="28" font-size="15" font-weight="600" style="fill:var(--text)">Poles in the left half of the s-plane are stable</text><rect x="160" y="60" width="220" height="250" fill-opacity="0.12" style="fill:var(--accent-2)"></rect><path d="M160 185H600M380 310V60" fill="none" style="stroke:var(--muted)"></path><path d="M264 119l12 12M276 119l-12 12M264 239l12 12M276 239l-12 12" stroke-width="2.5" fill="none" style="stroke:var(--text)"></path><text x="270" y="86" text-anchor="middle" font-weight="600" style="fill:var(--text)">stable: decays</text><text x="490" y="86" text-anchor="middle" font-weight="600" style="fill:var(--text)">unstable: grows</text><text x="610" y="189" style="fill:var(--text)">σ</text><text x="390" y="66" style="fill:var(--text)">jω</text><text x="284" y="144" style="fill:var(--text)">pole</text></svg></figure>
 

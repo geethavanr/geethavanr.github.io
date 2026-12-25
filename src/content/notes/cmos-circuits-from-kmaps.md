@@ -2,7 +2,7 @@
 title: "CMOS circuits from K-maps"
 topic: "Digital logic"
 order: 5
-summary: "How to turn a truth table, K-map or Boolean expression into PMOS and NMOS transistors."
+summary: "How to turn a truth table, K-map or Boolean formula into PMOS and NMOS transistors."
 date: 2026-12-25
 draft: false
 ---
@@ -39,12 +39,12 @@ NOR (NOT OR):
 
 ## The method
 
-1. Get Y', the condition for the output to be 0. On a K-map (Karnaugh map), circle the **0s**. From an expression, invert it and apply De Morgan until bars sit only on single variables.
+1. Find Y', the condition for the output to be 0. On a K-map (Karnaugh map), circle the **0s**. From a formula, invert it and use De Morgan until bars sit only on single variables.
 2. Build the NMOS network from Y': AND in series, OR in parallel.
 3. Build the PMOS network as the **dual**: swap series and parallel, with the same gate signals.
 4. For each complemented signal such as A', add an inverter.
 
-A single CMOS (complementary metal oxide semiconductor) stage naturally inverts. So AND is a NAND followed by an inverter, and OR is a NOR followed by an inverter.
+A single CMOS (complementary metal oxide semiconductor) stage always inverts. So AND is a NAND followed by an inverter, and OR is a NOR followed by an inverter.
 
 ## Worked example from a K-map
 
@@ -58,7 +58,7 @@ That takes 6 transistors. Building it from separate AND and NOR gates would take
 
 ## Using De Morgan first
 
-Suppose you are given Y = A'B' + A'C'. Invert it to get the pull-down condition:
+Say you are given Y = A'B' + A'C'. Invert it to find when the output is pulled down:
 
 $$
 \overline{Y} = \overline{\overline{A}\,\overline{B} + \overline{A}\,\overline{C}} = (A+B)(A+C) = A + BC

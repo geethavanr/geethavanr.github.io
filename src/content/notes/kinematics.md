@@ -3,24 +3,24 @@ title: "Kinematics: describing motion"
 topic: "Physics: mechanics"
 course: "PCS 211"
 order: 4
-summary: "Position, velocity and acceleration in a straight line and along curves, projectiles and circular motion."
+summary: "Position, velocity and acceleration on straight lines and curves, thrown objects and circular motion."
 date: 2026-12-25
 draft: false
 ---
 
 **Read first:** [derivatives](/notes/derivatives/), [integrals](/notes/integrals/).
 
-**Kinematics** describes motion without asking what causes it.
+**Kinematics** describes how things move, without asking why.
 
 ## Speed, velocity and acceleration
 
 | Quantity | Meaning | Type |
 | --- | --- | --- |
 | Speed | how fast distance is covered | scalar (size only) |
-| Velocity | rate of change of position: speed with a direction | vector |
+| Velocity | how fast position changes: speed with a direction | vector |
 | Acceleration | rate of change of velocity | vector |
 
-For motion in a line, if velocity and acceleration point the **same way**, the object speeds up. If they point **opposite ways**, it slows down.
+On a straight line, if velocity and acceleration point the **same way**, the object speeds up. If they point **opposite ways**, it slows down.
 
 A **force** is what changes velocity. [Newton's laws](/notes/newtons-laws-and-friction/) say how much.
 
@@ -30,7 +30,7 @@ $$
 v = \frac{dx}{dt} \qquad a = \frac{dv}{dt}
 $$
 
-Differentiate to go from position to velocity to acceleration. Integrate to go back. If x = t³ − 6t², then v = 3t² − 12t and a = 6t − 12.
+Take the derivative to go from position to velocity to acceleration. Integrate to go back. If x = t³ − 6t², then v = 3t² − 12t and a = 6t − 12.
 
 ## Constant acceleration, derived
 
@@ -44,7 +44,7 @@ Remove t between them to get v² = u² + 2ax. These three only work when a is co
 
 ## Projectiles
 
-Ignoring air, the two directions are independent: constant velocity across, and acceleration g = 9.81 m/s² downward.
+If we ignore air, sideways and up-down motion do not affect each other. Sideways the speed stays the same. Downward there is an acceleration of g = 9.81 m/s².
 
 <figure class="diagram"><svg viewBox="0 0 640 225" role="img" aria-label="Path of a projectile launched at 20 metres per second and 30 degrees"><path d="M60 190H580" style="stroke:var(--muted);stroke-width:2;fill:none"/><polyline points="80,190 91,177 103,165 114,153 126,142 137,132 149,122 160,113 172,105 183,98 195,91 206,84 218,79 229,74 241,69 252,66 264,63 275,60 287,59 298,58 310,57 321,58 332,59 344,60 355,63 367,66 378,69 390,74 401,79 413,84 424,91 436,98 447,105 459,113 470,122 482,132 493,142 505,153 516,165 528,177 539,190" style="fill:none;stroke:var(--accent-2);stroke-width:2.5"/><path d="M80 190L150 150M140 151L150 150L144 158" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="110" y="148" text-anchor="middle" style="fill:var(--text);font-size:13px">20 m/s</text><text x="120" y="184" text-anchor="middle" style="fill:var(--text);font-size:12px">30°</text><text x="310" y="40" text-anchor="middle" style="fill:var(--text);font-size:14px">top: 5.1 m</text><text x="310" y="212" text-anchor="middle" style="fill:var(--text);font-size:14px">range: 35.3 m</text></svg></figure>
 
@@ -76,7 +76,7 @@ Fall: 20 = ½(9.81)t², so t = 2.02 s. Across: 15 × 2.02 = 30.3 m. Downward spe
 
 Time = 2(20)/9.81 = 4.08 s. Range = 15 × 4.08 = 61.2 m. Height = 20²/(2 × 9.81) = 20.4 m.
 
-**How to attack any of these:** split into x and y, list what you know for each, and use time to link them.
+**How to solve any of these:** split into x and y, list what you know for each, and use time to link them.
 
 ## Curved paths
 
@@ -86,6 +86,6 @@ $$
 a_t = \frac{dv}{dt} \qquad a_n = \frac{v^2}{\rho}
 $$
 
-a_t changes the speed. a_n changes the direction and points toward the centre of curvature. ρ is the radius of curvature, which is just r for a circle. So a car at constant speed on a bend is still accelerating.
+a_t changes the speed. a_n changes the direction and points toward the centre of the curve. ρ is how tight the curve is (its **radius of curvature**), which is just r for a circle. So a car going at a steady speed around a bend is still accelerating.
 
 Next: [Newton's laws and friction](/notes/newtons-laws-and-friction/).

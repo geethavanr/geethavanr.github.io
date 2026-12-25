@@ -2,12 +2,12 @@
 title: "Frequency domain analysis and Bode plots"
 topic: "Circuits"
 order: 14
-summary: "How a circuit treats each frequency, shown with magnitude and phase Bode plots."
+summary: "How a circuit treats each frequency, shown with Bode plots of size and phase."
 date: 2026-12-25
 draft: false
 ---
 
-Instead of following a circuit in time, ask what it does to a sine wave of each frequency. A linear circuit keeps the frequency and changes only the size and phase.
+Instead of watching a circuit over time, ask what it does to a sine wave of each frequency. A linear circuit keeps the frequency the same. It only changes the size and the phase (timing).
 
 **Read first:** [Electronic circuits: AC and phasors](/notes/ac-circuits-and-phasors/), [Complex numbers](/notes/complex-numbers/).
 
@@ -19,7 +19,7 @@ $$
 H(j\omega) = \frac{V_{out}}{V_{in}}
 $$
 
-This works for the steady state with sine wave inputs. Using s in place of jω (the Laplace domain) covers transients too.
+This works once things have settled, with sine wave inputs. Using s in place of jω (the Laplace method) also covers what happens right after a switch.
 
 ## The two Bode plots
 
@@ -27,7 +27,7 @@ $$
 \text{magnitude} = 20\log_{10}|H(j\omega)| \text{ dB} \qquad \text{phase} = \angle H(j\omega)
 $$
 
-Both use a logarithmic frequency axis. A decade is a factor of 10 in frequency.
+Both plots use a logarithmic frequency axis, where each equal step multiplies the frequency. A **decade** means 10 times the frequency.
 
 ## Magnitude plot
 
@@ -70,15 +70,15 @@ For the first-order curve, ω₀ on the plots means ω_c.
 2. Mark the corner frequencies.
 3. Add the slopes and phases together.
 
-For a single real pole or zero, the straight-line phase runs from 0.1 ω_c to 10 ω_c at 45° per decade. Second-order pairs can peak near ω₀: with Q = 3 the peak is about 9.7 dB.
+For a single real pole or zero, the straight-line phase goes from 0.1 ω_c to 10 ω_c at 45° per decade. A second-order pair can have a bump (peak) near ω₀: with Q = 3 the peak is about 9.7 dB.
 
 ## Poles and zeros
 
-Write H(s) as a fraction. **Zeros** are the values of s that make the top zero, so H = 0. **Poles** make the bottom zero, so H blows up. A circuit is stable when its poles are in the left half of the s-plane.
+Write H(s) as a fraction. **Zeros** are the values of s that make the top zero, so H = 0. **Poles** make the bottom zero, so H becomes huge. A circuit is **stable** (does not run away) when its poles are in the left half of the s-plane.
 
 ## Quadratic poles and zeros
 
-A complex pair is kept together as one quadratic factor, with damping ratio ζ = α/ω₀ and Q = 1/(2ζ):
+A pair of complex poles is kept together as one squared (quadratic) factor, with damping ratio ζ = α/ω₀ and Q = 1/(2ζ):
 
 $$
 \text{quadratic factor} = 1 + 2\zeta\frac{j\omega}{\omega_0} + \left(\frac{j\omega}{\omega_0}\right)^2
@@ -90,9 +90,9 @@ $$
 | Phase | 0° to −180° | 0° to +180° (ζ > 0) |
 | Exact magnitude at ω₀ | −20 log(2ζ) | +20 log(2ζ) |
 
-On a straight-line sketch, the phase changes from 0.1 ω₀ to 10 ω₀ at 90° per decade. This is rough when ζ is small, because the real phase swings sharply near ω₀.
+On a straight-line sketch, the phase changes from 0.1 ω₀ to 10 ω₀ at 90° per decade. This is a rough guess when ζ is small, because the real phase changes very sharply near ω₀.
 
-For ζ < 0.707, a quadratic pole has a resonant peak:
+When ζ < 0.707, a quadratic pole has a peak (**resonance**):
 
 $$
 \omega_r = \omega_0\sqrt{1-2\zeta^2} \qquad |H|_{peak} = \frac{1}{2\zeta\sqrt{1-\zeta^2}}
@@ -102,4 +102,4 @@ A quadratic zero has a matching dip.
 
 ## Fun fact
 
-Hendrik Bode developed these plots at Bell Labs in the 1930s while designing amplifiers.
+Hendrik Bode invented these plots at Bell Labs in the 1930s while designing amplifiers.

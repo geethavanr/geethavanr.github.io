@@ -2,14 +2,14 @@
 title: "Electric and magnetic forces"
 topic: "Physics: mechanics"
 order: 9
-summary: "Coulomb's law and the force on moving charges and wires: the bridge from mechanics to circuits."
+summary: "Coulomb's law and the force on moving charges and wires. This links mechanics to circuits."
 date: 2026-12-25
 draft: false
 ---
 
 **Read first:** [Newton's laws and friction](/notes/newtons-laws-and-friction/) and [forces and vectors](/notes/forces-and-vectors/).
 
-This page bridges mechanics and circuits. The forces add and accelerate things exactly like any other force.
+This page links mechanics to circuits. These forces add up and speed things up just like any other force.
 
 ## Electric force: Coulomb's law
 
@@ -29,9 +29,9 @@ $$
 \mathbf{F} = q\,\mathbf{v}\times\mathbf{B}
 $$
 
-It is at right angles to the motion, so it turns the charge without doing work. A proton (1.6 × 10⁻¹⁹ C) at 10⁶ m/s across 0.5 T feels 8 × 10⁻¹⁴ N.
+The force is at right angles to the motion, so it turns the charge without doing work. A proton (1.6 × 10⁻¹⁹ C) moving at 10⁶ m/s across 0.5 T feels 8 × 10⁻¹⁴ N.
 
-A straight wire of length L carrying current I across a field feels F = BIL. With 0.2 T, 3 A and 0.5 m that is 0.3 N. Turn a loop of wire this way and you have a motor's **torque**.
+A straight wire of length L carrying current I across a field feels F = BIL. With 0.2 T, 3 A and 0.5 m, that is 0.3 N. Bend the wire into a loop and this force turns it: that turning force (**torque**) is how a motor works.
 
 ## Where this leads
 

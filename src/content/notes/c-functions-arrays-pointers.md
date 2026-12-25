@@ -11,7 +11,7 @@ draft: false
 
 ## Functions
 
-A function is a named piece of code that takes inputs and can return a result. C copies each argument into the function.
+A **function** is a named piece of code that takes inputs and can give back a result. C gives the function a copy of each input.
 
 ```c
 #include <stdio.h>
@@ -28,7 +28,7 @@ int main(void) {
 
 ## Arrays and text
 
-An array is a row of values of one type, numbered from 0. Text in C is an array of `char` ending in a zero byte, `'\0'`.
+An **array** is a row of values of the same type, numbered from 0. Text in C is an array of characters (`char`) that ends with a zero byte, `'\0'`.
 
 ```c
 #include <stdio.h>
@@ -48,11 +48,11 @@ int main(void) {
 }
 ```
 
-C does not check array bounds. Reading or writing `marks[4]` here is a bug, even if the program seems to work.
+C does not check where an array ends. Reading or writing `marks[4]` here is a bug, even if the program seems to work.
 
 ## Pointers
 
-A **pointer** is a variable that holds an address. `&x` gets the address of x, and `*p` means the value at the address in p. Passing a pointer lets a function change the caller's variable.
+A **pointer** is a variable that holds an address (a location in memory). `&x` gets the address of x, and `*p` means the value stored at the address in p. If you pass a pointer to a function, it can change your original variable.
 
 ```c
 #include <stdio.h>
@@ -71,11 +71,11 @@ int main(void) {
 }
 ```
 
-This prints `2 1`. An array name passed to a function becomes a pointer to its first element, so pass the length too.
+This prints `2 1`. When you pass an array to a function, it only gets the address of the first item, so pass the length too.
 
 ## Structs
 
-A `struct` groups related values under one name.
+A `struct` groups related values together under one name.
 
 ```c
 #include <stdio.h>

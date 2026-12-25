@@ -1,7 +1,7 @@
 ---
 title: "Capacitors, inductors and transformers"
 topic: "Circuits"
-summary: "A capacitor resists sudden changes in voltage, and an inductor resists sudden changes in current."
+summary: "A capacitor fights sudden changes in voltage. An inductor fights sudden changes in current."
 date: 2026-12-25
 draft: false
 order: 8
@@ -9,11 +9,11 @@ order: 8
 
 **Read first:** [electric and magnetic fields](/notes/electric-and-magnetic-fields/), [differential equations](/notes/differential-equations/).
 
-A capacitor resists sudden changes in voltage, and an inductor resists sudden changes in current.
+A capacitor fights sudden changes in voltage. An inductor fights sudden changes in current.
 
 ## Capacitor
 
-Two plates separated by an insulator hold opposite charges, with an electric field between them. For parallel plates, ignoring fringing:
+Two metal plates with an insulator between them hold opposite charges. There is an electric field between the plates. For flat plates, ignoring the slight bulge of the field at the edges:
 
 $$
 E = \frac{Q}{\varepsilon A}, \quad V = Ed \;\Rightarrow\; C = \frac{Q}{V} = \frac{\varepsilon A}{d}
@@ -25,7 +25,7 @@ $$
 
 ## Inductor
 
-Current through a coil creates a magnetic field. Changing the current changes the flux, which induces an opposing voltage.
+Current in a coil makes a magnetic field. When the current changes, the flux changes, and that creates a voltage that pushes against the change.
 
 $$
 L = \frac{N\Phi}{I} \qquad v = L\frac{di}{dt} \qquad W = \tfrac{1}{2}LI^2
@@ -39,7 +39,7 @@ $$
 i_C = C\frac{dv_C}{dt} \qquad v_L = L\frac{di_L}{dt}
 $$
 
-The current through a capacitor depends on how fast its voltage changes. The voltage across an inductor depends on how fast its current changes. Integrating turns them around:
+The current in a capacitor depends on how fast its voltage is changing. The voltage on an inductor depends on how fast its current is changing. Integrating turns these formulas around:
 
 $$
 v_C(t) = v_C(0) + \frac{1}{C}\int_0^t i\,d\tau \qquad i_L(t) = i_L(0) + \frac{1}{L}\int_0^t v\,d\tau
@@ -47,10 +47,10 @@ $$
 
 ## Deriving a differential equation
 
-1. Pick the unknown: usually a capacitor voltage or an inductor current.
+1. Choose the unknown: usually a capacitor voltage or an inductor current.
 2. Write KVL (Kirchhoff’s voltage law) around a loop or KCL (Kirchhoff’s current law) at a node.
-3. Replace each capacitor current and inductor voltage with the laws above.
-4. Get everything in terms of the one unknown.
+3. Use the formulas above to rewrite each capacitor current and inductor voltage.
+4. Write everything using only that one unknown.
 
 **RC (resistor and capacitor) charging, using KVL.** The source equals the resistor drop plus the capacitor voltage, and i = C dv/dt:
 
@@ -72,31 +72,31 @@ $$
 
 ## Using a capacitor to steady a voltage
 
-Placed across a supply, it gives up charge when the voltage dips and takes it back when it recovers. It slows changes but cannot hold the voltage forever.
+Put it across a power supply. It gives out charge when the voltage drops and takes charge back when it recovers. This slows changes down, but it cannot hold the voltage forever.
 
-Example: a 100 μF capacitor alone supplying 100 mA for 1 ms drops by IΔt/C = 1 V.
+Example: a 100 μF capacitor on its own, giving 100 mA for 1 ms, drops by IΔt/C = 1 V.
 
 ## Using an inductor to steady a current
 
-Placed in series with a load, it smooths current ripple. With 5 V across 10 mH for 1 ms, the current changes by only 0.5 A.
+Put it in series with a load, and it smooths out the bumps (**ripple**) in the current. With 5 V across 10 mH for 1 ms, the current changes by only 0.5 A.
 
-⚠️ Interrupting an inductor’s current suddenly makes a large voltage spike. A flyback diode gives the current a safe path in DC (direct current) circuits.
+⚠️ Cutting off the current in an inductor suddenly makes a big voltage spike. In DC (direct current) circuits, a **flyback diode** gives the current a safe path.
 
 ## Mutual inductance
 
-A changing current in one coil induces a voltage in a nearby coil. M measures how strongly: it is the flux linked in coil 2 per amp in coil 1.
+A changing current in one coil creates a voltage in a coil nearby. This is **mutual inductance**, M. It measures how much flux links coil 2 for each amp in coil 1.
 
 $$
 M = \frac{N_2\Phi_{21}}{i_1} = \frac{N_1\Phi_{12}}{i_2}
 $$
 
-Each coil then has its own voltage plus the one induced by the other:
+Each coil has its own voltage, plus the voltage caused by the other coil:
 
 $$
 v_1 = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt} \qquad v_2 = L_2\frac{di_2}{dt} \pm M\frac{di_1}{dt}
 $$
 
-**Dot convention** (with both currents as the passive sign): if both currents enter, or both leave, the dotted ends, use +. Otherwise use −.
+**Dot convention** (with each current arrow going into the + end of its coil): if both currents go into the dotted ends, or both come out of them, use +. If not, use −.
 
 ## Coupling coefficient
 
@@ -104,25 +104,25 @@ $$
 k = \frac{M}{\sqrt{L_1L_2}} \qquad 0 \le k \le 1
 $$
 
-√(L₁L₂) is the geometric mean of the two inductances, and it is the largest M possible.
+√(L₁L₂) is a kind of average of the two inductances (the geometric mean). M can never be bigger than this.
 
-**Where it comes from:** only a fraction k₁ of coil 1's flux reaches coil 2, and a fraction k₂ goes the other way. So M = k₁N₂Φ₁/i₁ and also M = k₂N₁Φ₂/i₂, where Φ₁ and Φ₂ are each coil's own flux. Multiply the two, and use L₁ = N₁Φ₁/i₁ and L₂ = N₂Φ₂/i₂:
+**Where it comes from:** only part of coil 1's flux reaches coil 2. Call that fraction k₁. Going the other way, call it k₂. So M = k₁N₂Φ₁/i₁ and also M = k₂N₁Φ₂/i₂, where Φ₁ and Φ₂ are each coil's own flux. Multiply the two, and use L₁ = N₁Φ₁/i₁ and L₂ = N₂Φ₂/i₂:
 
 $$
 M^2 = k_1k_2L_1L_2 \;\Rightarrow\; M = k\sqrt{L_1L_2}, \quad k = \sqrt{k_1k_2}
 $$
 
 - k = 0: no coupling.
-- Small k: loosely coupled, such as some wireless chargers.
-- k near 1: tightly coupled, such as an iron-core transformer.
+- Small k: the coils share little flux, such as in some wireless chargers.
+- k near 1: the coils share almost all the flux, such as in an iron-core transformer.
 
-**Example:** L₁ = 4 mH, L₂ = 9 mH, M = 3 mH gives k = 3/6 = 0.5. In series the total is L₁ + L₂ ± 2M: 19 mH aiding, 7 mH opposing.
+**Example:** L₁ = 4 mH, L₂ = 9 mH, M = 3 mH gives k = 3/6 = 0.5. In series the total is L₁ + L₂ ± 2M: 19 mH if the coils help each other, and 7 mH if they fight each other.
 
 The energy stored is ½L₁i₁² + ½L₂i₂² ± Mi₁i₂. In [phasor](/notes/ac-circuits-and-phasors/) form, d/dt becomes jω, so V₁ = jωL₁I₁ ± jωMI₂.
 
 ## Polarity of the induced voltage
 
-Lenz’s law: the induced voltage opposes the change in flux that causes it. Its sign depends on which way each coil is wound, and the dots record that without drawing the windings.
+**Lenz’s law:** the new voltage pushes against the change that caused it. Its direction depends on which way each coil is wound. The dots tell you this without drawing the windings.
 
 **Dot rule:** a current **entering** the dotted end of one coil, and increasing, makes the dotted end of the other coil **positive**. A current entering the undotted end makes the other coil's undotted end positive.
 
@@ -142,11 +142,11 @@ $$
 
 ## Deriving the energy in coupled coils
 
-Take both currents entering the dots, and raise them one at a time.
+Let both currents go into the dots, and turn them up one at a time.
 
 **Step 1.** Keep i₂ = 0 and raise i₁ from 0 to I₁. Only L₁ stores energy: ½L₁I₁².
 
-**Step 2.** Hold i₁ = I₁ and raise i₂ from 0 to I₂. Coil 2 takes ½L₂I₂². The changing i₂ also induces M di₂/dt in coil 1, so the source holding I₁ must supply extra energy:
+**Step 2.** Keep i₁ = I₁ and raise i₂ from 0 to I₂. Coil 2 takes ½L₂I₂². The changing i₂ also creates a voltage M di₂/dt in coil 1, so the source holding I₁ steady must give extra energy:
 
 $$
 \int M\frac{di_2}{dt}\,I_1\,dt = MI_1\int_0^{I_2} di_2 = MI_1I_2
@@ -158,23 +158,23 @@ $$
 E(t) = \tfrac{1}{2}L_1i_1(t)^2 + \tfrac{1}{2}L_2i_2(t)^2 + M\,i_1(t)\,i_2(t)
 $$
 
-If one current enters a dot and the other leaves, the last term is −M i₁i₂. Raising the currents in the other order gives the same energy, which shows M is the same in both directions. Energy can never be negative here, which forces M ≤ √(L₁L₂).
+If one current goes into a dot and the other comes out, the last term is −M i₁i₂. Turning the currents up in the other order gives the same energy, so M is the same both ways. The stored energy can never be negative, so M ≤ √(L₁L₂).
 
 ## Linear transformer
 
-This part and the ideal transformer use phasors and impedance, so read [AC and phasors](/notes/ac-circuits-and-phasors/) first and come back.
+This part and the ideal transformer use phasors and impedance. Read [AC and phasors](/notes/ac-circuits-and-phasors/) first, then come back.
 
-Two coupled coils on a core that does not saturate. With a source on coil 1 and a load Z_L on coil 2, the input impedance is:
+Take two linked coils on a core that is not full of flux (not **saturated**). Put a source on coil 1 and a load Z_L on coil 2. The impedance the source sees is:
 
 $$
 Z_{in} = R_1 + j\omega L_1 + \frac{\omega^2M^2}{R_2 + j\omega L_2 + Z_L}
 $$
 
-The last term is the load reflected back to the source side, and it does not depend on the dot positions. If the coils share a common bottom terminal with dots at the top, they can be replaced by a T of three inductors: L₁ − M, L₂ − M, and M down the middle.
+The last term is the load as seen from the source side (the **reflected** load). It does not depend on where the dots are. If the two coils share a bottom wire and have their dots at the top, you can swap them for a T shape of three inductors: L₁ − M, L₂ − M, and M down the middle.
 
 ## Two inductors: the transformer
 
-Two coils share a changing flux, usually through an iron or ferrite core. For an ideal transformer:
+Two coils share a changing flux, usually through a core made of iron or ferrite (a magnetic ceramic). For an ideal (perfect) transformer:
 
 <figure class="diagram"><svg viewBox="0 0 760 330" role="img" aria-label="A shared core links two coils" font-size="13"><text x="24" y="28" font-size="15" font-weight="600" style="fill:var(--text)">A shared core links two coils</text><path d="M250 60H510V280H250ZM300 100V240H460V100Z" fill-rule="evenodd" fill-opacity="0.12" stroke-width="1.5" style="fill:var(--accent-2);stroke:var(--text)"></path><g stroke-width="3" style="stroke:var(--text)"><line x1="240" y1="110" x2="310" y2="116"></line><line x1="240" y1="123" x2="310" y2="129"></line><line x1="240" y1="136" x2="310" y2="142"></line><line x1="240" y1="149" x2="310" y2="155"></line><line x1="240" y1="162" x2="310" y2="168"></line><line x1="240" y1="175" x2="310" y2="181"></line><line x1="240" y1="188" x2="310" y2="194"></line><line x1="240" y1="201" x2="310" y2="207"></line><line x1="240" y1="214" x2="310" y2="220"></line><line x1="240" y1="227" x2="310" y2="233"></line><line x1="450" y1="145" x2="520" y2="151"></line><line x1="450" y1="167" x2="520" y2="173"></line><line x1="450" y1="189" x2="520" y2="195"></line></g><text x="222" y="166" text-anchor="end" font-weight="600" style="fill:var(--text)">Primary</text><text x="222" y="186" text-anchor="end" style="fill:var(--text)">more turns, 120 V</text><text x="540" y="166" font-weight="600" style="fill:var(--text)">Secondary</text><text x="540" y="186" style="fill:var(--text)">fewer turns, 12 V</text><text x="380" y="310" text-anchor="middle" style="fill:var(--text)">changing flux travels around the core</text></svg></figure>
 
@@ -182,36 +182,36 @@ $$
 \frac{V_s}{V_p} = \frac{N_s}{N_p} \qquad \frac{I_s}{I_p} = \frac{N_p}{N_s}
 $$
 
-With a 10:1 turns ratio, 120 V becomes 12 V. Power is not created: stepping voltage down steps the available current up.
+With a 10:1 turns ratio, 120 V becomes 12 V. No power is created. When the voltage goes down, the current you can draw goes up.
 
-A transformer needs changing current, so steady DC does not pass through it.
+A transformer only works with a changing current, so steady DC does not get through.
 
 ## The ideal transformer in detail
 
-An ideal transformer has k = 1, no losses, and infinite self-inductances with a fixed ratio L₂/L₁ = n², where n = N₂/N₁. With dots at the top, i₁ entering its dot and i₂ leaving its dot:
+An ideal transformer has k = 1 and no losses. Its two inductances are endlessly large but keep a fixed ratio L₂/L₁ = n², where n = N₂/N₁. With dots at the top, i₁ going into its dot and i₂ coming out of its dot:
 
 $$
 \frac{V_2}{V_1} = n \qquad \frac{I_2}{I_1} = \frac{1}{n}
 $$
 
-Flipping one dot or one reference direction adds a minus sign. Attaching impedances does not change these ratios. It only sets how much current flows.
+Flipping one dot or one arrow adds a minus sign. Adding parts to the circuit does not change these ratios. It only changes how much current flows.
 
-**Reflected impedance.** A load Z_L on the secondary looks like this from the primary:
+**Reflected impedance.** From the input side (the **primary**), a load Z_L on the output side (the **secondary**) looks like this:
 
 $$
 Z_{in} = \frac{V_1}{I_1} = \frac{V_2/n}{nI_2} = \frac{Z_L}{n^2}
 $$
 
-**It follows from the coupled coils:** with M² = L₁L₂,
+**This follows from the linked coils:** with M² = L₁L₂,
 
 $$
 Z_{in} = j\omega L_1 + \frac{\omega^2L_1L_2}{j\omega L_2+Z_L} = \frac{j\omega L_1Z_L}{j\omega L_2+Z_L} \;\to\; \frac{L_1}{L_2}Z_L = \frac{Z_L}{n^2}
 $$
 
-**Solving a circuit:** move the secondary load to the primary as Z_L/n², solve, then scale back.
+**Solving a circuit:** move the output load to the input side as Z_L/n², solve, then convert back.
 
 **Example:** n = 1/10, V₁ = 120 V, Z_L = 8 Ω. Then V₂ = 12 V, I₂ = 1.5 A, I₁ = 0.15 A and Z_in = 800 Ω. Both sides carry 18 W.
 
 ## One inductor can also change voltage
 
-Switching DC converters do it with a single inductor. Ideally, with duty cycle D and continuous inductor current, a buck gives D·V\_in and a boost gives V\_in/(1 - D).
+DC converters that switch on and off very fast can do it with one inductor. In the ideal case, the current never drops to zero. With **duty cycle** D (the fraction of time the switch is on), a **buck** converter gives D·V\_in and a **boost** converter gives V\_in/(1 - D).

@@ -3,7 +3,7 @@ title: "Superposition, source transformation and dependent sources"
 topic: "Circuits"
 course: "ELE202"
 order: 6
-summary: "Three ways to simplify a circuit, and how to solve circuits with controlled sources, with worked examples."
+summary: "Three ways to make a circuit simpler, and how to solve circuits with controlled sources, with examples."
 date: 2026-12-25
 draft: false
 ---
@@ -12,13 +12,13 @@ draft: false
 
 ## Superposition
 
-In a linear circuit with several independent sources, solve for one source at a time and add the results.
+If a circuit is **linear** and has several separate sources, solve it with one source at a time, then add the answers.
 
 - Turn off a voltage source by replacing it with a **short**.
 - Turn off a current source by replacing it with an **open**.
 - Leave dependent sources **on**.
 
-Take the node analysis example from the DC page: 12 V through 6 Ω into node A, 3 Ω from A to ground, and 1 A into A.
+Take the example from the DC page: 12 V through 6 Ω into point A, 3 Ω from A to ground, and 1 A going into A.
 
 | Source acting | V at A |
 | --- | --- |
@@ -30,13 +30,13 @@ Add voltages or currents, never powers.
 
 ## Source transformation
 
-A voltage source V in series with R behaves, at its terminals, like a current source V/R in parallel with R.
+A voltage source V in series with a resistor R acts, from the outside, just like a current source V/R beside R. Swapping one for the other is a **source transformation**.
 
 In the same circuit, 12 V with 6 Ω becomes 2 A beside 6 Ω. The two current sources give 3 A into 6 ∥ 3 = 2 Ω, so V = 6 V again.
 
 ## Dependent sources
 
-A dependent source's value is set by a voltage or current elsewhere. It is drawn as a diamond. Transistors and op-amps are modelled this way.
+A **dependent source** has a value that depends on a voltage or current somewhere else. It is drawn as a diamond. We use these to model transistors and op-amps (operational amplifiers).
 
 | Name | Output | Set by |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ A dependent source's value is set by a voltage or current elsewhere. It is drawn
 | Current-controlled voltage source | voltage | a current |
 | Current-controlled current source | current | a current |
 
-**Method:** write KCL or KVL as usual, then add one equation for the controlling quantity.
+**Method:** write KCL or KVL as usual, then add one more equation for the value the source depends on.
 
 ### Example 1: current-controlled current source
 
@@ -57,17 +57,17 @@ $$
 
 ### Example 2: its Thévenin equivalent
 
-At terminals A and ground, the open circuit voltage is 6 V. Short A to ground: iₓ = 5 mA, so the short circuit current is 3iₓ = 15 mA.
+Between point A and ground, the voltage with nothing connected is 6 V. Now connect A straight to ground: iₓ = 5 mA, so the current through that wire is 3iₓ = 15 mA.
 
 $$
 R_{th} = \frac{V_{oc}}{I_{sc}} = \frac{6}{0.015} = 400\ \Omega
 $$
 
-So the circuit acts as 6 V in series with 400 Ω. The Norton form is 15 mA beside 400 Ω. With dependent sources you cannot find R\_th by just combining resistors.
+So the circuit acts like 6 V in series with 400 Ω. The Norton form is 15 mA beside 400 Ω. With dependent sources, you cannot find R\_th just by combining resistors.
 
 ### Example 3: voltage-controlled voltage source
 
-12 V drives 4 Ω and 2 Ω in series with a source of 2v₂ that opposes it, where v₂ is across the 2 Ω.
+12 V drives 4 Ω and 2 Ω in series with a source of 2v₂ that pushes the other way. v₂ is the voltage across the 2 Ω.
 
 $$
 12 = 4i + 2i + 2(2i) \;\Rightarrow\; i = 1.2\text{ A},\; v_2 = 2.4\text{ V}

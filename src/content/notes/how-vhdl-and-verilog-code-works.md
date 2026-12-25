@@ -1,7 +1,7 @@
 ---
 title: "How VHDL and Verilog code works"
 topic: "Digital logic"
-summary: "The structure of a design file in both languages, how the statements behave and templates to start from."
+summary: "How a design file is laid out in both languages, how the statements behave, and templates to start from."
 date: 2026-12-25
 draft: false
 order: 16
@@ -11,7 +11,7 @@ order: 16
 
 ## The big idea
 
-You are describing circuits. Three kinds of description cover most designs:
+You are describing circuits, not giving a list of steps. Three kinds of description cover most designs:
 
 | Style | What you write | What you get |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ You are describing circuits. Three kinds of description cover most designs:
 2. `entity`: the name, generics (settings) and ports.
 3. `architecture`: declarations (signals, types) before `begin`, hardware after it.
 
-Statements in the architecture run at the same time. Inside a `process`, statements are read in order. A process re-runs when a signal in its **sensitivity list** changes. A signal assigned in a process updates when the process pauses, while a `variable` updates immediately.
+Statements in the architecture run at the same time. Inside a `process`, statements are read in order. A process runs again when a signal in its **sensitivity list** (the signals it watches) changes. A signal set in a process updates when the process pauses, but a `variable` updates right away.
 
 ```vhdl
 library ieee;
@@ -75,7 +75,7 @@ end architecture;
 
 ## Rules that save debugging
 
-- One signal should be driven from one place.
-- Give every output a value on every path of a combinational block, or you get a latch.
-- Keep clocked and combinational logic in separate blocks.
-- Simulate with a **testbench**: a design with no ports that drives your circuit and checks the results.
+- Each signal should be set from only one place.
+- In a block without a clock, give every output a value in every case. If you do not, you get a **latch** (unwanted memory).
+- Keep clocked logic and combinational logic in separate blocks.
+- Simulate with a **testbench**: a design with no inputs or outputs of its own that drives your circuit and checks the results.

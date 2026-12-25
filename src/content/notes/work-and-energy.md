@@ -3,7 +3,7 @@ title: "Work, energy and power"
 topic: "Physics: mechanics"
 course: "PCS 211"
 order: 6
-summary: "Work done by forces, kinetic and potential energy, conservation and power."
+summary: "Work done by forces, energy of motion and stored energy, conservation and power."
 date: 2026-12-25
 draft: false
 ---
@@ -30,7 +30,7 @@ So the net work equals the change in **kinetic energy**, ½mv².
 
 ## Potential energy
 
-Some forces, such as gravity and springs, give back the work stored against them. They are **conservative**.
+Some forces, such as gravity and springs, give back the work you do against them. They are called **conservative** forces.
 
 | Store | Energy |
 | --- | --- |
@@ -39,7 +39,7 @@ Some forces, such as gravity and springs, give back the work stored against them
 
 ## Conservation
 
-With only conservative forces doing work, kinetic plus potential energy stays constant. With friction, the missing amount becomes heat.
+If only conservative forces do work, the energy of motion plus the stored energy stays the same. With friction, the missing energy turns into heat.
 
 <figure class="diagram"><svg viewBox="0 0 640 200" role="img" aria-label="A ball sliding from rest down a 5 metre frictionless ramp reaches 9.90 metres per second"><path d="M80 40C180 40 220 180 340 180H560" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="96" cy="34" r="10" style="fill:var(--accent-2)"/><path d="M60 40V180" style="stroke:var(--muted);stroke-width:2;fill:none"/><text x="50" y="115" text-anchor="end" style="fill:var(--text);font-size:14px">5 m</text><path d="M430 166L520 166M511 162L520 166L511 170" style="stroke:var(--accent-2);stroke-width:2;fill:none"/><text x="475" y="152" text-anchor="middle" style="fill:var(--text);font-size:14px">9.90 m/s</text><text x="96" y="16" text-anchor="middle" style="fill:var(--text);font-size:12px">at rest</text></svg></figure>
 

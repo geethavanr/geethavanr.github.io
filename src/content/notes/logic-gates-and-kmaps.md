@@ -9,7 +9,7 @@ draft: false
 
 **Read first:** [number systems and Boolean algebra](/notes/number-systems-and-boolean-algebra/).
 
-Each gate below shows its symbol, its K-map (Karnaugh map) and its timing graph. In the graphs, time runs left to right through every input combination.
+Each gate below shows its symbol, its K-map (Karnaugh map) and its timing graph. In the graphs, time goes from left to right and tries every mix of inputs.
 
 ## NOT
 
@@ -55,7 +55,7 @@ Each gate below shows its symbol, its K-map (Karnaugh map) and its timing graph.
 
 ## Multiplexer (2 to 1)
 
-A multiplexer is a selector. It has two data inputs and one select signal, and **the select signal decides which input passes to the output**.
+A **multiplexer** is a selector. It has two data inputs and one select signal, and **the select signal decides which input goes to the output**.
 
 | S | Y |
 | --- | --- |
@@ -66,7 +66,7 @@ $$
 Y = \overline{S}\,D_0 + S\,D_1
 $$
 
-Think of a railway switch: S sets the track, and only that input gets through.
+Think of a railway switch: S sets which track is connected, and only that input gets through.
 
 <figure class="diagram"><svg viewBox="0 0 640 190" role="img" aria-label="Multiplexer symbol and K-map"><path d="M110 30L180 60V130L110 160Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M60 65H110M60 125H110M145 145V175M180 95H220" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="52" y="70" text-anchor="end" style="fill:var(--text);font-size:14px">D0</text><text x="52" y="130" text-anchor="end" style="fill:var(--text);font-size:14px">D1</text><text x="155" y="178" text-anchor="start" style="fill:var(--text);font-size:14px">S</text><text x="228" y="100" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><text x="143" y="100" text-anchor="middle" style="fill:var(--text);font-size:14px">MUX</text><text x="410" y="34" text-anchor="middle" style="fill:var(--text);font-size:14px">K-map</text><text x="324" y="54" text-anchor="end" style="fill:var(--muted);font-size:12px">S \ D0 D1</text><text x="350" y="54" text-anchor="middle" style="fill:var(--muted);font-size:12px">00</text><text x="390" y="54" text-anchor="middle" style="fill:var(--muted);font-size:12px">01</text><text x="430" y="54" text-anchor="middle" style="fill:var(--muted);font-size:12px">11</text><text x="470" y="54" text-anchor="middle" style="fill:var(--muted);font-size:12px">10</text><text x="320" y="85" text-anchor="end" style="fill:var(--muted);font-size:12px">0</text><rect x="330" y="60" width="40" height="40" style="fill:var(--surface);stroke:var(--muted)"/><text x="350" y="85" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="370" y="60" width="40" height="40" style="fill:var(--surface);stroke:var(--muted)"/><text x="390" y="85" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="410" y="60" width="40" height="40" style="fill:var(--surface);stroke:var(--muted)"/><rect x="414" y="64" width="32" height="32" rx="8" style="fill:none;stroke:var(--accent-2);stroke-width:2"/><text x="430" y="85" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="450" y="60" width="40" height="40" style="fill:var(--surface);stroke:var(--muted)"/><rect x="454" y="64" width="32" height="32" rx="8" style="fill:none;stroke:var(--accent-2);stroke-width:2"/><text x="470" y="85" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><text x="320" y="125" text-anchor="end" style="fill:var(--muted);font-size:12px">1</text><rect x="330" y="100" width="40" height="40" style="fill:var(--surface);stroke:var(--muted)"/><text x="350" y="125" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="370" y="100" width="40" height="40" style="fill:var(--surface);stroke:var(--muted)"/><rect x="374" y="104" width="32" height="32" rx="8" style="fill:none;stroke:var(--accent-2);stroke-width:2"/><text x="390" y="125" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="410" y="100" width="40" height="40" style="fill:var(--surface);stroke:var(--muted)"/><rect x="414" y="104" width="32" height="32" rx="8" style="fill:none;stroke:var(--accent-2);stroke-width:2"/><text x="430" y="125" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="450" y="100" width="40" height="40" style="fill:var(--surface);stroke:var(--muted)"/><text x="470" y="125" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text></svg></figure>
 
@@ -74,17 +74,17 @@ Think of a railway switch: S sets the track, and only that input gets through.
 
 ### CMOS circuit
 
-A single stage inverts, so this one produces Y'. Its NMOS (n-channel MOSFET) network is (S' AND D0) OR (S AND D1), and the PMOS (p-channel MOSFET) network is the dual.
+A single CMOS stage always inverts, so this one gives Y'. Its NMOS (n-channel MOSFET) network is (S' AND D0) OR (S AND D1). The PMOS (p-channel MOSFET) network is the **dual** (series and parallel swapped).
 
 <figure class="diagram"><svg viewBox="0 0 640 340" role="img" aria-label="CMOS stage producing the inverse of the multiplexer output"><text x="320" y="18" text-anchor="middle" style="fill:var(--text);font-size:14px">VDD</text><path d="M290.0 24H350.0M320.0 24V34" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M270.0 34V52.0H258.0V80.0H270.0V98.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M251.0 52.0V80.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="246.0" cy="66.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M241.0 66.0H232.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="228" y="71" text-anchor="end" style="fill:var(--text);font-size:14px">S'</text><path d="M370.0 34V52.0H358.0V80.0H370.0V98.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M351.0 52.0V80.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="346.0" cy="66.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M341.0 66.0H332.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="328" y="71" text-anchor="end" style="fill:var(--text);font-size:14px">D0</text><path d="M270.0 34H370.0M270.0 98.0H370.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M270.0 98.0V116.0H258.0V144.0H270.0V162.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M251.0 116.0V144.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="246.0" cy="130.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M241.0 130.0H232.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="228" y="135" text-anchor="end" style="fill:var(--text);font-size:14px">S</text><path d="M370.0 98.0V116.0H358.0V144.0H370.0V162.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M351.0 116.0V144.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="346.0" cy="130.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M341.0 130.0H332.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="328" y="135" text-anchor="end" style="fill:var(--text);font-size:14px">D1</text><path d="M270.0 98.0H370.0M270.0 162.0H370.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M320.0 162V178M320.0 170H450.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="458" y="175" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><circle cx="320.0" cy="170" r="4" style="fill:var(--accent-2)"/><path d="M270.0 178V196.0H258.0V224.0H270.0V242.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M251.0 196.0V224.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M251.0 210.0H232.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="228" y="215" text-anchor="end" style="fill:var(--text);font-size:14px">S'</text><path d="M270.0 242.0V260.0H258.0V288.0H270.0V306.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M251.0 260.0V288.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M251.0 274.0H232.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="228" y="279" text-anchor="end" style="fill:var(--text);font-size:14px">D0</text><path d="M370.0 178V196.0H358.0V224.0H370.0V242.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M351.0 196.0V224.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M351.0 210.0H332.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="328" y="215" text-anchor="end" style="fill:var(--text);font-size:14px">S</text><path d="M370.0 242.0V260.0H358.0V288.0H370.0V306.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M351.0 260.0V288.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M351.0 274.0H332.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="328" y="279" text-anchor="end" style="fill:var(--text);font-size:14px">D1</text><path d="M270.0 178H370.0M270.0 306H370.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M320.0 306V316M302.0 316H338.0M308.0 323H332.0M314.0 330H326.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="16" y="98" text-anchor="start" style="fill:var(--muted);font-size:14px">pull-up (PMOS)</text><text x="16" y="242" text-anchor="start" style="fill:var(--muted);font-size:14px">pull-down (NMOS)</text></svg></figure>
 
-Add an inverter after it to get Y, and one for S': 12 transistors in total.
+Add an inverter after it to get Y, and another to make S': 12 transistors in total.
 
-A smaller design uses two **transmission gates**, each an NMOS and a PMOS side by side acting as a switch. S and S' turn on exactly one of them. With the inverter for S it takes 6 transistors. The pair is used because the NMOS passes a 0 well and the PMOS passes a 1 well. Unlike the gate above, it does not restore a weak signal.
+A smaller design uses two **transmission gates**, each an NMOS and a PMOS side by side acting as a switch. S and S' turn on exactly one of them. With the inverter for S, it takes 6 transistors. Both kinds are used because the NMOS passes a 0 well and the PMOS passes a 1 well. Unlike the gate above, it does not clean up a weak signal.
 
 ## Lookup tables in an FPGA
 
-An FPGA (field programmable gate array) does not wire up separate AND and NOR (NOT OR) gates for your logic. It uses **lookup tables** (LUTs): a few stored bits, with a multiplexer that uses the inputs as select lines.
+An FPGA (field programmable gate array) is a chip you can rewire with code. It does not build separate AND and NOR (NOT OR) gates for your logic. It uses **lookup tables** (LUTs): a few stored bits, with a multiplexer that uses the inputs as select lines.
 
 For two inputs, store four bits, one for each row of the truth table. Storing 0010 gives an output of 1 only when x1 = 1 and x2 = 0:
 
@@ -101,23 +101,23 @@ $$
 F = x_1\,\overline{x_2}
 $$
 
-Change the stored bits and the same hardware becomes any two-input function: 0001 is AND, 0111 is OR, 0110 is XOR (exclusive OR). An n-input LUT stores 2ⁿ bits. Real FPGAs commonly use 4 to 6 inputs, and chain LUTs for bigger functions. See [VHDL and Verilog](/notes/vhdl-and-verilog/) for how code gets mapped onto them.
+Change the stored bits and the same hardware becomes any function of two inputs: 0001 is AND, 0111 is OR, 0110 is XOR (exclusive OR). An n-input LUT stores 2ⁿ bits. Real FPGAs often use 4 to 6 inputs, and join LUTs together for bigger functions. See [VHDL and Verilog](/notes/vhdl-and-verilog/) for how code gets placed onto them.
 
 ## Buffers
 
-A buffer's output equals its input: Y = A. It changes no logic, but it restores a weak signal, can drive a larger load and adds a little delay. In CMOS (complementary metal oxide semiconductor) it is two inverters in a row, 4 transistors.
+A **buffer** gives out what it takes in: Y = A. It does not change the logic, but it cleans up a weak signal, can drive more things and adds a little delay. In CMOS (complementary metal oxide semiconductor) it is two inverters in a row, 4 transistors.
 
 <figure class="diagram"><svg viewBox="0 0 640 145" role="img" aria-label="Symbols of a buffer and a tri-state buffer"><path d="M110 48L150 70L110 92Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M70 70H110M150 70H190" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="62" y="75" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="198" y="75" text-anchor="start" style="fill:var(--text);font-size:14px">Y = A</text><text x="130" y="130" text-anchor="middle" style="fill:var(--text);font-size:14px">buffer</text><path d="M410 48L450 70L410 92Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M370 70H410M450 70H490M430 59V30H390" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="362" y="75" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="498" y="75" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><text x="382" y="35" text-anchor="end" style="fill:var(--text);font-size:14px">EN</text><text x="430" y="130" text-anchor="middle" style="fill:var(--text);font-size:14px">tri-state buffer</text></svg></figure>
 
 ### Fan-out and load
 
-**Fan-out** is the number of gate inputs that one output drives. Each input adds capacitance, so more fan-out means slower edges and more delay.
+**Fan-out** is the number of gate inputs that one output feeds. Each input adds capacitance, so more fan-out means the signal changes more slowly and arrives later.
 
-When the load is large, a buffer (often a chain of inverters, each bigger than the last) takes over the driving. It adds some delay of its own, but the total is shorter than a small gate struggling with the whole load. Splitting the loads among several buffers also works.
+When there is a lot to drive, a buffer (often a chain of inverters, each bigger than the last) does the job. It adds some delay of its own, but the total is still less than a small gate struggling with everything. You can also split the load between several buffers.
 
 ### Tri-state buffers
 
-A tri-state buffer has a third output state, **high impedance (Z)**: it is disconnected from the wire. This lets several devices share one wire, as long as only one is enabled at a time.
+A **tri-state buffer** has a third output state, **high impedance (Z)**: it is as if it is unplugged from the wire. This lets several devices share one wire, as long as only one is switched on at a time.
 
 | EN | A | Y |
 | --- | --- | --- |
@@ -125,8 +125,8 @@ A tri-state buffer has a third output state, **high impedance (Z)**: it is disco
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
-The CMOS core is a tri-state **inverter**. When EN = 0, both the pull-up and pull-down are cut off. Put an inverter in front to make it a buffer.
+Inside it is a tri-state **inverter**. When EN (enable) = 0, both the path to V_DD and the path to ground are cut off. Put an inverter in front to make it a buffer.
 
 <figure class="diagram"><svg viewBox="0 0 640 340" role="img" aria-label="Tri-state inverter with two PMOS and two NMOS in series"><text x="320" y="18" text-anchor="middle" style="fill:var(--text);font-size:14px">VDD</text><path d="M290 24H350M320 24V34" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M320.0 34V52.0H308.0V80.0H320.0V98.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 52.0V80.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="296.0" cy="66.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M291.0 66.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="71" text-anchor="end" style="fill:var(--text);font-size:14px">EN'</text><path d="M320.0 98.0V116.0H308.0V144.0H320.0V162.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 116.0V144.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="296.0" cy="130.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M291.0 130.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="135" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><path d="M320 162V178M320 170H390" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="398" y="175" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><path d="M320.0 178V196.0H308.0V224.0H320.0V242.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 196.0V224.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M301.0 210.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="215" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><path d="M320.0 242.0V260.0H308.0V288.0H320.0V306.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 260.0V288.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M301.0 274.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="279" text-anchor="end" style="fill:var(--text);font-size:14px">EN</text><path d="M320 306V316M302 316H338M308 323H332M314 330H326" style="stroke:var(--text);stroke-width:2;fill:none"/></svg></figure>
 
-NAND (NOT AND) and NOR are **universal**: any logic function can be built from only one of them. Next: [CMOS circuits from K-maps](/notes/cmos-circuits-from-kmaps/).
+NAND (NOT AND) and NOR are **universal**: you can build any logic function using only one of them. Next: [CMOS circuits from K-maps](/notes/cmos-circuits-from-kmaps/).

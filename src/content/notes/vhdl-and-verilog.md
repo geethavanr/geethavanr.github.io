@@ -1,7 +1,7 @@
 ---
 title: "VHDL and Verilog"
 topic: "Digital logic"
-summary: "Hardware description languages: what they describe, how they become real circuits, and examples in both."
+summary: "Languages that describe hardware: what they describe, how they become real circuits, and examples in both."
 date: 2026-12-25
 draft: false
 order: 15
@@ -11,20 +11,20 @@ order: 15
 
 ## What they really are
 
-VHDL (VHSIC Hardware Description Language, where VHSIC means very high speed integrated circuit) and Verilog describe **hardware**, not a list of steps for a processor. Separate statements and blocks all exist and run at the same time, like parts on a circuit board.
+VHDL (VHSIC Hardware Description Language, where VHSIC means very high speed integrated circuit) and Verilog describe **hardware**. They are not a list of steps for a processor. All the statements and blocks exist and run at the same time, like parts on a circuit board.
 
 ## From code to hardware
 
-1. **Simulate:** a testbench applies inputs and checks outputs.
-2. **Synthesize:** a tool turns the description into gates and flip-flops.
+1. **Simulate:** a test program (**testbench**) feeds in inputs and checks the outputs.
+2. **Synthesize:** a software tool turns your description into gates and flip-flops.
 3. **Place and route:** the parts are placed and wired, on an FPGA (field programmable gate array) or a chip.
-4. **Timing analysis:** check that every path meets setup and hold.
+4. **Timing analysis:** check that every path meets the setup and hold times.
 
-An FPGA builds logic from small lookup tables, which are tiny programmable truth tables, plus flip-flops and programmable wiring.
+An FPGA builds logic from **lookup tables** (tiny truth tables you can program), plus flip-flops and wiring you can program.
 
 ## Introduction to CAD tools
 
-Computer aided design tools turn a design into working hardware. Common ones are Intel Quartus Prime and AMD Vivado for FPGAs, with ModelSim or GHDL for simulation.
+Design software turns your design into working hardware. Common ones are Intel Quartus Prime and AMD Vivado for FPGAs, with ModelSim or GHDL for simulation.
 
 | Stage | What happens |
 | --- | --- |
@@ -170,8 +170,8 @@ end architecture;
 
 - In Verilog, use `<=` in clocked blocks and `=` in combinational blocks.
 - If a combinational block does not assign a signal in every case, you get an unwanted latch.
-- Not everything that simulates can be synthesized, such as delays like `#5`.
+- Some things work in simulation but cannot be turned into hardware, such as delays like `#5`.
 
 ## VHDL or Verilog?
 
-VHDL is strongly typed and more wordy. Verilog is shorter and looks a bit like C. The hardware ideas are the same.
+VHDL is strict about types and needs more typing. Verilog is shorter and looks a bit like C. The hardware ideas are the same.

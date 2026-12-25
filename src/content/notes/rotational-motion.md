@@ -3,7 +3,7 @@ title: "Rotational motion"
 topic: "Physics: mechanics"
 course: "PCS 211"
 order: 8
-summary: "Angles, moment of inertia, torque and rolling, matched one to one with straight line motion."
+summary: "Angles, moment of inertia, torque and rolling, each matched with its straight-line version."
 date: 2026-12-25
 draft: false
 ---
@@ -29,7 +29,7 @@ With constant α: ω = ω₀ + αt and θ = ω₀t + ½αt².
 
 ## Moment of inertia
 
-I = ∫r² dm measures how hard it is to change the spin. Mass far from the axis counts more.
+I = ∫r² dm measures how hard it is to change the spin. Mass that is far from the axis counts for more.
 
 | Body of mass m | I about its centre |
 | --- | --- |
@@ -44,7 +44,7 @@ A 2 kg disk of radius 0.3 m has I = 0.09 kg·m². A moment of 0.45 N·m gives α
 
 ## Rolling
 
-A disk rolling without slipping has v = rω and both kinds of kinetic energy. Down a height h:
+A disk rolling without slipping has v = rω, and it has both kinds of energy of motion: moving and spinning. Rolling down a height h:
 
 $$
 mgh = \tfrac12mv^2 + \tfrac12\left(\tfrac12mr^2\right)\frac{v^2}{r^2} = \tfrac34mv^2 \;\Rightarrow\; v = \sqrt{\tfrac43gh}

@@ -13,15 +13,15 @@ draft: false
 
 1. Cut the diagram wherever any input changes.
 2. In each slice, read the inputs and the output. That is one truth table row.
-3. Put the rows into a K-map (Karnaugh map). A combination that never appears is unknown, so treat it as a don't care only if the question allows it.
+3. Put the rows into a K-map (Karnaugh map). If a mix of inputs never appears, you do not know its output. Treat it as a don't care only if the question allows it.
 4. Circle the groups and write the sum of products.
 5. Draw the gates.
 
-If the same inputs give two different outputs, it is not simple combinational logic: look for memory, a clock or delay.
+If the same inputs give two different outputs, it is not plain logic (**combinational** logic): there may be memory, a clock or a delay.
 
 ## Circuit to timing diagram
 
-Go slice by slice, put the input values into the circuit's expression and draw the output. To pick the matching circuit from a list, find one slice where two choices disagree and check it against the graph.
+Go slice by slice, put the input values into the circuit's formula and draw the output. To pick the matching circuit from a list, find one slice where two choices disagree and check it against the graph.
 
 ## Example 1
 
@@ -85,7 +85,7 @@ $$
 
 ### d) One CMOS circuit directly
 
-Invert F and use De Morgan to get the pull-down condition:
+Invert F and use De Morgan to find when the output is pulled down:
 
 $$
 \overline{F} = x_4\,(x_1+x_2+x_3)

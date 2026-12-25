@@ -2,14 +2,14 @@
 title: "Limits and continuity"
 topic: "Introductory calculus"
 order: 3
-summary: "A limit is the value a function approaches, even if it never takes that value there."
+summary: "A limit is the value a function gets close to, even if it never equals it there."
 date: 2026-12-25
 draft: false
 ---
 
 **Read first:** [functions](/notes/functions-refresher/), [trig identities](/notes/trig-identities/).
 
-A limit is the value a function approaches, even if it never takes that value there.
+A limit is the value a function gets close to, even if it never equals it there.
 
 ## Removing a hole
 
@@ -23,17 +23,17 @@ At x = 1 the original is 0/0, but everywhere nearby it equals x + 1.
 
 ## 0/0 is an indeterminate form
 
-Getting 0/0 does not mean the limit is 0, 1 or undefined. It means substitution has not told you the answer yet, so you need another method.
+Getting 0/0 does not mean the answer is 0, 1 or undefined. It means plugging in the number did not work, so you need another method. This is called an **indeterminate form**.
 
 ## L’Hôpital’s rule
 
-For 0/0 (or ∞/∞), differentiate the top and the bottom separately, then take the limit again:
+If you get 0/0 (or ∞/∞), take the derivative of the top and of the bottom on their own, then try the limit again:
 
 $$
 \lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)}
 $$
 
-f and g must be differentiable near a, with g'(x) not zero there, and the new limit must exist or be ±∞. If you still get 0/0, you can apply it again. This is not the quotient rule.
+This works when both have derivatives near a, the bottom derivative is not zero there, and the new limit has an answer (or goes to infinity). If you still get 0/0, do it again. Note that this is not the quotient rule.
 
 $$
 \lim_{x\to1}\frac{x^2-1}{x-1} = \lim_{x\to1}\frac{2x}{1} = 2
@@ -41,25 +41,25 @@ $$
 
 ## Continuity
 
-f is continuous at a if f(a) exists, the limit exists, and the two are equal. A two-sided limit exists only when the left and right limits agree.
+A function is **continuous** at a point if you can draw through it without lifting your pen. That means f(a) exists, the limit exists, and they are equal. The limit only exists if coming from the left and from the right gives the same value.
 
 ## Derivation: sin x over x
 
-Comparing areas on the unit circle shows that, for small nonzero x in radians:
+Picture a slice of a circle with radius 1. Comparing the areas shows that, for a small angle x in radians (not zero):
 
 $$
 \cos x < \frac{\sin x}{x} < 1
 $$
 
-Both ends approach 1, so the middle is squeezed to 1. This is the step behind the derivative of sine.
+Both sides get close to 1, so the middle is squeezed to 1. We use this to find the derivative of sine.
 
 ## Methods to try, in order
 
 1. Substitute directly.
 2. If you get 0/0, factor or rationalize.
-3. For x to infinity in a rational function, divide by the highest power in the denominator.
+3. If x goes to infinity and you have a fraction of polynomials, divide top and bottom by the highest power on the bottom.
 4. L’Hôpital’s rule, only for 0/0 or ∞/∞ forms.
 
 ## Fun fact
 
-Newton and Leibniz built calculus in the 1600s. The rigorous idea of a limit came from Cauchy and Weierstrass in the 1800s.
+Newton and Leibniz invented calculus in the 1600s. Cauchy and Weierstrass gave limits an exact definition in the 1800s.

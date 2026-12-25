@@ -2,18 +2,18 @@
 title: "Operational amplifiers"
 topic: "Circuits"
 order: 13
-summary: "How op-amps work, their modes of operation, and how to solve op-amp circuits."
+summary: "How op-amps work, the ways they are used, and how to solve op-amp circuits."
 date: 2026-12-25
 draft: false
 ---
 
-An op-amp is a very high gain amplifier that amplifies the difference between its two inputs:
+An op-amp (operational amplifier) makes the difference between its two inputs much bigger:
 
 $$
 V_{out} = A\,(V_+ - V_-)
 $$
 
-A is huge, often around 100,000 or more. The output cannot go past the supply rails, which are the voltages that power the op-amp.
+A is huge, often 100,000 or more. The output cannot go past the **supply rails**, which are the voltages that power the op-amp.
 
 **Read first:** [Intro circuits: Ohm’s and Kirchhoff’s laws](/notes/intro-circuits/), [Electronic circuits: DC](/notes/dc-circuits/).
 
@@ -41,7 +41,7 @@ With **negative feedback** and the output **not saturated**:
 
 ## Virtual ground
 
-If the + input is grounded, rule 1 puts the − input at 0 V too. It is not actually wired to ground, so it is called a virtual ground.
+If the + input is connected to ground, rule 1 puts the − input at 0 V too. It is not really wired to ground, so we call it a **virtual ground**.
 
 ## How to solve a problem
 
@@ -61,11 +61,11 @@ $$
 \frac{V_{in}-0}{R_{in}} = \frac{0-V_{out}}{R_f} \;\Rightarrow\; V_{out} = -\frac{R_f}{R_{in}}V_{in}
 $$
 
-With Rin = 1 kΩ, Rf = 10 kΩ and Vin = 0.5 V, the output is −5 V. On ±12 V rails that is fine. With Vin = 2 V the formula gives −20 V, so the output clips near −12 V.
+With Rin = 1 kΩ, Rf = 10 kΩ and Vin = 0.5 V, the output is −5 V. With ±12 V supplies that is fine. With Vin = 2 V the formula gives −20 V, so the output gets cut off (**clips**) near −12 V.
 
 ## Summing amplifier
 
-The − input is a virtual ground, so each input drives its own current without affecting the others. They all flow through Rf:
+The − input is a virtual ground, so each input pushes its own current without affecting the others. All the currents flow through Rf:
 
 $$
 \frac{V_1}{R_1}+\frac{V_2}{R_2} = -\frac{V_{out}}{R_f} \;\Rightarrow\; V_{out} = -R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}\right)
@@ -87,7 +87,7 @@ $$
 \frac{V_1-V_-}{R_1} = \frac{V_- - V_{out}}{R_f} \;\Rightarrow\; V_{out} = \frac{R_f}{R_1}(V_2-V_1)
 $$
 
-This needs the two resistor ratios to match. The − input here sits at V+, so it is not a virtual ground.
+This only works if the two resistor ratios match. Here the − input sits at V+, so it is not a virtual ground.
 
 ## Common circuits
 
@@ -103,8 +103,8 @@ This needs the two resistor ratios to match. The − input here sits at V+, so i
 
 ## Real op-amps
 
-Gain drops as frequency rises (gain-bandwidth product), the output can only change so fast (slew rate), and there is a small input offset voltage.
+Real op-amps have limits. Gain drops as frequency goes up (**gain-bandwidth product**). The output can only change so fast (**slew rate**). There is also a small unwanted voltage at the input (**offset voltage**).
 
 ## Fun fact
 
-They are called operational because early ones performed mathematical operations, such as adding and integrating, in analog computers.
+They are called operational because early ones did math operations, such as adding and integrating, inside analog computers.

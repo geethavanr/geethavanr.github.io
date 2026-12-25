@@ -2,12 +2,12 @@
 title: "Fourier series and Fourier transform"
 topic: "Signals"
 order: 3
-summary: "Well-behaved signals can be broken into sine waves of different frequencies."
+summary: "Most signals you meet can be built by adding sine waves of different frequencies."
 date: 2026-12-25
 draft: false
 ---
 
-Well-behaved signals can be broken into sine waves of different frequencies.
+Most signals you meet can be built by adding sine waves of different frequencies.
 
 **Read first:** [integrals](/notes/integrals/), [AC circuits and phasors](/notes/ac-circuits-and-phasors/) and [RMS values](/notes/rms-values/).
 
@@ -23,13 +23,13 @@ $$
 a_n = \frac{2}{T}\int_T f(t)\cos n\omega_0 t\,dt \qquad b_n = \frac{2}{T}\int_T f(t)\sin n\omega_0 t\,dt
 $$
 
-**Where the formulas come from:** over one period, different sinusoids multiply and integrate to zero. Multiply the series by one of them, integrate, and only its own coefficient survives.
+**Where the formulas come from:** if you multiply two different sine waves from the series and integrate over one full cycle, you get zero. So multiply the whole series by one of them and integrate. Only its own term is left.
 
-A **harmonic** is a sine wave at a whole-number multiple n of the base frequency.
+A **harmonic** is a sine wave whose frequency is a whole number n times the base frequency.
 
 ## Building one: a square wave
 
-1. Take a wave that is +1 for half the period and -1 for the other half, starting positive.
+1. Take a wave that is +1 for half of each cycle and -1 for the other half, starting positive.
 2. It is odd, so every aₙ is 0.
 3. Integrating gives bₙ = 4/(nπ) for odd n and 0 for even n.
 
@@ -41,7 +41,7 @@ $$
 
 ## Symmetry shortcuts
 
-The DC (direct current) part is a₀/2, the average over one period. Check the symmetry before integrating:
+The DC (direct current) part is a₀/2, the average over one cycle. Look for symmetry before you integrate:
 
 | Symmetry | Test | What vanishes | Shortcut for what is left |
 | --- | --- | --- | --- |
@@ -50,27 +50,27 @@ The DC (direct current) part is a₀/2, the average over one period. Check the s
 | Half-wave | f(t − T/2) = −f(t) | a₀ and even harmonics | odd n: (4/T) ∫ over 0 to T/2 |
 | Quarter-wave | half-wave, and even or odd | only one set of odd harmonics is left | (8/T) ∫ over 0 to T/4 |
 
-A shifted wave can hide symmetry: subtract the DC level first and look again.
+A wave that is shifted up or down can hide symmetry. Subtract the average (DC level) first and look again.
 
 ## Solving a circuit with a periodic source
 
-A circuit driven by a periodic signal is a DC problem plus many AC (alternating current) problems.
+A circuit fed by a repeating signal is one DC problem plus many AC (alternating current) problems.
 
-1. Write the source as DC plus sinusoids.
-2. **DC:** capacitors are open and inductors are shorts.
+1. Write the source as a DC part plus sine waves.
+2. **DC:** treat capacitors as breaks and inductors as wires.
 3. **Each harmonic:** use phasors at nω₀, with impedances jnω₀L and 1/(jnω₀C).
 4. Turn each answer back into a time function.
-5. Add them by superposition. Never add phasors of different frequencies.
+5. Add them all up (**superposition**). Never add phasors of different frequencies.
 
 ## Average power, frequency by frequency
 
-Find the complex power at each frequency. Its real part is the average power, and those add:
+Find the complex power at each frequency. Its real part is the average power, and you can add those up:
 
 $$
 P = V_{dc}I_{dc} + \sum_{n=1}^{\infty}\tfrac12 V_nI_n\cos(\theta_{v,n}-\theta_{i,n})
 $$
 
-V_n and I_n are peak values, hence the ½. Cross terms between different frequencies average to zero. Also:
+V_n and I_n are peak values, which is why there is a ½. Terms that mix two different frequencies average to zero. Also:
 
 $$
 F_{rms}^2 = \left(\frac{a_0}{2}\right)^2 + \sum_{n=1}^{\infty}\frac{a_n^2+b_n^2}{2}
@@ -91,11 +91,11 @@ $$
 | n = 3 | 2.12 V | 10 + j30 Ω | 0.067 A | 0.023 W |
 | n = 5 | 1.27 V | 10 + j50 Ω | 0.025 A | 0.003 W |
 
-These terms give about 3.54 W. The higher harmonics add very little, because the inductor blocks them.
+These terms give about 3.54 W. The higher harmonics add very little, because the inductor blocks most of them.
 
 ## Fourier transform: any pulse
 
-Let the period grow without limit and the separate harmonics merge into a continuous spectrum:
+If the repeat time grows without limit, the separate harmonics blend into a smooth, continuous **spectrum** (spread of frequencies):
 
 $$
 X(f) = \int_{-\infty}^{\infty} x(t)e^{-j2\pi ft}\,dt \qquad x(t) = \int_{-\infty}^{\infty} X(f)e^{j2\pi ft}\,df
@@ -105,11 +105,11 @@ A pulse of height 1 and width T transforms to sin(πfT)/(πf). Shorter pulses sp
 
 ## Two ideas to remember
 
-- Convolution (sliding one signal across another, multiplying and adding) in time is multiplication in frequency.
-- Sample faster than twice the highest frequency to avoid aliasing, where a high frequency shows up disguised as a low one.
+- **Convolution** in time (sliding one signal across another, multiplying and adding) becomes simple multiplication in frequency.
+- Take samples more than twice as fast as the highest frequency. If you don't, a high frequency shows up disguised as a low one (**aliasing**).
 
 ## Fun facts
 
-- Lagrange doubted Fourier’s claim when he presented it in 1807.
-- Near a jump, the partial sums overshoot by about 9% of the jump (the Gibbs phenomenon).
-- JPEG (Joint Photographic Experts Group) images use a close relative, the discrete cosine transform.
+- Lagrange did not believe Fourier’s claim when Fourier presented it in 1807.
+- Near a sudden jump, the sum of the waves overshoots by about 9% of the jump (the **Gibbs phenomenon**).
+- JPEG (Joint Photographic Experts Group) pictures use a close relative of it, the discrete cosine transform.

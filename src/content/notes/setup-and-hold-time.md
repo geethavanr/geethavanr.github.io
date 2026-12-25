@@ -1,7 +1,7 @@
 ---
 title: "Setup and hold time, explained simply"
 topic: "Digital logic"
-summary: "Why a flip-flop needs its input to sit still for a moment before and after the clock edge, and what breaks if it doesn't."
+summary: "Why a flip-flop needs its input to stay still just before and just after the clock edge, and what breaks if it does not."
 date: 2026-12-18
 draft: false
 order: 11
@@ -9,7 +9,7 @@ order: 11
 
 **Read first:** [latches and flip-flops](/notes/latches-flip-flops-registers-and-counters/).
 
-A flip-flop only looks at its input `D` at the instant the clock rises. But "an instant" isn't quite true in real hardware. The input has to be **stable for a short window around the clock edge**, or the flip-flop can't decide what it saw.
+A flip-flop only looks at its input `D` at the moment the clock rises. But in real hardware that moment takes a little time. The input has to **stay the same for a short time around the clock edge**, or the flip-flop cannot tell what it saw.
 
 ## The two rules
 
@@ -28,7 +28,7 @@ Between two flip-flops there's some logic. Data leaves the first flip-flop, goes
 t_clk-to-q + t_logic(max) + t_su  ≤  T_clock
 ```
 
-If this fails, you can slow the clock down. That's why a design has a maximum frequency.
+If this fails, you can slow the clock down. That is why every design has a highest clock speed (**maximum frequency**).
 
 **Hold check** (is the path too fast?):
 
@@ -36,12 +36,12 @@ If this fails, you can slow the clock down. That's why a design has a maximum fr
 t_clk-to-q + t_logic(min)  ≥  t_h
 ```
 
-If this fails, slowing the clock **does not help**, because the clock period isn't in the equation. You have to add delay to the short path instead.
+If this fails, slowing the clock **does not help**, because the clock period is not in the formula. You have to add delay to the short path instead.
 
 ## What breaks if you violate them
 
-The flip-flop can go **metastable**: its output hovers between 0 and 1 for an unpredictable time before settling. Downstream logic may read it as either value, and the bug only shows up sometimes, which is the worst kind.
+The flip-flop can go **metastable**: its output hangs between 0 and 1 for an unknown time before it settles. The parts after it may read it as either value. The bug only shows up sometimes, which is the worst kind.
 
 ## The one-line version
 
-Setup is about the path being **too slow** for the clock. Hold is about the path being **too fast**, and no clock change will save you.
+Setup problems mean the path is **too slow** for the clock. Hold problems mean the path is **too fast**, and no change to the clock will save you.
