@@ -31,6 +31,23 @@ That is exactly a multiplexer with x as the select. Apply it again on each side,
 
 <figure class="diagram"><svg viewBox="0 0 640 190" role="img" aria-label="F built with one multiplexer selected by B"><path d="M280 30L350 60V130L280 160Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M220 65H280M220 125H280M315 145V175M350 95H410" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="212" y="70" text-anchor="end" style="fill:var(--text);font-size:14px">C</text><text x="212" y="130" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="325" y="180" text-anchor="start" style="fill:var(--text);font-size:14px">B</text><text x="418" y="100" text-anchor="start" style="fill:var(--text);font-size:14px">F</text><text x="315" y="100" text-anchor="middle" style="fill:var(--text);font-size:14px">MUX</text></svg></figure>
 
+## Synthesis using multiplexers
+
+1. Choose variables for the select lines.
+2. For each select combination, look at the truth table and see what is left: 0, 1, the remaining variable or its complement.
+3. Wire that to the matching data input.
+
+**Majority function** F = AB + AC + BC with a 4-to-1 multiplexer, using A and B as selects:
+
+| A B | F | Data input |
+| --- | --- | --- |
+| 00 | 0 | D0 = 0 |
+| 01 | C | D1 = C |
+| 10 | C | D2 = C |
+| 11 | 1 | D3 = 1 |
+
+**XOR** with a 2-to-1 multiplexer: select with A, then D0 = B and D1 = B'.
+
 ## Demultiplexer
 
 The reverse of a multiplexer: one data input goes to whichever output the select picks.
@@ -51,6 +68,10 @@ n inputs drive 2ⁿ outputs, with exactly one active. Each output is a minterm o
 | 11 | 1000 |
 
 They are used to select memory rows. A decoder with an enable input is also a demultiplexer.
+
+## BCD decoders
+
+BCD (binary coded decimal) stores one decimal digit, 0 to 9, in four bits. A **BCD-to-decimal decoder** has 4 inputs and 10 outputs, one per digit. A **BCD-to-seven-segment decoder** lights the segments that draw the digit. The codes 1010 to 1111 never occur in valid BCD, so they can be don't cares.
 
 ## Encoder
 
@@ -82,6 +103,8 @@ $$
 **Why it is used so often:** going up by one switches on exactly one more line. In binary, 011 to 100 flips three bits at once, and if they do not switch together the output can briefly jump to a wrong value. Thermometer control of equal-sized units avoids that and always moves in the right direction. It suits digital-to-analog converters, adjustable driver strength and switched capacitor banks.
 
 The cost is wiring, which doubles with every extra bit. So designs often use thermometer code for the upper bits and binary for the lower ones.
+
+VHDL for these is on the [VHDL building blocks](/notes/vhdl-building-blocks/) page.
 
 ## Fun fact
 
