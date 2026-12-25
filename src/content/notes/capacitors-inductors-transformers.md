@@ -118,6 +118,56 @@ $$
 
 The energy stored is ½L₁i₁² + ½L₂i₂² ± Mi₁i₂. In phasor form, d/dt becomes jω, so V₁ = jωL₁I₁ ± jωMI₂.
 
+## Polarity of the induced voltage
+
+Lenz’s law: the induced voltage opposes the change in flux that causes it. Its sign depends on which way each coil is wound, and the dots record that without drawing the windings.
+
+**Dot rule:** a current **entering** the dotted end of one coil, and increasing, makes the dotted end of the other coil **positive**. A current entering the undotted end makes the other coil's undotted end positive.
+
+<figure class="diagram"><svg viewBox="0 0 640 210" role="img" aria-label="Two coupled coils with dots at the top and both currents entering the dotted ends"><path d="M110 60H260M110 156H260M380 60H530M380 156H530" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M260 60 a12 12 0 0 1 0 24 a12 12 0 0 1 0 24 a12 12 0 0 1 0 24 a12 12 0 0 1 0 24" style="stroke:var(--text);stroke-width:2.5;fill:none"/><path d="M380 60 a12 12 0 0 0 0 24 a12 12 0 0 0 0 24 a12 12 0 0 0 0 24 a12 12 0 0 0 0 24" style="stroke:var(--text);stroke-width:2.5;fill:none"/><circle cx="244" cy="74" r="5" style="fill:var(--accent-2)"/><circle cx="396" cy="74" r="5" style="fill:var(--accent-2)"/><path d="M180 60l-12 -6v12ZM460 60l12 -6v12Z" style="fill:var(--accent-2)"/><text x="175" y="42" text-anchor="middle" style="fill:var(--text);font-size:14px">i₁</text><text x="465" y="42" text-anchor="middle" style="fill:var(--text);font-size:14px">i₂</text><text x="225" y="115" text-anchor="end" style="fill:var(--text);font-size:14px">L₁</text><text x="415" y="115" style="fill:var(--text);font-size:14px">L₂</text><text x="320" y="115" text-anchor="middle" style="fill:var(--text);font-size:14px">M</text><text x="320" y="190" text-anchor="middle" style="fill:var(--text);font-size:14px">both currents enter the dotted ends, so M adds</text></svg></figure>
+
+## Power and energy in an inductor
+
+$$
+p(t) = v(t)\,i(t) = L\frac{di}{dt}\,i(t)
+$$
+
+Integrate the power, starting from zero current:
+
+$$
+E(t) = \int_0^t L\,i\frac{di}{d\tau}\,d\tau = L\int_0^{i(t)} i'\,di' = \tfrac{1}{2}L\,i(t)^2
+$$
+
+## Deriving the energy in coupled coils
+
+Take both currents entering the dots, and raise them one at a time.
+
+**Step 1.** Keep i₂ = 0 and raise i₁ from 0 to I₁. Only L₁ stores energy: ½L₁I₁².
+
+**Step 2.** Hold i₁ = I₁ and raise i₂ from 0 to I₂. Coil 2 takes ½L₂I₂². The changing i₂ also induces M di₂/dt in coil 1, so the source holding I₁ must supply extra energy:
+
+$$
+\int M\frac{di_2}{dt}\,I_1\,dt = MI_1\int_0^{I_2} di_2 = MI_1I_2
+$$
+
+**Total**, at any instant:
+
+$$
+E(t) = \tfrac{1}{2}L_1i_1(t)^2 + \tfrac{1}{2}L_2i_2(t)^2 + M\,i_1(t)\,i_2(t)
+$$
+
+If one current enters a dot and the other leaves, the last term is −M i₁i₂. Raising the currents in the other order gives the same energy, which shows M is the same in both directions. Energy can never be negative here, which forces M ≤ √(L₁L₂).
+
+## Linear transformer
+
+Two coupled coils on a core that does not saturate. With a source on coil 1 and a load Z_L on coil 2, the input impedance is:
+
+$$
+Z_{in} = R_1 + j\omega L_1 + \frac{\omega^2M^2}{R_2 + j\omega L_2 + Z_L}
+$$
+
+The last term is the load reflected back to the source side, and it does not depend on the dot positions. If the coils share a common bottom terminal with dots at the top, they can be replaced by a T of three inductors: L₁ − M, L₂ − M, and M down the middle.
+
 ## Two inductors: the transformer
 
 Two coils share a changing flux, usually through an iron or ferrite core. For an ideal transformer:
