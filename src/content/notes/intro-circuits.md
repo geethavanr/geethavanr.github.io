@@ -4,7 +4,7 @@ topic: "Circuits"
 summary: "Three rules solve most introductory resistor circuits: Ohm’s law, the current law and the voltage law."
 date: 2026-12-25
 draft: false
-order: 3
+order: 4
 ---
 
 **Read first:** [charge, current and voltage](/notes/charge-current-and-voltage/).

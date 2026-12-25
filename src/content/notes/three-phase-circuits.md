@@ -1,7 +1,7 @@
 ---
 title: "Three-phase circuits"
 topic: "Circuits"
-order: 13
+order: 16
 summary: "Three equal sine wave sources 120° apart, the Y and Δ connections, and how to solve balanced systems."
 date: 2026-12-25
 draft: false

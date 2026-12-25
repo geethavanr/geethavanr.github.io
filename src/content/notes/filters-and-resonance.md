@@ -1,7 +1,7 @@
 ---
 title: "Filters and resonance"
 topic: "Circuits"
-order: 12
+order: 15
 summary: "Passive and active filters, and resonance: which frequencies get through a circuit and which are blocked."
 date: 2026-12-25
 draft: false

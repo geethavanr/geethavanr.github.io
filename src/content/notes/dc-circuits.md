@@ -4,7 +4,7 @@ topic: "Circuits"
 summary: "DC analysis finds the steady voltages and currents when the sources do not change."
 date: 2026-12-25
 draft: false
-order: 4
+order: 5
 ---
 
 **Read first:** [intro circuits](/notes/intro-circuits/).

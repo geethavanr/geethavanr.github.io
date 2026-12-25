@@ -1,7 +1,7 @@
 ---
 title: "Electronic circuits: AC and phasors"
 topic: "Circuits"
-order: 8
+order: 11
 summary: "A phasor replaces a sine wave with one complex number, so AC circuits can be solved with algebra."
 date: 2026-12-25
 draft: false
@@ -40,6 +40,19 @@ Take 10∠0° V, R = 1 kΩ, C = 1 μF and ω = 1000 rad/s.
 The two add as vectors to 10∠0°, even though their magnitudes add to 14.14.
 
 <figure class="diagram"><svg viewBox="0 0 760 370" role="img" aria-label="Resistor and capacitor phasors add to the source" font-size="13"><defs><marker id="ph-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent-2)"></path></marker><marker id="ph-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"></path></marker></defs><text x="24" y="28" font-size="15" font-weight="600" style="fill:var(--text)">Resistor and capacitor phasors add to the source</text><path d="M240 200H560M280 340V60" fill="none" style="stroke:var(--muted)"></path><path d="M400 100L500 200M400 300L500 200" stroke-dasharray="4 4" fill="none" style="stroke:var(--muted)"></path><g transform="translate(20 0)"></g><path d="M300 200H500" stroke-width="2.5" marker-end="url(#ph-i)" style="stroke:var(--text)"></path><path d="M300 200L400 100M300 200L400 300" stroke-width="2.5" marker-end="url(#ph-a)" style="stroke:var(--accent-2)"></path><text x="512" y="190" font-weight="600" style="fill:var(--text)">source 10 V at 0°</text><text x="410" y="92" style="fill:var(--text)">resistor 7.07 V at 45°</text><text x="410" y="318" style="fill:var(--text)">capacitor 7.07 V at -45°</text></svg></figure>
+
+## Every DC method works on phasors
+
+Convert each part to an impedance, then use series and parallel, dividers, node and mesh analysis, superposition, source transformation and Thévenin or Norton, with complex numbers.
+
+| Part | To the phasor domain |
+| --- | --- |
+| Capacitor C | $Z_C = \dfrac{1}{j\omega C} = -\dfrac{j}{\omega C}$ |
+| Inductor L | $Z_L = j\omega L$ |
+
+**Example:** 10∠0° V drives 3 Ω in series with an inductor where ωL = 4 Ω. I = 10/(3 + j4) = 2∠−53.1° A, so the current lags.
+
+If sources have **different frequencies**, solve each one separately and add the answers as functions of time, not as phasors.
 
 ## Complex conjugate and magnitude
 

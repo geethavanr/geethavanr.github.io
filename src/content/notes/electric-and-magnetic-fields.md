@@ -4,7 +4,7 @@ topic: "Circuits"
 summary: "Capacitors store energy in an electric field, and inductors store it in a magnetic field, so start with the fields."
 date: 2026-12-25
 draft: false
-order: 5
+order: 7
 ---
 
 **Read first:** [multivariable calculus](/notes/multivariable-calculus/), [the three theorems](/notes/green-stokes-divergence/).

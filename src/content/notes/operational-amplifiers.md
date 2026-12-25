@@ -1,7 +1,7 @@
 ---
 title: "Operational amplifiers"
 topic: "Circuits"
-order: 10
+order: 13
 summary: "How op-amps work, their modes of operation, and how to solve op-amp circuits."
 date: 2026-12-25
 draft: false
