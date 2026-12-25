@@ -21,6 +21,43 @@ $$
 i = C\frac{dv}{dt} \qquad W = \tfrac{1}{2}CV^2
 $$
 
+## The two laws that make circuits differential
+
+$$
+i_C = C\frac{dv_C}{dt} \qquad v_L = L\frac{di_L}{dt}
+$$
+
+The current through a capacitor depends on how fast its voltage changes. The voltage across an inductor depends on how fast its current changes. Integrating turns them around:
+
+$$
+v_C(t) = v_C(0) + \frac{1}{C}\int_0^t i\,d\tau \qquad i_L(t) = i_L(0) + \frac{1}{L}\int_0^t v\,d\tau
+$$
+
+## Deriving a differential equation
+
+1. Pick the unknown: usually a capacitor voltage or an inductor current.
+2. Write KVL around a loop or KCL at a node.
+3. Replace each capacitor current and inductor voltage with the laws above.
+4. Get everything in terms of the one unknown.
+
+**RC charging, using KVL.** The source equals the resistor drop plus the capacitor voltage, and i = C dv/dt:
+
+$$
+V_s = iR + v \;\Rightarrow\; RC\frac{dv}{dt} + v = V_s \;\Rightarrow\; v = V_s + (v(0)-V_s)e^{-t/RC}
+$$
+
+**RL, using KVL:**
+
+$$
+V_s = iR + L\frac{di}{dt} \;\Rightarrow\; i = \frac{V_s}{R} + \left(i(0)-\frac{V_s}{R}\right)e^{-tR/L}
+$$
+
+**Parallel RLC with a current source, using KCL.** The unknown is the inductor current i, and v = L di/dt is shared by all three parts:
+
+$$
+I_s = \frac{v}{R} + i + C\frac{dv}{dt} \;\Rightarrow\; LC\frac{d^2i}{dt^2} + \frac{L}{R}\frac{di}{dt} + i = I_s
+$$
+
 ## Using a capacitor to steady a voltage
 
 Placed across a supply, it gives up charge when the voltage dips and takes it back when it recovers. It slows changes but cannot hold the voltage forever.
