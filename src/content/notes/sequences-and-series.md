@@ -28,6 +28,22 @@ If the size of r is below 1, rⁿ goes to 0 and S = a/(1 - r). So 1 + 1/2 + 1/4 
 
 Terms going to 0 is not enough: 1 + 1/2 + 1/3 + ... still diverges.
 
+## Adding fractions to infinity
+
+An infinite geometric series with first term a and ratio r adds up to a finite number only when |r| < 1:
+
+$$
+a + ar + ar^2 + \cdots = \frac{a}{1-r}
+$$
+
+For powers of one half, check where the sum starts:
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{2^n} = \frac{1/2}{1-1/2} = 1 \qquad \sum_{n=0}^{\infty}\frac{1}{2^n} = \frac{1}{1-1/2} = 2
+$$
+
+<figure class="diagram"><svg viewBox="0 0 640 100" role="img" aria-label="Halves filling a bar of length 1"><rect x="20" y="20" width="600" height="50" style="fill:none;stroke:var(--muted)"/><rect x="20" y="20" width="300" height="50" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="170.0" y="50" text-anchor="middle" style="fill:var(--text);font-size:14px">1/2</text><rect x="320" y="20" width="150" height="50" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="395.0" y="50" text-anchor="middle" style="fill:var(--text);font-size:14px">1/4</text><rect x="470" y="20" width="75" height="50" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="507.5" y="50" text-anchor="middle" style="fill:var(--text);font-size:14px">1/8</text><rect x="545" y="20" width="37.5" height="50" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="563.75" y="50" text-anchor="middle" style="fill:var(--text);font-size:14px">1/16</text><rect x="582.5" y="20" width="18.75" height="50" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="320" y="92" text-anchor="middle" style="fill:var(--muted);font-size:14px">each piece fills half of what is left, so the total approaches 1</text></svg></figure>
+
 ## Building a Taylor series
 
 Match every derivative of f at 0, one coefficient at a time:
