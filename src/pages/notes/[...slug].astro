@@ -3,6 +3,7 @@
 // The square brackets mean "fill this part of the address in for each note".
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
 
 // Astro calls this at build time to learn which pages to make.
 export async function getStaticPaths() {

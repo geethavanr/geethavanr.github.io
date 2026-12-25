@@ -1,0 +1,62 @@
+---
+title: "Capacitors, inductors and transformers"
+topic: "Circuits"
+order: 3
+summary: "A capacitor resists sudden changes in voltage, and an inductor resists sudden changes in current."
+date: 2026-12-25
+draft: false
+---
+
+A capacitor resists sudden changes in voltage, and an inductor resists sudden changes in current.
+
+## Capacitor
+
+Two plates separated by an insulator hold opposite charges, with an electric field between them. For parallel plates, ignoring fringing:
+
+$$
+E = \frac{Q}{\varepsilon A}, \quad V = Ed \;\Rightarrow\; C = \frac{Q}{V} = \frac{\varepsilon A}{d}
+$$
+
+$$
+i = C\frac{dv}{dt} \qquad W = \tfrac{1}{2}CV^2
+$$
+
+## Using a capacitor to steady a voltage
+
+Placed across a supply, it gives up charge when the voltage dips and takes it back when it recovers. It slows changes but cannot hold the voltage forever.
+
+Example: a 100 μF capacitor alone supplying 100 mA for 1 ms drops by IΔt/C = 1 V.
+
+## Inductor
+
+Current through a coil creates a magnetic field. Changing the current changes the flux, which induces an opposing voltage.
+
+$$
+L = \frac{N\Phi}{I} \qquad v = L\frac{di}{dt} \qquad W = \tfrac{1}{2}LI^2
+$$
+
+For a long solenoid, L = μN²A/ℓ.
+
+## Using an inductor to steady a current
+
+Placed in series with a load, it smooths current ripple. With 5 V across 10 mH for 1 ms, the current changes by only 0.5 A.
+
+⚠️ Interrupting an inductor’s current suddenly makes a large voltage spike. A flyback diode gives the current a safe path in DC circuits.
+
+## Two inductors: the transformer
+
+Two coils share a changing flux, usually through an iron or ferrite core. For an ideal transformer:
+
+<figure class="diagram"><svg viewBox="0 0 760 330" role="img" aria-label="A shared core links two coils" font-size="13"><text x="24" y="28" font-size="15" font-weight="600" style="fill:var(--text)">A shared core links two coils</text><path d="M250 60H510V280H250ZM300 100V240H460V100Z" fill-rule="evenodd" fill-opacity="0.12" stroke-width="1.5" style="fill:var(--accent-2);stroke:var(--text)"></path><g stroke-width="3" style="stroke:var(--text)"><line x1="240" y1="110" x2="310" y2="116"></line><line x1="240" y1="123" x2="310" y2="129"></line><line x1="240" y1="136" x2="310" y2="142"></line><line x1="240" y1="149" x2="310" y2="155"></line><line x1="240" y1="162" x2="310" y2="168"></line><line x1="240" y1="175" x2="310" y2="181"></line><line x1="240" y1="188" x2="310" y2="194"></line><line x1="240" y1="201" x2="310" y2="207"></line><line x1="240" y1="214" x2="310" y2="220"></line><line x1="240" y1="227" x2="310" y2="233"></line><line x1="450" y1="145" x2="520" y2="151"></line><line x1="450" y1="167" x2="520" y2="173"></line><line x1="450" y1="189" x2="520" y2="195"></line></g><text x="222" y="166" text-anchor="end" font-weight="600" style="fill:var(--text)">Primary</text><text x="222" y="186" text-anchor="end" style="fill:var(--text)">more turns, 120 V</text><text x="540" y="166" font-weight="600" style="fill:var(--text)">Secondary</text><text x="540" y="186" style="fill:var(--text)">fewer turns, 12 V</text><text x="380" y="310" text-anchor="middle" style="fill:var(--text)">changing flux travels around the core</text></svg></figure>
+
+$$
+\frac{V_s}{V_p} = \frac{N_s}{N_p} \qquad \frac{I_s}{I_p} = \frac{N_p}{N_s}
+$$
+
+With a 10:1 turns ratio, 120 V becomes 12 V. Power is not created: stepping voltage down steps the available current up.
+
+A transformer needs changing current, so steady DC does not pass through it.
+
+## One inductor can also change voltage
+
+Switching DC converters do it with a single inductor. Ideally, with duty cycle D and continuous inductor current, a buck gives D·V\_in and a boost gives V\_in/(1 - D).

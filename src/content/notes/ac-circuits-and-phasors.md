@@ -1,0 +1,50 @@
+---
+title: "Electronic circuits: AC and phasors"
+topic: "Circuits"
+order: 5
+summary: "A phasor replaces a sine wave with one complex number, so AC circuits can be solved with algebra."
+date: 2026-12-25
+draft: false
+---
+
+A phasor replaces a sine wave with one complex number, so AC circuits can be solved with algebra.
+
+## From sine wave to phasor
+
+$$
+v(t) = V_m\cos(\omega t + \varphi) \;\leftrightarrow\; \mathbf{V} = V_m\angle\varphi
+$$
+
+This works for linear circuits in steady state at a single frequency. A derivative in time becomes multiplication by jω.
+
+## Impedance
+
+| Part | Impedance | Phase |
+| --- | --- | --- |
+| Resistor | R | Voltage and current in phase |
+| Inductor | jωL | Voltage leads current by 90° |
+| Capacitor | 1/(jωC) | Current leads voltage by 90° |
+
+Ohm’s law, KCL and KVL all still work with phasors.
+
+## Worked example: series RC
+
+Take 10∠0° V, R = 1 kΩ, C = 1 μF and ω = 1000 rad/s.
+
+1. Z = 1000 - j1000 = 1414∠-45° Ω.
+2. I = V/Z = 7.07∠45° mA.
+3. The resistor has 7.07∠45° V and the capacitor 7.07∠-45° V.
+
+The two add as vectors to 10∠0°, even though their magnitudes add to 14.14.
+
+<figure class="diagram"><svg viewBox="0 0 760 370" role="img" aria-label="Resistor and capacitor phasors add to the source" font-size="13"><defs><marker id="ph-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent-2)"></path></marker><marker id="ph-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"></path></marker></defs><text x="24" y="28" font-size="15" font-weight="600" style="fill:var(--text)">Resistor and capacitor phasors add to the source</text><path d="M240 200H560M280 340V60" fill="none" style="stroke:var(--muted)"></path><path d="M400 100L500 200M400 300L500 200" stroke-dasharray="4 4" fill="none" style="stroke:var(--muted)"></path><g transform="translate(20 0)"></g><path d="M300 200H500" stroke-width="2.5" marker-end="url(#ph-i)" style="stroke:var(--text)"></path><path d="M300 200L400 100M300 200L400 300" stroke-width="2.5" marker-end="url(#ph-a)" style="stroke:var(--accent-2)"></path><text x="512" y="190" font-weight="600" style="fill:var(--text)">source 10 V at 0°</text><text x="410" y="92" style="fill:var(--text)">resistor 7.07 V at 45°</text><text x="410" y="318" style="fill:var(--text)">capacitor 7.07 V at -45°</text></svg></figure>
+
+## Filters, resonance and power
+
+- An RC low-pass, measured across C, has its cutoff at ω = 1/RC.
+- An ideal LC circuit resonates at ω₀ = 1/√(LC).
+- Average power is V\_rms I\_rms cos θ, and cos θ is the power factor.
+
+## Fun fact
+
+Charles Steinmetz popularized phasor methods for AC engineering in the 1890s.

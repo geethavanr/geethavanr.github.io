@@ -103,6 +103,16 @@ h2::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem
 .prose table { border-collapse: collapse; width: 100%; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
 
+.prose .diagram { margin: 1.5rem 0; }
+.prose .diagram svg { display: block; width: 100%; height: auto; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+.prose table { display: block; overflow-x: auto; }
+/* On phones, let diagrams scroll sideways so their labels stay readable. */
+@media (max-width: 600px) {
+  .prose .diagram { overflow-x: auto; }
+  .prose .diagram svg { min-width: 560px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }

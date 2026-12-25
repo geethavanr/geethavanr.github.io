@@ -10,6 +10,7 @@ const notes = defineCollection({
   schema: z.object({
     title: z.string(),
     topic: z.string(),                 // groups notes on the Notes page, e.g. "Digital logic"
+    order: z.number().default(100),    // reading order inside a topic (1 comes first)
     course: z.string().optional(),     // optional course code
     summary: z.string(),
     date: z.coerce.date(),

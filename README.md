@@ -17,7 +17,7 @@ npm run preview  # shows the finished dist/ site locally
 
 | I want to... | Edit this |
 | --- | --- |
-| Add a note | New `.md` file in `src/content/notes/` |
+| Add a note | New `.md` file in `src/content/notes/` (math goes between `$$`) |
 | Add a project | Copy `src/content/projects/project-template.md`, fill it in, set `draft: false` |
 | Change the home page text | `src/pages/index.astro` |
 | Change the About page | `src/pages/about.astro` |

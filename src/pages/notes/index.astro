@@ -3,11 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 const notes = (await getCollection('notes', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  .sort((a, b) => a.data.order - b.data.order || b.data.date.valueOf() - a.data.date.valueOf());
 
 // Group notes by their "topic" field: { "Digital logic": [note, note], ... }
 const byTopic = Object.groupBy(notes, (n) => n.data.topic);
-const topics = Object.keys(byTopic).sort();
+// Tracks in reading order; any new topic is listed after these.
+const tracks = ['Introductory calculus', 'Advanced calculus', 'Linear algebra', 'Signals', 'Circuits', 'Digital logic'];
+const rank = (t: string) => (tracks.indexOf(t) + 1) || tracks.length + 1;
+const topics = Object.keys(byTopic).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 ---
 
 <BaseLayout title="Notes" description="Computer engineering notes, written to be understood.">
