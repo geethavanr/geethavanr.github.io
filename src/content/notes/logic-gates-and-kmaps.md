@@ -109,6 +109,12 @@ A buffer's output equals its input: Y = A. It changes no logic, but it restores 
 
 <figure class="diagram"><svg viewBox="0 0 640 145" role="img" aria-label="Symbols of a buffer and a tri-state buffer"><path d="M110 48L150 70L110 92Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M70 70H110M150 70H190" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="62" y="75" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="198" y="75" text-anchor="start" style="fill:var(--text);font-size:14px">Y = A</text><text x="130" y="130" text-anchor="middle" style="fill:var(--text);font-size:14px">buffer</text><path d="M410 48L450 70L410 92Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M370 70H410M450 70H490M430 59V30H390" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="362" y="75" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="498" y="75" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><text x="382" y="35" text-anchor="end" style="fill:var(--text);font-size:14px">EN</text><text x="430" y="130" text-anchor="middle" style="fill:var(--text);font-size:14px">tri-state buffer</text></svg></figure>
 
+### Fan-out and load
+
+**Fan-out** is the number of gate inputs that one output drives. Each input adds capacitance, so more fan-out means slower edges and more delay.
+
+When the load is large, a buffer (often a chain of inverters, each bigger than the last) takes over the driving. It adds some delay of its own, but the total is shorter than a small gate struggling with the whole load. Splitting the loads among several buffers also works.
+
 ### Tri-state buffers
 
 A tri-state buffer has a third output state, **high impedance (Z)**: it is disconnected from the wire. This lets several devices share one wire, as long as only one is enabled at a time.

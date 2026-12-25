@@ -19,6 +19,26 @@ draft: false
 
 Each binary place is a power of 2, so 1011 = 8 + 2 + 1 = 11. One hex digit is exactly four bits.
 
+## Unsigned integers and conversion
+
+An unsigned integer has no sign. With n bits it covers 0 to 2ⁿ − 1, so 8 bits give 0 to 255.
+
+**Binary to decimal:** add the place values of the 1s. 11001 = 16 + 8 + 1 = 25.
+
+**Decimal to binary:** divide by 2 repeatedly and read the remainders from bottom to top. For 25:
+
+| Divide | Quotient | Remainder |
+| --- | --- | --- |
+| 25 ÷ 2 | 12 | 1 (lowest bit) |
+| 12 ÷ 2 | 6 | 0 |
+| 6 ÷ 2 | 3 | 0 |
+| 3 ÷ 2 | 1 | 1 |
+| 1 ÷ 2 | 0 | 1 (highest bit) |
+
+So 25 = 11001. For **hex**, group the bits in fours from the right: 0001 1001 = 19 in hex. For **octal**, group in threes: 011 001 = 31 in octal.
+
+## Signed numbers
+
 **Two's complement** stores negative numbers: invert every bit and add 1. In 4 bits, 3 = 0011 and −3 = 1101. The range is −8 to 7.
 
 ## Variables and functions
@@ -135,3 +155,21 @@ $$
 F = (A+\overline{B})(B+C) = AB + \overline{B}C
 $$
 
+
+## Three-variable example
+
+<figure class="diagram"><svg viewBox="0 0 640 170" role="img" aria-label="Three variable K-map with a wrapping group"><text x="308" y="29" text-anchor="middle" style="fill:var(--text);font-size:14px">F = Σm(0, 2, 4, 5, 6)</text><text x="214" y="49" text-anchor="end" style="fill:var(--muted);font-size:12px">A\BC</text><text x="242" y="49" text-anchor="middle" style="fill:var(--muted);font-size:12px">00</text><text x="286" y="49" text-anchor="middle" style="fill:var(--muted);font-size:12px">01</text><text x="330" y="49" text-anchor="middle" style="fill:var(--muted);font-size:12px">11</text><text x="374" y="49" text-anchor="middle" style="fill:var(--muted);font-size:12px">10</text><text x="210" y="82" text-anchor="end" style="fill:var(--muted);font-size:12px">0</text><rect x="220" y="55" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="242" y="82" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="264" y="55" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="286" y="82" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="308" y="55" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="330" y="82" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="352" y="55" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="374" y="82" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><text x="210" y="126" text-anchor="end" style="fill:var(--muted);font-size:12px">1</text><rect x="220" y="99" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="242" y="126" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="264" y="99" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="286" y="126" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="308" y="99" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="330" y="126" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="352" y="99" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="374" y="126" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="224" y="59" width="36" height="80" rx="12" style="fill:none;stroke:var(--accent-2);stroke-width:3"/><rect x="356" y="59" width="36" height="80" rx="12" style="fill:none;stroke:var(--accent-2);stroke-width:3"/><rect x="228" y="107" width="72" height="28" rx="12" style="fill:none;stroke:var(--text);stroke-width:3"/><text x="420" y="85" text-anchor="start" style="fill:var(--accent-2);font-size:14px">orange: C′ (wraps)</text><text x="420" y="115" text-anchor="start" style="fill:var(--text);font-size:14px">dark: AB′</text></svg></figure>
+
+$$
+F = \overline{C} + A\overline{B}
+$$
+
+## Four-variable example with don't cares
+
+F = Σm(1, 3, 7, 11, 15), and inputs 0, 2 and 5 never matter. Use an X as a 1 only when it makes a group bigger.
+
+<figure class="diagram"><svg viewBox="0 0 640 250" role="img" aria-label="Four variable K-map using a don't care"><text x="308" y="29" text-anchor="middle" style="fill:var(--text);font-size:14px">with don’t cares (X)</text><text x="214" y="49" text-anchor="end" style="fill:var(--muted);font-size:12px">AB\CD</text><text x="242" y="49" text-anchor="middle" style="fill:var(--muted);font-size:12px">00</text><text x="286" y="49" text-anchor="middle" style="fill:var(--muted);font-size:12px">01</text><text x="330" y="49" text-anchor="middle" style="fill:var(--muted);font-size:12px">11</text><text x="374" y="49" text-anchor="middle" style="fill:var(--muted);font-size:12px">10</text><text x="210" y="82" text-anchor="end" style="fill:var(--muted);font-size:12px">00</text><rect x="220" y="55" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="242" y="82" text-anchor="middle" style="fill:var(--text);font-size:14px">X</text><rect x="264" y="55" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="286" y="82" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="308" y="55" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="330" y="82" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="352" y="55" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="374" y="82" text-anchor="middle" style="fill:var(--text);font-size:14px">X</text><text x="210" y="126" text-anchor="end" style="fill:var(--muted);font-size:12px">01</text><rect x="220" y="99" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="242" y="126" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="264" y="99" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="286" y="126" text-anchor="middle" style="fill:var(--text);font-size:14px">X</text><rect x="308" y="99" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="330" y="126" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="352" y="99" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="374" y="126" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><text x="210" y="170" text-anchor="end" style="fill:var(--muted);font-size:12px">11</text><rect x="220" y="143" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="242" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="264" y="143" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="286" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="308" y="143" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="330" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="352" y="143" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="374" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><text x="210" y="214" text-anchor="end" style="fill:var(--muted);font-size:12px">10</text><rect x="220" y="187" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="242" y="214" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="264" y="187" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="286" y="214" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="308" y="187" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="330" y="214" text-anchor="middle" style="fill:var(--text);font-size:14px">1</text><rect x="352" y="187" width="44" height="44" style="fill:var(--surface);stroke:var(--muted)"/><text x="374" y="214" text-anchor="middle" style="fill:var(--text);font-size:14px">0</text><rect x="312" y="59" width="36" height="168" rx="12" style="fill:none;stroke:var(--accent-2);stroke-width:3"/><rect x="272" y="63" width="72" height="72" rx="12" style="fill:none;stroke:var(--text);stroke-width:3"/><text x="420" y="85" text-anchor="start" style="fill:var(--accent-2);font-size:14px">orange: CD</text><text x="420" y="115" text-anchor="start" style="fill:var(--text);font-size:14px">dark: A′D</text></svg></figure>
+
+$$
+F = CD + \overline{A}D
+$$
