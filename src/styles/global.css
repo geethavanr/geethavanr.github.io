@@ -122,3 +122,6 @@ h2::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem
   .hero h1 { font-size: 2.2rem; }
   main { padding-top: 2rem; }
 }
+
+/* Keep "x1x2" from being drawn with a multiplication sign. */
+.prose { font-variant-ligatures: no-contextual; }

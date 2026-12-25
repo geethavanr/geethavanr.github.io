@@ -1,7 +1,7 @@
 ---
 title: "Adders, multiplexers and decoders"
 topic: "Digital logic"
-order: 5
+order: 6
 summary: "Half, full and carry ripple adders with K-maps and timing graphs, plus multiplexers and decoders."
 date: 2026-12-25
 draft: false
