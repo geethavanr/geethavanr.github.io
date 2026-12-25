@@ -1,7 +1,7 @@
 ---
 title: "Flip-flops, registers and state machines"
 topic: "Digital logic"
-order: 10
+order: 11
 summary: "Circuits with memory: flip-flops, registers, counters and finite state machines."
 date: 2026-12-25
 draft: false

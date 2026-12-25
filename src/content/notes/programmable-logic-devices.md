@@ -1,7 +1,7 @@
 ---
 title: "Programmable logic: PLA, PAL, CPLD and FPGA"
 topic: "Digital logic"
-order: 12
+order: 14
 summary: "From fixed chips to programmable planes and lookup tables, and why an FPGA can be reprogrammed."
 date: 2026-12-25
 draft: false

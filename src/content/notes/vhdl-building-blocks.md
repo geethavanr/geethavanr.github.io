@@ -1,7 +1,7 @@
 ---
 title: "VHDL for every building block"
 topic: "Digital logic"
-order: 13
+order: 15
 summary: "Complete VHDL for gates, adders, multiplexers, decoders, encoders, parity and flip-flops."
 date: 2026-12-25
 draft: false
