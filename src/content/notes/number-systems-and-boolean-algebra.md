@@ -21,6 +21,27 @@ Each binary place is a power of 2, so 1011 = 8 + 2 + 1 = 11. One hex digit is ex
 
 **Two's complement** stores negative numbers: invert every bit and add 1. In 4 bits, 3 = 0011 and −3 = 1101. The range is −8 to 7.
 
+## Variables and functions
+
+A logic variable is 0 or 1, like a switch that is off or on. A function gives one output for each combination of inputs.
+
+| Operation | Written | Switch picture | 1 when |
+| --- | --- | --- | --- |
+| AND | A · B | two switches in series | both are 1 |
+| OR | A + B | two switches in parallel | either is 1 |
+| NOT | A' | a normally closed switch | A is 0 |
+
+With n variables, a truth table has 2ⁿ rows.
+
+## Analysing a logic network
+
+1. Name every wire between gates.
+2. Write each one in terms of the inputs, working from left to right.
+3. Write the output expression.
+4. Check it with a truth table or timing graph.
+
+For an AND gate (A, B) feeding an OR gate with C: the middle wire is P = AB, so Y = P + C = AB + C.
+
 ## Boolean algebra
 
 Here AB means A AND B, A + B means A OR B, and A' means NOT A.
@@ -46,6 +67,34 @@ In words: break the bar and swap AND with OR. It works for any number of terms, 
 
 $$
 \overline{AB + \overline{C}D} = \overline{AB}\cdot\overline{\overline{C}D} = (\overline{A}+\overline{B})(C+\overline{D})
+$$
+
+## Proving two expressions are equal
+
+**Perfect induction:** show that both truth tables match on every row.
+
+**Algebra:** start from one side, usually the more complicated one, and apply rules until it becomes the other: LHS = RHS.
+
+**Example 1:** prove (A + C)(A' + C') = AC' + A'C.
+
+$$
+\begin{aligned}
+\text{LHS} &= (A+C)(\overline{A}+\overline{C}) \\
+&= A\overline{A} + A\overline{C} + C\overline{A} + C\overline{C} && \text{distributive} \\
+&= A\overline{C} + \overline{A}C && \text{complement} \\
+&= \text{RHS}
+\end{aligned}
+$$
+
+**Example 2 (consensus):** prove AB + A'C + BC = AB + A'C.
+
+$$
+\begin{aligned}
+\text{LHS} &= AB + \overline{A}C + BC(A+\overline{A}) \\
+&= AB + ABC + \overline{A}C + \overline{A}BC \\
+&= AB(1+C) + \overline{A}C(1+B) \\
+&= AB + \overline{A}C = \text{RHS}
+\end{aligned}
 $$
 
 ## Karnaugh maps
