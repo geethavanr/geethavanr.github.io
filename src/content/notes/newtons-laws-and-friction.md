@@ -51,6 +51,30 @@ $$
 3g - T = 3a \qquad T - 2g = 2a \;\Rightarrow\; a = \tfrac{g}{5} = 1.96\text{ m/s}^2,\; T = 23.5\text{ N}
 $$
 
+## The normal force is not always mg
+
+N is whatever the surface must push so the body does not sink into it. Solve for it from the forces at right angles to the surface.
+
+A 10 kg box pulled with 40 N at 30° above the floor, with μk = 0.2: the pull lifts a little, so N = 98.1 − 40 sin 30° = 78.1 N. Friction is 15.6 N and a = (40 cos 30° − 15.6)/10 = 1.90 m/s². Pushing down at an angle does the reverse and raises N.
+
+## Coefficients of friction
+
+μs and μk are numbers with no units that depend on the pair of surfaces. They are measured: tilt a surface until the block just slips, and μs = tan θ.
+
+## Spring force and spring constant
+
+**Hooke's law**, for stretches within the elastic range:
+
+$$
+F = -kx
+$$
+
+k is the **spring constant** (stiffness) in N/m, and the minus sign means the spring pulls back toward its natural length. Hanging 2 kg stretches a spring 0.1 m, so k = 2(9.81)/0.1 = 196 N/m.
+
+## When the forces sum to zero
+
+ΣF = 0 means no acceleration. That covers a body at rest **and** one moving at constant velocity.
+
 ## Practice problems
 
 Try each before reading the solution.

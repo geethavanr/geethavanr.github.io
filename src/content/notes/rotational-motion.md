@@ -18,7 +18,7 @@ draft: false
 | velocity v | angular velocity ω (rad/s) |
 | acceleration a | angular acceleration α (rad/s²) |
 | mass m | moment of inertia I (kg·m²) |
-| F = ma | M = Iα |
+| F = ma | torque M (or τ) = Iα |
 | ½mv² | ½Iω² |
 
 A point at radius r has v = rω and tangential acceleration rα.
@@ -57,3 +57,5 @@ From 1 m that is 3.62 m/s, slower than sliding without friction, because some en
 **1. A wheel starts from rest with α = 3 rad/s². Find ω and the angle after 5 s.**
 
 ω = 15 rad/s and θ = ½(3)(25) = 37.5 rad.
+
+Next: [electric and magnetic forces](/notes/electric-and-magnetic-forces/).

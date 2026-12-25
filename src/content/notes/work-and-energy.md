@@ -49,6 +49,14 @@ $$
 
 A 0.5 kg block leaving a 200 N/m spring squeezed 0.1 m moves at x√(k/m) = 2 m/s.
 
+## Energy with friction
+
+$$
+KE_1 + PE_1 + W_{other} = KE_2 + PE_2
+$$
+
+Friction does negative work, −μk N d. A box sliding at 6 m/s on a flat floor with μk = 0.3 stops when ½mv² = μk mgd, so d = 6.12 m.
+
 ## Power
 
 Power is work per second, P = dW/dt = F · v, in watts.
