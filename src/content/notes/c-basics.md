@@ -1,13 +1,15 @@
 ---
 title: "C basics: your first programs"
-topic: "Programming in C"
-order: 1
+topic: "Introduction to programming"
+order: 4
 summary: "What a program is, how to compile it, include and define, variables, input and output, decisions and loops."
 date: 2026-12-25
 draft: false
 ---
 
-A **program** is a list of instructions for the computer. C is a small language that stays close to how the hardware works. No earlier programming is needed.
+A **program** is a list of instructions for the computer. C is a small language that stays close to how the hardware works. 
+
+**Read first:** [algorithms and problem solving](/notes/algorithms-and-problem-solving/).
 
 ## Your first program
 

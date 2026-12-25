@@ -1,7 +1,7 @@
 ---
 title: "C: functions, arrays and pointers"
-topic: "Programming in C"
-order: 2
+topic: "Introduction to programming"
+order: 5
 summary: "Splitting a program into functions, storing lists and text, and what a pointer is."
 date: 2026-12-25
 draft: false
