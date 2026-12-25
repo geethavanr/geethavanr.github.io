@@ -1,7 +1,7 @@
 ---
 title: "How VHDL and Verilog code works"
 topic: "Digital logic"
-order: 13
+order: 15
 summary: "The structure of a design file in both languages, how the statements behave and templates to start from."
 date: 2026-12-25
 draft: false

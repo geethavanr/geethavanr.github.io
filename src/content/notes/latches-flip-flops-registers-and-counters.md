@@ -97,6 +97,8 @@ $$
 
 A **ripple counter** instead clocks each stage from the one before. It is simpler but slower to settle than a **synchronous counter**, where every stage shares the clock.
 
+More on ripple, BCD and Johnson counters on the [counters](/notes/counters/) page.
+
 ## In Verilog
 
 ```verilog
