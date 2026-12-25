@@ -182,6 +182,32 @@ With a 10:1 turns ratio, 120 V becomes 12 V. Power is not created: stepping volt
 
 A transformer needs changing current, so steady DC does not pass through it.
 
+## The ideal transformer in detail
+
+An ideal transformer has k = 1, no losses, and infinite self-inductances with a fixed ratio L₂/L₁ = n², where n = N₂/N₁. With dots at the top, i₁ entering its dot and i₂ leaving its dot:
+
+$$
+\frac{V_2}{V_1} = n \qquad \frac{I_2}{I_1} = \frac{1}{n}
+$$
+
+Flipping one dot or one reference direction adds a minus sign. Attaching impedances does not change these ratios. It only sets how much current flows.
+
+**Reflected impedance.** A load Z_L on the secondary looks like this from the primary:
+
+$$
+Z_{in} = \frac{V_1}{I_1} = \frac{V_2/n}{nI_2} = \frac{Z_L}{n^2}
+$$
+
+**It follows from the coupled coils:** with M² = L₁L₂,
+
+$$
+Z_{in} = j\omega L_1 + \frac{\omega^2L_1L_2}{j\omega L_2+Z_L} = \frac{j\omega L_1Z_L}{j\omega L_2+Z_L} \;\to\; \frac{L_1}{L_2}Z_L = \frac{Z_L}{n^2}
+$$
+
+**Solving a circuit:** move the secondary load to the primary as Z_L/n², solve, then scale back.
+
+**Example:** n = 1/10, V₁ = 120 V, Z_L = 8 Ω. Then V₂ = 12 V, I₂ = 1.5 A, I₁ = 0.15 A and Z_in = 800 Ω. Both sides carry 18 W.
+
 ## One inductor can also change voltage
 
 Switching DC converters do it with a single inductor. Ideally, with duty cycle D and continuous inductor current, a buck gives D·V\_in and a boost gives V\_in/(1 - D).

@@ -1,7 +1,7 @@
 ---
 title: "Second-order circuits and transients"
 topic: "Circuits"
-order: 6
+order: 7
 summary: "Transient analysis of RLC circuits: initial and final conditions, the differential equation and the three kinds of response."
 date: 2026-12-25
 draft: false

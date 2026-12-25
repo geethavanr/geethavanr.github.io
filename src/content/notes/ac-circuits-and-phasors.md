@@ -1,7 +1,7 @@
 ---
 title: "Electronic circuits: AC and phasors"
 topic: "Circuits"
-order: 5
+order: 6
 summary: "A phasor replaces a sine wave with one complex number, so AC circuits can be solved with algebra."
 date: 2026-12-25
 draft: false

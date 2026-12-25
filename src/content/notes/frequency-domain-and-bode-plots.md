@@ -1,7 +1,7 @@
 ---
 title: "Frequency domain analysis and Bode plots"
 topic: "Circuits"
-order: 8
+order: 9
 summary: "How a circuit treats each frequency, shown with magnitude and phase Bode plots."
 date: 2026-12-25
 draft: false
