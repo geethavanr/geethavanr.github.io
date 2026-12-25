@@ -80,6 +80,44 @@ Placed in series with a load, it smooths current ripple. With 5 V across 10 mH f
 
 ⚠️ Interrupting an inductor’s current suddenly makes a large voltage spike. A flyback diode gives the current a safe path in DC circuits.
 
+## Mutual inductance
+
+A changing current in one coil induces a voltage in a nearby coil. M measures how strongly: it is the flux linked in coil 2 per amp in coil 1.
+
+$$
+M = \frac{N_2\Phi_{21}}{i_1} = \frac{N_1\Phi_{12}}{i_2}
+$$
+
+Each coil then has its own voltage plus the one induced by the other:
+
+$$
+v_1 = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt} \qquad v_2 = L_2\frac{di_2}{dt} \pm M\frac{di_1}{dt}
+$$
+
+**Dot convention** (with both currents as the passive sign): if both currents enter, or both leave, the dotted ends, use +. Otherwise use −.
+
+## Coupling coefficient
+
+$$
+k = \frac{M}{\sqrt{L_1L_2}} \qquad 0 \le k \le 1
+$$
+
+√(L₁L₂) is the geometric mean of the two inductances, and it is the largest M possible.
+
+**Where it comes from:** only a fraction k₁ of coil 1's flux reaches coil 2, and a fraction k₂ goes the other way. So M = k₁N₂Φ₁/i₁ and also M = k₂N₁Φ₂/i₂, where Φ₁ and Φ₂ are each coil's own flux. Multiply the two, and use L₁ = N₁Φ₁/i₁ and L₂ = N₂Φ₂/i₂:
+
+$$
+M^2 = k_1k_2L_1L_2 \;\Rightarrow\; M = k\sqrt{L_1L_2}, \quad k = \sqrt{k_1k_2}
+$$
+
+- k = 0: no coupling.
+- Small k: loosely coupled, such as some wireless chargers.
+- k near 1: tightly coupled, such as an iron-core transformer.
+
+**Example:** L₁ = 4 mH, L₂ = 9 mH, M = 3 mH gives k = 3/6 = 0.5. In series the total is L₁ + L₂ ± 2M: 19 mH aiding, 7 mH opposing.
+
+The energy stored is ½L₁i₁² + ½L₂i₂² ± Mi₁i₂. In phasor form, d/dt becomes jω, so V₁ = jωL₁I₁ ± jωMI₂.
+
 ## Two inductors: the transformer
 
 Two coils share a changing flux, usually through an iron or ferrite core. For an ideal transformer:

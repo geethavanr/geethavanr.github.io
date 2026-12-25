@@ -15,6 +15,8 @@ $$
 
 A is huge, often around 100,000 or more. The output cannot go past the supply rails.
 
+**Read first:** [Intro circuits: Ohm’s and Kirchhoff’s laws](/notes/intro-circuits/), [Electronic circuits: DC](/notes/dc-circuits/).
+
 ## The ideal op-amp
 
 - Infinite gain.

@@ -15,6 +15,36 @@ $$
 
 It is defined for the values of s where the integral converges.
 
+**Read first:** [derivatives](/notes/derivatives/), [integrals](/notes/integrals/), [complex numbers](/notes/complex-numbers/), [differential equations](/notes/differential-equations/) and [capacitors and inductors](/notes/capacitors-inductors-transformers/).
+
+## Time domain and s-domain
+
+<figure class="diagram"><svg viewBox="0 0 640 210" role="img" aria-label="Solve by going from the time domain to the s-domain, doing algebra, and coming back"><rect x="20" y="20" width="220" height="56" rx="6" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="130" y="44" text-anchor="middle" style="fill:var(--text);font-size:14px">time domain</text><text x="130" y="63" text-anchor="middle" style="fill:var(--text);font-size:14px">differential equation</text><rect x="400" y="20" width="220" height="56" rx="6" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="510" y="44" text-anchor="middle" style="fill:var(--text);font-size:14px">s-domain</text><text x="510" y="63" text-anchor="middle" style="fill:var(--text);font-size:14px">algebra</text><rect x="400" y="130" width="220" height="56" rx="6" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="510" y="154" text-anchor="middle" style="fill:var(--text);font-size:14px">s-domain</text><text x="510" y="173" text-anchor="middle" style="fill:var(--text);font-size:14px">solve for Y(s)</text><rect x="20" y="130" width="220" height="56" rx="6" style="fill:var(--surface);stroke:var(--accent-2)"/><text x="130" y="154" text-anchor="middle" style="fill:var(--text);font-size:14px">time domain</text><text x="130" y="173" text-anchor="middle" style="fill:var(--text);font-size:14px">answer y(t)</text><path d="M240 48H390" style="stroke:var(--muted);stroke-width:2;fill:none"/><path d="M400 48l-12 -6v12Z" style="fill:var(--muted)"/><path d="M510 76V120" style="stroke:var(--muted);stroke-width:2;fill:none"/><path d="M510 130l-6 -12h12Z" style="fill:var(--muted)"/><path d="M400 158H250" style="stroke:var(--muted);stroke-width:2;fill:none"/><path d="M240 158l12 -6v12Z" style="fill:var(--muted)"/><text x="320" y="38" text-anchor="middle" style="fill:var(--muted);font-size:13px">Laplace transform</text><text x="520" y="108" style="fill:var(--muted);font-size:13px">algebra</text><text x="320" y="178" text-anchor="middle" style="fill:var(--muted);font-size:13px">inverse transform</text></svg></figure>
+
+| | Time domain | s-domain (Laplace) |
+| --- | --- | --- |
+| Variable | t, in seconds | s = σ + jω, a complex frequency |
+| Derivative | d/dt | multiply by s, subtract the initial value |
+| Integral from 0 | ∫ | divide by s |
+| Circuit equations | differential | algebraic |
+| Good for seeing | what happens at each moment | stability, resonance, frequency response |
+
+## The transform is linear
+
+$$
+\mathcal{L}\{a\,f(t) + b\,g(t)\} = a\,F(s) + b\,G(s)
+$$
+
+This follows from the integral being linear. So you can transform an equation term by term, and split an answer into simple pieces to invert. It does **not** mean the transform of a product is the product of the transforms.
+
+## Derivatives become multiplication
+
+$$
+f'(t) \;\to\; sF(s) - f(0)
+$$
+
+With zero initial conditions, differentiating is simply multiplying by s. That is the main reason it helps: v = L di/dt becomes V = sLI, which looks like Ohm's law.
+
 ## Common pairs
 
 | f(t), t ≥ 0 | F(s) |
@@ -87,6 +117,49 @@ $$
 
 $$
 v(t) = 10 - \tfrac{40}{3}e^{-t} + \tfrac{10}{3}e^{-4t}
+$$
+
+## Transfer functions
+
+With zero initial conditions, the transfer function is output over input:
+
+$$
+H(s) = \frac{Y(s)}{X(s)}
+$$
+
+The output for any input is then Y(s) = H(s)X(s).
+
+| Circuit | H(s) |
+| --- | --- |
+| RC low-pass | 1/(1 + sRC) |
+| RC high-pass | sRC/(1 + sRC) |
+| Series RLC, output across C | 1/(s²LC + sRC + 1) |
+| Inverting integrator | −1/(sRC) |
+
+Put s = jω to get the frequency response used in [Bode plots](/notes/frequency-domain-and-bode-plots/). This works for stable circuits.
+
+## More examples
+
+**A differential equation.** y'' + 3y' + 2y = 0 with y(0) = 1 and y'(0) = 0:
+
+$$
+(s^2Y - s) + 3(sY - 1) + 2Y = 0 \;\Rightarrow\; Y = \frac{s+3}{(s+1)(s+2)} = \frac{2}{s+1} - \frac{1}{s+2}
+$$
+
+$$
+y(t) = 2e^{-t} - e^{-2t}
+$$
+
+**Complex poles.** Complete the square:
+
+$$
+\frac{10}{s^2+2s+5} = 5\cdot\frac{2}{(s+1)^2+2^2} \;\to\; 5e^{-t}\sin 2t
+$$
+
+**Step response from a transfer function.** For the RC low-pass with a 1 V step, X = 1/s:
+
+$$
+Y = \frac{1}{s(1+sRC)} \;\to\; y(t) = 1 - e^{-t/RC}
 $$
 
 ## Poles and stability

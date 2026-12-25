@@ -9,6 +9,8 @@ draft: false
 
 A second-order circuit has two independent energy-storing parts, such as an inductor and a capacitor. Its behaviour follows a second-order differential equation.
 
+**Read first:** [Capacitors, inductors and transformers](/notes/capacitors-inductors-transformers/), [Differential equations](/notes/differential-equations/).
+
 ## What the inductor and capacitor do
 
 | Part | Law | Resists a sudden change in | At the switching instant | Long after (DC) |

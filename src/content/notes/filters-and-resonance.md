@@ -20,6 +20,8 @@ A signal is made of frequencies. A filter lets some of them through and weakens 
 
 The **cutoff frequency** is where the gain is 3 dB below the passband, which is half the power.
 
+**Read first:** [Electronic circuits: AC and phasors](/notes/ac-circuits-and-phasors/), [Frequency domain analysis and Bode plots](/notes/frequency-domain-and-bode-plots/), [Operational amplifiers](/notes/operational-amplifiers/).
+
 ## Bandwidth means frequencies here
 
 In everyday networking, bandwidth usually means how fast data moves. In circuits and signals it means the **range of frequencies** a circuit passes, measured in hertz, usually between the two −3 dB points:

@@ -9,6 +9,8 @@ draft: false
 
 Instead of following a circuit in time, ask what it does to a sine wave of each frequency. A linear circuit keeps the frequency and changes only the size and phase.
 
+**Read first:** [Electronic circuits: AC and phasors](/notes/ac-circuits-and-phasors/), [Complex numbers](/notes/complex-numbers/).
+
 ## Transfer function
 
 Replace each part by its impedance, R, jωL or 1/(jωC), then solve with algebra:
