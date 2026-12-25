@@ -7,6 +7,8 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [functions](/notes/functions-refresher/).
+
 A function of two inputs, z = f(x, y), draws a surface: each point on the floor gets a height.
 
 ## Axes, points and surfaces

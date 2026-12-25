@@ -9,9 +9,11 @@ draft: false
 
 **Read first:** [logic gates](/notes/logic-gates-and-kmaps/). Each part below is built from the one before. For the transistor view of how a value is held, see [digital logic from the transistor up](/notes/digital-logic-from-transistors/).
 
+Short names used here: **Clk** or **CLK** is the clock, **SR** means set and reset, **D** means data, **T** means toggle, **JK** is just the name of a flip-flop type, and **DFF** is a D flip-flop.
+
 ## Basic latch
 
-Feed two NOR gates into each other and the circuit remembers.
+Feed two NOR (NOT OR) gates into each other and the circuit remembers.
 
 <figure class="diagram"><svg viewBox="0 0 640 200" role="img" aria-label="SR latch made of two cross coupled NOR gates"><path d="M250 26Q284 26 300 50Q284 74 250 74Q264 50 250 26Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M220 38H256M220 62H256" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="305" cy="50" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M310 50H335" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M250 126Q284 126 300 150Q284 174 250 174Q264 150 250 126Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M220 138H256M220 162H256" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="305" cy="150" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M310 150H335" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M220 38H150M220 162H150M335 50H430M335 150H430" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="142" y="43" text-anchor="end" style="fill:var(--text);font-size:14px">R</text><text x="142" y="167" text-anchor="end" style="fill:var(--text);font-size:14px">S</text><text x="438" y="55" text-anchor="start" style="fill:var(--text);font-size:14px">Q</text><text x="438" y="155" text-anchor="start" style="fill:var(--text);font-size:14px">Q′</text><path d="M360 50V85L220 135V138M360 150V115L220 65V62" style="stroke:var(--accent-2);stroke-width:2;fill:none"/><circle cx="360" cy="50" r="4" style="fill:var(--accent-2)"/><circle cx="360" cy="150" r="4" style="fill:var(--accent-2)"/></svg></figure>
 
@@ -59,7 +61,7 @@ D must be steady for the **setup time** before the edge and the **hold time** af
 | Type | Next Q | Behaviour |
 | --- | --- | --- |
 | D | D | stores the input |
-| T | T XOR Q | toggles when T = 1 |
+| T | T XOR (exclusive OR) Q | toggles when T = 1 |
 | JK | JQ' + K'Q | 00 hold, 01 reset, 10 set, 11 toggle |
 
 A T flip-flop is a D flip-flop with D = T XOR Q. A JK is one with D = JQ' + K'Q.
@@ -97,9 +99,11 @@ $$
 
 A **ripple counter** instead clocks each stage from the one before. It is simpler but slower to settle than a **synchronous counter**, where every stage shares the clock.
 
-More on ripple, BCD and Johnson counters on the [counters](/notes/counters/) page.
+More on ripple, BCD (binary coded decimal) and Johnson counters on the [counters](/notes/counters/) page.
 
 ## In Verilog
+
+Verilog is a language for describing hardware, explained in [VHDL and Verilog](/notes/vhdl-and-verilog/).
 
 ```verilog
 module register4(input wire clk, clear_n, load, input wire [3:0] d,

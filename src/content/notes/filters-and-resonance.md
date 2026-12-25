@@ -14,11 +14,11 @@ A signal is made of frequencies. A filter lets some of them through and weakens 
 | Filter | Lets through | Example use |
 | --- | --- | --- |
 | Low-pass | Low frequencies | Smoothing a noisy sensor |
-| High-pass | High frequencies | Removing a DC offset |
+| High-pass | High frequencies | Removing a DC (direct current) offset |
 | Band-pass | A range in the middle | Tuning a radio station |
 | Band-stop (notch) | Everything except a range | Removing 60 Hz mains hum |
 
-The **cutoff frequency** is where the gain is 3 dB below the passband, which is half the power.
+The **cutoff frequency** is where the gain is 3 dB (decibels) below the passband, which is half the power.
 
 **Read first:** [Electronic circuits: AC and phasors](/notes/ac-circuits-and-phasors/), [Frequency domain analysis and Bode plots](/notes/frequency-domain-and-bode-plots/), [Operational amplifiers](/notes/operational-amplifiers/).
 
@@ -40,7 +40,7 @@ A capacitor's impedance is 1/(jωC): huge at low frequency and small at high fre
 
 Built only from R, L and C. They need no supply but cannot add power.
 
-**First-order RC.** Take the output across C for low-pass, or across R for high-pass:
+**First-order RC (resistor and capacitor).** Take the output across C for low-pass, or across R for high-pass:
 
 $$
 H_{LP} = \frac{1}{1+j\omega RC} \qquad H_{HP} = \frac{j\omega RC}{1+j\omega RC} \qquad f_c = \frac{1}{2\pi RC}
@@ -48,7 +48,7 @@ $$
 
 With R = 1.6 kΩ and C = 0.1 μF, the cutoff is about 1 kHz.
 
-**Series RLC.** Output across R gives band-pass. Output across L and C together gives band-stop.
+**Series RLC (resistor, inductor and capacitor).** Output across R gives band-pass. Output across L and C together gives band-stop.
 
 ## Resonance
 

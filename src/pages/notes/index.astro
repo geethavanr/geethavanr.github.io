@@ -8,14 +8,14 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft))
 // Group notes by their "topic" field: { "Digital logic": [note, note], ... }
 const byTopic = Object.groupBy(notes, (n) => n.data.topic);
 // Tracks in reading order; any new topic is listed after these.
-const tracks = ['Introductory calculus', 'Advanced calculus', 'Linear algebra', 'Signals', 'Circuits', 'Digital logic'];
+const tracks = ['Introductory calculus', 'Programming in C', 'Linear algebra', 'Advanced calculus', 'Circuits', 'Signals', 'Digital logic'];
 const rank = (t: string) => (tracks.indexOf(t) + 1) || tracks.length + 1;
 const topics = Object.keys(byTopic).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 ---
 
 <BaseLayout title="Notes" description="Computer engineering notes, written to be understood.">
   <h1>Notes</h1>
-  <p class="lede">Course notes and explainers, written the way I'd explain them in a tutorial.</p>
+  <p class="lede">Course notes and explainers, written the way I'd explain them in a tutorial. They build on each other: start at the top with grade 12 math and work down. Each page lists what to read first.</p>
 
   {topics.map((topic) => (
     <section>

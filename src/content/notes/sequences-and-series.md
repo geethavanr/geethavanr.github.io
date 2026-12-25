@@ -7,6 +7,8 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [limits](/notes/limits-and-continuity/), [derivatives](/notes/derivatives/).
+
 A sequence is an ordered list of numbers, and a series is what you get when you add them.
 
 ## Arithmetic and geometric

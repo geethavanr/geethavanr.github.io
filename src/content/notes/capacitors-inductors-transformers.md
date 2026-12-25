@@ -1,11 +1,13 @@
 ---
 title: "Capacitors, inductors and transformers"
 topic: "Circuits"
-order: 3
 summary: "A capacitor resists sudden changes in voltage, and an inductor resists sudden changes in current."
 date: 2026-12-25
 draft: false
+order: 4
 ---
+
+**Read first:** [electric and magnetic fields](/notes/electric-and-magnetic-fields/), [differential equations](/notes/differential-equations/).
 
 A capacitor resists sudden changes in voltage, and an inductor resists sudden changes in current.
 
@@ -20,6 +22,16 @@ $$
 $$
 i = C\frac{dv}{dt} \qquad W = \tfrac{1}{2}CV^2
 $$
+
+## Inductor
+
+Current through a coil creates a magnetic field. Changing the current changes the flux, which induces an opposing voltage.
+
+$$
+L = \frac{N\Phi}{I} \qquad v = L\frac{di}{dt} \qquad W = \tfrac{1}{2}LI^2
+$$
+
+For a long solenoid, L = μN²A/ℓ.
 
 ## The two laws that make circuits differential
 
@@ -36,23 +48,23 @@ $$
 ## Deriving a differential equation
 
 1. Pick the unknown: usually a capacitor voltage or an inductor current.
-2. Write KVL around a loop or KCL at a node.
+2. Write KVL (Kirchhoff’s voltage law) around a loop or KCL (Kirchhoff’s current law) at a node.
 3. Replace each capacitor current and inductor voltage with the laws above.
 4. Get everything in terms of the one unknown.
 
-**RC charging, using KVL.** The source equals the resistor drop plus the capacitor voltage, and i = C dv/dt:
+**RC (resistor and capacitor) charging, using KVL.** The source equals the resistor drop plus the capacitor voltage, and i = C dv/dt:
 
 $$
 V_s = iR + v \;\Rightarrow\; RC\frac{dv}{dt} + v = V_s \;\Rightarrow\; v = V_s + (v(0)-V_s)e^{-t/RC}
 $$
 
-**RL, using KVL:**
+**RL (resistor and inductor), using KVL:**
 
 $$
 V_s = iR + L\frac{di}{dt} \;\Rightarrow\; i = \frac{V_s}{R} + \left(i(0)-\frac{V_s}{R}\right)e^{-tR/L}
 $$
 
-**Parallel RLC with a current source, using KCL.** The unknown is the inductor current i, and v = L di/dt is shared by all three parts:
+**Parallel RLC (resistor, inductor and capacitor) with a current source, using KCL.** The unknown is the inductor current i, and v = L di/dt is shared by all three parts:
 
 $$
 I_s = \frac{v}{R} + i + C\frac{dv}{dt} \;\Rightarrow\; LC\frac{d^2i}{dt^2} + \frac{L}{R}\frac{di}{dt} + i = I_s
@@ -64,21 +76,11 @@ Placed across a supply, it gives up charge when the voltage dips and takes it ba
 
 Example: a 100 μF capacitor alone supplying 100 mA for 1 ms drops by IΔt/C = 1 V.
 
-## Inductor
-
-Current through a coil creates a magnetic field. Changing the current changes the flux, which induces an opposing voltage.
-
-$$
-L = \frac{N\Phi}{I} \qquad v = L\frac{di}{dt} \qquad W = \tfrac{1}{2}LI^2
-$$
-
-For a long solenoid, L = μN²A/ℓ.
-
 ## Using an inductor to steady a current
 
 Placed in series with a load, it smooths current ripple. With 5 V across 10 mH for 1 ms, the current changes by only 0.5 A.
 
-⚠️ Interrupting an inductor’s current suddenly makes a large voltage spike. A flyback diode gives the current a safe path in DC circuits.
+⚠️ Interrupting an inductor’s current suddenly makes a large voltage spike. A flyback diode gives the current a safe path in DC (direct current) circuits.
 
 ## Mutual inductance
 
@@ -116,7 +118,7 @@ $$
 
 **Example:** L₁ = 4 mH, L₂ = 9 mH, M = 3 mH gives k = 3/6 = 0.5. In series the total is L₁ + L₂ ± 2M: 19 mH aiding, 7 mH opposing.
 
-The energy stored is ½L₁i₁² + ½L₂i₂² ± Mi₁i₂. In phasor form, d/dt becomes jω, so V₁ = jωL₁I₁ ± jωMI₂.
+The energy stored is ½L₁i₁² + ½L₂i₂² ± Mi₁i₂. In [phasor](/notes/ac-circuits-and-phasors/) form, d/dt becomes jω, so V₁ = jωL₁I₁ ± jωMI₂.
 
 ## Polarity of the induced voltage
 
@@ -159,6 +161,8 @@ $$
 If one current enters a dot and the other leaves, the last term is −M i₁i₂. Raising the currents in the other order gives the same energy, which shows M is the same in both directions. Energy can never be negative here, which forces M ≤ √(L₁L₂).
 
 ## Linear transformer
+
+This part and the ideal transformer use phasors and impedance, so read [AC and phasors](/notes/ac-circuits-and-phasors/) first and come back.
 
 Two coupled coils on a core that does not saturate. With a source on coil 1 and a load Z_L on coil 2, the input impedance is:
 

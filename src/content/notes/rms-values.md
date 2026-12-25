@@ -9,7 +9,7 @@ draft: false
 
 **Read first:** [integrals](/notes/integrals/) and [trig identities](/notes/trig-identities/).
 
-The RMS value of a voltage is the DC voltage that would put the same average power into a resistor.
+The RMS (root mean square) value of a voltage is the DC (direct current) voltage that would put the same average power into a resistor.
 
 ## Definition
 

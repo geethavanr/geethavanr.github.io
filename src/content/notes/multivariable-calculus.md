@@ -7,6 +7,8 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [3D graphs](/notes/3d-functions-and-graphs/), [derivatives](/notes/derivatives/), [integrals](/notes/integrals/).
+
 With more inputs, you differentiate one variable at a time and integrate one variable at a time.
 
 ## Partial derivatives
@@ -106,7 +108,7 @@ $$
 
 ### Worked example: swapping the order
 
-The integral of e^(y²) has no elementary form, so integrating dy first gets stuck. The region is 0 ≤ x ≤ y ≤ 1, so swap:
+The integral of e^(y²) has no antiderivative made of ordinary functions, so an inner integral in y gets stuck. The region is 0 ≤ x ≤ y ≤ 1, so swap:
 
 <figure class="diagram"><svg viewBox="0 0 760 370" role="img" aria-label="Same triangle, two ways to slice it" font-size="13"><text x="24" y="28" font-size="15" font-weight="600" style="fill:var(--text)">Same triangle, two ways to slice it</text><g><path d="M260 320V80H500Z" fill-opacity="0.12" stroke-width="1.5" style="fill:var(--accent-2);stroke:var(--accent-2)"></path></g><g style="stroke:var(--muted)"><line x1="260" y1="320" x2="540" y2="320"></line><line x1="260" y1="320" x2="260" y2="55"></line></g><line x1="344" y1="236" x2="344" y2="80" stroke-width="2.5" stroke-dasharray="6 4" style="stroke:var(--text)"></line><line x1="260" y1="164" x2="416" y2="164" stroke-width="4" style="stroke:var(--accent-2)"></line><text x="540" y="340" style="fill:var(--muted)">x</text><text x="246" y="62" style="fill:var(--muted)">y</text><text x="460" y="160" style="fill:var(--text)">y = x</text><text x="356" y="68" text-anchor="middle" style="fill:var(--text)">dy first (stuck)</text><text x="246" y="168" text-anchor="end" style="fill:var(--text)">dx first (works)</text></svg></figure>
 

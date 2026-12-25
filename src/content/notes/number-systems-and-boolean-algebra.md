@@ -93,7 +93,7 @@ $$
 
 **Perfect induction:** show that both truth tables match on every row.
 
-**Algebra:** start from one side, usually the more complicated one, and apply rules until it becomes the other: LHS = RHS.
+**Algebra:** start from one side, usually the more complicated one, and apply rules until it becomes the other: LHS (left-hand side) = RHS (right-hand side).
 
 **Example 1:** prove (A + C)(A' + C') = AC' + A'C.
 

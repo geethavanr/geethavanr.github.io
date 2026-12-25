@@ -7,6 +7,8 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [derivatives](/notes/derivatives/), [integrals](/notes/integrals/).
+
 A differential equation relates a function to its own derivatives, and solving it means finding the function.
 
 ## Separable: growth and decay
@@ -43,4 +45,4 @@ For ay’’ + by’ + cy = 0, try y = e^(rt). That leaves ar² + br + c = 0.
 
 ## Fun fact
 
-A mass on a spring with damping and a series RLC circuit obey the same form of equation.
+A mass on a spring with damping and a series RLC (resistor, inductor and capacitor) circuit obey the same form of equation.

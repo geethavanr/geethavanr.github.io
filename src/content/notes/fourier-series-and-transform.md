@@ -25,6 +25,8 @@ $$
 
 **Where the formulas come from:** over one period, different sinusoids multiply and integrate to zero. Multiply the series by one of them, integrate, and only its own coefficient survives.
 
+A **harmonic** is a sine wave at a whole-number multiple n of the base frequency.
+
 ## Building one: a square wave
 
 1. Take a wave that is +1 for half the period and -1 for the other half, starting positive.
@@ -39,7 +41,7 @@ $$
 
 ## Symmetry shortcuts
 
-The DC part is a₀/2, the average over one period. Check the symmetry before integrating:
+The DC (direct current) part is a₀/2, the average over one period. Check the symmetry before integrating:
 
 | Symmetry | Test | What vanishes | Shortcut for what is left |
 | --- | --- | --- | --- |
@@ -52,7 +54,7 @@ A shifted wave can hide symmetry: subtract the DC level first and look again.
 
 ## Solving a circuit with a periodic source
 
-A circuit driven by a periodic signal is a DC problem plus many AC problems.
+A circuit driven by a periodic signal is a DC problem plus many AC (alternating current) problems.
 
 1. Write the source as DC plus sinusoids.
 2. **DC:** capacitors are open and inductors are shorts.
@@ -103,11 +105,11 @@ A pulse of height 1 and width T transforms to sin(πfT)/(πf). Shorter pulses sp
 
 ## Two ideas to remember
 
-- Convolution in time is multiplication in frequency.
-- Sample faster than twice the highest frequency to avoid aliasing.
+- Convolution (sliding one signal across another, multiplying and adding) in time is multiplication in frequency.
+- Sample faster than twice the highest frequency to avoid aliasing, where a high frequency shows up disguised as a low one.
 
 ## Fun facts
 
 - Lagrange doubted Fourier’s claim when he presented it in 1807.
 - Near a jump, the partial sums overshoot by about 9% of the jump (the Gibbs phenomenon).
-- JPEG images use a close relative, the discrete cosine transform.
+- JPEG (Joint Photographic Experts Group) images use a close relative, the discrete cosine transform.

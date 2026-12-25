@@ -1,10 +1,10 @@
 ---
 title: "Designing finite state machines"
 topic: "Digital logic"
-order: 13
 summary: "Design steps, Moore and Mealy, a modulo 8 counter with D, T and JK flip-flops, circuit analysis and timing."
 date: 2026-12-25
 draft: false
+order: 14
 ---
 
 **Read first:** [counters](/notes/counters/) and [state machines](/notes/sequential-logic-and-state-machines/).
@@ -19,7 +19,7 @@ A **finite state machine (FSM)** is a circuit with a fixed number of states. It 
 4. Merge equivalent states (same outputs and same next states).
 5. **Assign** a binary code to each state.
 6. Choose the flip-flop type.
-7. Derive the next state and output expressions with K-maps.
+7. Derive the next state and output expressions with K-maps (Karnaugh map).
 8. Draw the circuit, then simulate it.
 
 ## How many flip-flops
@@ -30,7 +30,7 @@ $$
 n = \lceil \log_2 S \rceil
 $$
 
-2 states need 1 flip-flop, 4 need 2, 5 to 8 need 3. **One-hot** assignment uses one flip-flop per state instead: more flip-flops, simpler logic, common on FPGAs.
+2 states need 1 flip-flop, 4 need 2, 5 to 8 need 3. **One-hot** assignment uses one flip-flop per state instead: more flip-flops, simpler logic, common on FPGAs (field programmable gate array).
 
 ## Moore and Mealy
 
@@ -105,7 +105,7 @@ Reset must set $Q_A = 1$ and clear the other two.
 
 | Flip-flop | Bit 0 | Bit 1 | Bit 2 |
 | --- | --- | --- | --- |
-| D | Q0' | Q1 XOR Q0 | Q2 XOR Q1Q0 |
+| D | Q0' | Q1 XOR (exclusive OR) Q0 | Q2 XOR Q1Q0 |
 | T | 1 | Q0 | Q0Q1 |
 | J = K | 1 | Q0 | Q0Q1 |
 

@@ -1,23 +1,23 @@
 ---
 title: "VHDL and Verilog"
 topic: "Digital logic"
-order: 14
 summary: "Hardware description languages: what they describe, how they become real circuits, and examples in both."
 date: 2026-12-25
 draft: false
+order: 15
 ---
 
 **Read first:** [flip-flops and state machines](/notes/sequential-logic-and-state-machines/).
 
 ## What they really are
 
-VHDL and Verilog describe **hardware**, not a list of steps for a processor. Separate statements and blocks all exist and run at the same time, like parts on a circuit board.
+VHDL (VHSIC Hardware Description Language, where VHSIC means very high speed integrated circuit) and Verilog describe **hardware**, not a list of steps for a processor. Separate statements and blocks all exist and run at the same time, like parts on a circuit board.
 
 ## From code to hardware
 
 1. **Simulate:** a testbench applies inputs and checks outputs.
 2. **Synthesize:** a tool turns the description into gates and flip-flops.
-3. **Place and route:** the parts are placed and wired, on an FPGA or a chip.
+3. **Place and route:** the parts are placed and wired, on an FPGA (field programmable gate array) or a chip.
 4. **Timing analysis:** check that every path meets setup and hold.
 
 An FPGA builds logic from small lookup tables, which are tiny programmable truth tables, plus flip-flops and programmable wiring.
@@ -28,7 +28,7 @@ Computer aided design tools turn a design into working hardware. Common ones are
 
 | Stage | What happens |
 | --- | --- |
-| Design entry | Write HDL or draw a schematic |
+| Design entry | Write HDL (hardware description language) or draw a schematic |
 | Functional simulation | Check the logic, ignoring delays |
 | Synthesis | Turn it into lookup tables and flip-flops |
 | Fitting (place and route) | Assign them to places on the chip |

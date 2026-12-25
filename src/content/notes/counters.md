@@ -1,10 +1,10 @@
 ---
 title: "Counters"
 topic: "Digital logic"
-order: 11
 summary: "Ripple and synchronous counters, up and down, parallel load, BCD, ring and Johnson counters."
 date: 2026-12-25
 draft: false
+order: 12
 ---
 
 **Read first:** [latches, flip-flops, registers and counters](/notes/latches-flip-flops-registers-and-counters/).
@@ -32,7 +32,7 @@ All flip-flops share the clock, and logic decides who toggles. E is the count en
 | T1 | E Q0 | E Q0' |
 | T2 | E Q0 Q1 | E Q0' Q1' |
 
-With D flip-flops, XOR the current bit with the toggle condition:
+With D flip-flops, XOR (exclusive OR) the current bit with the toggle condition:
 
 $$
 D_0 = Q_0 \oplus E \qquad D_1 = Q_1 \oplus (Q_0E) \qquad D_2 = Q_2 \oplus (Q_1Q_0E)
@@ -60,6 +60,8 @@ A ring or Johnson counter needs a reset, or it can start in an unused pattern an
 
 ## In Verilog
 
+Verilog is a language for describing hardware, explained in [VHDL and Verilog](/notes/vhdl-and-verilog/).
+
 ```verilog
 module bcd_counter(input wire clk, reset, output reg [3:0] q);
     always @(posedge clk)
@@ -81,4 +83,4 @@ module updown_load(input wire clk, load, up, enable, input wire [3:0] p,
 endmodule
 ```
 
-Next: [designing state machines](/notes/designing-finite-state-machines/).
+Next: [state machines](/notes/sequential-logic-and-state-machines/).

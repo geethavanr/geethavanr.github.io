@@ -6,7 +6,7 @@ date: 2026-12-24
 featured: true
 ---
 
-I built this with two teammates for an introductory computer vision course at TMU.
+I built this with two teammates for an introductory computer vision course at TMU (Toronto Metropolitan University).
 
 ## Where the idea came from
 
@@ -20,9 +20,9 @@ Photos of licence plates are often blurry, tilted or small. Ontario plates add t
 
 It works like an assembly line with four steps: find, straighten, read, clean up.
 
-1. **Find the plate.** We started with a small YOLOv8n model that already recognized everyday objects. We fed it 368 car photos along with a box drawn around each plate, so it had the right answers to check itself against. This is called fine-tuning. We trained it on a Google Colab GPU, a graphics processor you use online that handles many calculations at once. Training ran for 50 passes through the photos and took about 5 minutes. We held other photos back to check that it wasn't just memorizing. We also built a simpler detector from class techniques (edges, thresholding and morphology) to compare.
+1. **Find the plate.** We started with a small YOLOv8n (“You Only Look Once”, version 8, nano size) model that already recognized everyday objects. We fed it 368 car photos along with a box drawn around each plate, so it had the right answers to check itself against. This is called fine-tuning. We trained it on a Google Colab GPU (graphics processing unit), a graphics processor you use online that handles many calculations at once. Training ran for 50 passes through the photos and took about 5 minutes. We held other photos back to check that it wasn't just memorizing. We also built a simpler detector from class techniques (edges, thresholding and morphology) to compare.
 2. **Straighten it.** A plate photographed at an angle looks squished. If we could find its four corners, a homography (a bit of math that maps those corners onto a flat rectangle) made it look like it was shot head-on. We only found the corners on 12 of 48 test plates, so the rest were read as they were.
-3. **Read it.** We handed the plate to EasyOCR, a ready-made text reader, which gives back the letters and numbers.
+3. **Read it.** We handed the plate to EasyOCR (OCR means optical character recognition), a ready-made text reader, which gives back the letters and numbers.
 4. **Clean it up.** Ontario plates follow set patterns, such as four letters then three numbers. We checked each reading against those patterns and fixed what didn't fit, like a letter sitting where a number should be, or the crown being read as an extra letter.
 
 We tested everything on 45 photos of Ontario plates that we took and labelled ourselves.
@@ -34,7 +34,7 @@ I worked on training the plate detector, straightening the plates, reading the c
 ## What broke
 
 - On our photos, the fine-tuned detector reached an F1 score of 0.60, against 0.10 for the classical one.
-- The detector still did much worse on our photos than on the public validation images (mAP@0.5 fell from 0.88 to 0.60).
+- The detector still did much worse on our photos than on the public validation images (mAP@0.5, mean average precision, fell from 0.88 to 0.60).
 - Reading was the weakest part. Only 8.3% of plates were read exactly, mostly because the crown and plate frame were read as extra characters.
 - Adding 5 px of motion blur hurt reading far more than detection.
 

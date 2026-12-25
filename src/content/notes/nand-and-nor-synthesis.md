@@ -29,7 +29,7 @@ $$
 F = \overline{\overline{AB+\overline{B}C}} = \overline{\overline{AB}\cdot\overline{\overline{B}C}}
 $$
 
-So every AND and the OR become NAND gates, with the same wiring:
+So every AND and the OR become NAND (NOT AND) gates, with the same wiring:
 
 <figure class="diagram"><svg viewBox="0 0 640 175" role="img" aria-label="The same function using only NAND gates"><path d="M200 26H222A24 24 0 0 1 222 74H200Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M170 38H200M170 62H200" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="251" cy="50" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M256 50H281" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M200 106H222A24 24 0 0 1 222 154H200Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M170 118H200M170 142H200" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="251" cy="130" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M256 130H281" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M400 66H422A24 24 0 0 1 422 114H400Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M370 78H400M370 102H400" style="stroke:var(--text);stroke-width:2;fill:none"/><circle cx="451" cy="90" r="5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M456 90H481" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M281 50H320V78H370M281 130H320V102H370" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="164" y="42" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="164" y="66" text-anchor="end" style="fill:var(--text);font-size:14px">B</text><text x="164" y="122" text-anchor="end" style="fill:var(--text);font-size:14px">B′</text><text x="164" y="146" text-anchor="end" style="fill:var(--text);font-size:14px">C</text><text x="496" y="95" text-anchor="start" style="fill:var(--text);font-size:14px">F</text></svg></figure>
 
@@ -43,7 +43,7 @@ $$
 
 ## Going back to AND and OR
 
-A NAND is the same as an OR with inverted inputs, and a NOR is the same as an AND with inverted inputs. Draw bubbles that way, and two bubbles on one wire cancel.
+A NAND is the same as an OR with inverted inputs, and a NOR (NOT OR) is the same as an AND with inverted inputs. Draw bubbles that way, and two bubbles on one wire cancel.
 
 | Need | From NAND only | From NOR only |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ A NAND is the same as an OR with inverted inputs, and a NOR is the same as an AN
 
 These shortcuts work for two-level circuits. A literal wired straight to the last gate must be inverted first.
 
-In CMOS this is worth doing: a NAND or NOR takes fewer transistors than an AND or OR.
+In CMOS (complementary metal oxide semiconductor) this is worth doing: a NAND or NOR takes fewer transistors than an AND or OR.
 
 ## A multiplexer from AND, OR and NOT
 

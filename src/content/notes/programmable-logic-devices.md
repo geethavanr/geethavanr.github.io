@@ -1,10 +1,10 @@
 ---
 title: "Programmable logic: PLA, PAL, CPLD and FPGA"
 topic: "Digital logic"
-order: 16
 summary: "From fixed chips to programmable planes and lookup tables, and why an FPGA can be reprogrammed."
 date: 2026-12-25
 draft: false
+order: 18
 ---
 
 **Read first:** [logic gates and K-maps](/notes/logic-gates-and-kmaps/) and [NAND and NOR synthesis](/notes/nand-and-nor-synthesis/).
@@ -23,14 +23,14 @@ Here F1 = x1x2 + x1x3′ + x1′x2′x3 and F2 = x1x2 + x1′x2′x3 + x1x3.
 
 | Device | AND plane | OR plane |
 | --- | --- | --- |
-| PLA | programmable | programmable |
-| PAL | programmable | fixed |
+| PLA (programmable logic array) | programmable | programmable |
+| PAL (programmable array logic) | programmable | fixed |
 
 A PAL is less flexible but simpler and faster. Its outputs often pass through a **macrocell** with an optional flip-flop.
 
 ## CPLD
 
-A **complex programmable logic device** puts several PAL-like blocks on one chip. Programmable **interconnect wires** join them to each other and to the **I/O blocks** at the pins. Most keep their configuration when powered off.
+A **complex programmable logic device** puts several PAL-like blocks on one chip. Programmable **interconnect wires** join them to each other and to the **I/O (input and output) blocks** at the pins. Most keep their configuration when powered off.
 
 ## FPGA
 
@@ -44,6 +44,6 @@ A **field programmable gate array** is a large grid of small logic blocks. Each 
 - Each switch in the wiring is on or off according to another stored bit.
 - Loading all those bits, the **bitstream**, defines the circuit.
 
-Most FPGAs store the bits in SRAM, so they forget them at power off and reload from a separate memory. "Field programmable" means you can do this after the chip has left the factory.
+Most FPGAs (field programmable gate array) store the bits in SRAM (static random access memory), so they forget them at power off and reload from a separate memory. "Field programmable" means you can do this after the chip has left the factory.
 
 Real FPGAs also include memory blocks, multipliers and clock circuits. See [lookup tables](/notes/logic-gates-and-kmaps/) and [VHDL and Verilog](/notes/vhdl-and-verilog/).

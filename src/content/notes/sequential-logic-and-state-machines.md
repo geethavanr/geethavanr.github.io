@@ -1,27 +1,15 @@
 ---
-title: "Flip-flops, registers and state machines"
+title: "State machines: a worked example"
 topic: "Digital logic"
-order: 12
-summary: "Circuits with memory: flip-flops, registers, counters and finite state machines."
+summary: "What a finite state machine is, worked through with a 101 sequence detector."
 date: 2026-12-25
 draft: false
+order: 13
 ---
 
-**Read first:** [adders and building blocks](/notes/adders-and-building-blocks/). For how a latch holds a value, see [digital logic from the transistor up](/notes/digital-logic-from-transistors/).
+**Read first:** [latches and flip-flops](/notes/latches-flip-flops-registers-and-counters/) and [counters](/notes/counters/).
 
-**Combinational** outputs depend only on the current inputs. **Sequential** circuits also remember.
-
-## D flip-flop
-
-On each rising clock edge, Q takes the value of D. Between edges, Q holds.
-
-<figure class="diagram"><svg viewBox="0 0 640 130" role="img" aria-label="D flip-flop timing: Q copies D at each rising clock edge"><path d="M80 28H114V10H148V28H182V10H216V28H250V10H284V28H318V10H352V28H386V10H420V28H454V10H488V28H522V10H556V28H590V10H624" style="stroke:var(--text);stroke-width:2.5;fill:none"/><text x="70" y="24" text-anchor="end" style="fill:var(--text);font-size:14px">CLK</text><text x="97" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="131" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="165" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="199" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="233" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="267" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="301" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="335" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="369" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="403" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="437" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="471" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="505" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="539" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="573" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="607" y="41" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><path d="M80 62H114V44H148V44H182V44H216V44H250V62H284V62H318V62H352V62H386V44H420V44H454V44H488V44H522V62H556V62H590V62H624" style="stroke:var(--text);stroke-width:2.5;fill:none"/><text x="70" y="58" text-anchor="end" style="fill:var(--text);font-size:14px">D</text><text x="97" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="131" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="165" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="199" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="233" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="267" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="301" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="335" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="369" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="403" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="437" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="471" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="505" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="539" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="573" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="607" y="75" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><path d="M80 96H114V96H148V96H182V78H216V78H250V78H284V78H318V96H352V96H386V96H420V96H454V78H488V78H522V78H556V78H590V96H624" style="stroke:var(--accent-2);stroke-width:2.5;fill:none"/><text x="70" y="92" text-anchor="end" style="fill:var(--text);font-size:14px">Q</text><text x="97" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="131" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="165" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="199" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="233" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="267" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="301" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="335" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="369" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="403" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="437" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text><text x="471" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="505" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="539" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="573" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">1</text><text x="607" y="109" text-anchor="middle" style="fill:var(--muted);font-size:11px">0</text></svg></figure>
-
-D must be stable for the **setup time** before the edge and the **hold time** after it.
-
-## Registers and counters
-
-A **register** is a row of flip-flops sharing one clock. A **shift register** passes each bit to the next on every edge. A **counter** is a register whose next value is its current value plus 1.
+**Combinational** outputs depend only on the current inputs. **Sequential** circuits also remember, using [flip-flops](/notes/latches-flip-flops-registers-and-counters/).
 
 ## Finite state machines
 
@@ -40,7 +28,7 @@ The output y goes to 1 after the input x has been 1, 0, 1. Overlaps count.
 | S2: seen 10 | 10 | 00 | 11 | 0 |
 | S3: seen 101 | 11 | 10 | 01 | 1 |
 
-Putting the next-state bits on K-maps gives:
+Putting the next-state bits on K-maps (Karnaugh map) gives:
 
 $$
 n_1 = q_0\overline{x} + q_1\overline{q_0}x \qquad n_0 = x \qquad y = q_1q_0
@@ -48,12 +36,6 @@ $$
 
 Build those with gates, feed n1 and n0 into two D flip-flops, and the machine is done.
 
-## Design steps
-
-1. Name the states.
-2. Draw the state diagram.
-3. Make the state table and pick a binary code for each state.
-4. Find next-state and output logic with K-maps.
-5. Add the flip-flops and a reset.
+The general method is on the [designing finite state machines](/notes/designing-finite-state-machines/) page.
 
 Next: [VHDL and Verilog](/notes/vhdl-and-verilog/).

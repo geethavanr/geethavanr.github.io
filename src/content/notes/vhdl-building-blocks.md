@@ -1,15 +1,15 @@
 ---
 title: "VHDL for every building block"
 topic: "Digital logic"
-order: 17
 summary: "Complete VHDL for gates, adders, multiplexers, decoders, encoders, parity and flip-flops."
 date: 2026-12-25
 draft: false
+order: 17
 ---
 
 **Read first:** [VHDL and Verilog](/notes/vhdl-and-verilog/).
 
-Each block below is a complete VHDL design. The state machine and full adder are on the [VHDL and Verilog](/notes/vhdl-and-verilog/) page.
+Each block below is a complete VHDL (VHSIC Hardware Description Language, where VHSIC means very high speed integrated circuit) design. The state machine and full adder are on the [VHDL and Verilog](/notes/vhdl-and-verilog/) page.
 
 ## Basic gates and tri-state buffer
 

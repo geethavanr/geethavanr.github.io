@@ -7,6 +7,8 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [functions](/notes/functions-refresher/), [trig identities](/notes/trig-identities/).
+
 A limit is the value a function approaches, even if it never takes that value there.
 
 ## Removing a hole

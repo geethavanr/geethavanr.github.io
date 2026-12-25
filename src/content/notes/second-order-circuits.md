@@ -13,7 +13,7 @@ A second-order circuit has two independent energy-storing parts, such as an indu
 
 ## What the inductor and capacitor do
 
-| Part | Law | Resists a sudden change in | At the switching instant | Long after (DC) |
+| Part | Law | Resists a sudden change in | At the switching instant | Long after (DC, direct current) |
 | --- | --- | --- | --- | --- |
 | Capacitor | i = C dv/dt | voltage | holds its voltage (a short if uncharged) | open circuit |
 | Inductor | v = L di/dt | current | holds its current (an open if it had none) | short circuit |
@@ -29,7 +29,7 @@ The capacitor stores energy in an electric field, ½Cv², and the inductor in a 
 
 ## The differential equation
 
-For a series RLC circuit switched onto a source $V_s$, KVL with $i = C\,dv/dt$ (v is the capacitor voltage) gives:
+For a series RLC (resistor, inductor and capacitor) circuit switched onto a source $V_s$, KVL (Kirchhoff’s voltage law) with $i = C\,dv/dt$ (v is the capacitor voltage) gives:
 
 $$
 \frac{d^2v}{dt^2} + \frac{R}{L}\frac{dv}{dt} + \frac{1}{LC}v = \frac{V_s}{LC}
@@ -83,7 +83,7 @@ $$
 
 ## Source-free parallel RLC
 
-With no source, the circuit runs on the energy already stored. All three parts share the voltage v, so KCL gives:
+With no source, the circuit runs on the energy already stored. All three parts share the voltage v, so KCL (Kirchhoff’s current law) gives:
 
 $$
 \frac{v}{R} + i_L + C\frac{dv}{dt} = 0 \;\Rightarrow\; \frac{d^2v}{dt^2} + \frac{1}{RC}\frac{dv}{dt} + \frac{1}{LC}v = 0
@@ -117,7 +117,7 @@ $$
 
 - At low frequency the gain is about 1.
 - At ω = ω₀ the size is Q = (1/R)√(L/C), so a small R gives a sharp peak.
-- At high frequency it falls by 40 dB per tenfold rise in frequency. This is a second-order low-pass filter.
+- At high frequency it falls by 40 dB (decibels) per tenfold rise in frequency. This is a second-order low-pass filter.
 
 ## Fun fact
 

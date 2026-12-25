@@ -4,9 +4,10 @@ topic: "Digital logic"
 summary: "Why a flip-flop needs its input to sit still for a moment before and after the clock edge, and what breaks if it doesn't."
 date: 2026-12-18
 draft: false
+order: 11
 ---
 
-> **Sample note.** This one is here to show how notes look. Replace it with your own, or keep it if you like it.
+**Read first:** [latches and flip-flops](/notes/latches-flip-flops-registers-and-counters/).
 
 A flip-flop only looks at its input `D` at the instant the clock rises. But "an instant" isn't quite true in real hardware. The input has to be **stable for a short window around the clock edge**, or the flip-flop can't decide what it saw.
 

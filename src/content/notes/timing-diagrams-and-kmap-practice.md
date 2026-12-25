@@ -13,7 +13,7 @@ draft: false
 
 1. Cut the diagram wherever any input changes.
 2. In each slice, read the inputs and the output. That is one truth table row.
-3. Put the rows into a K-map. A combination that never appears is unknown, so treat it as a don't care only if the question allows it.
+3. Put the rows into a K-map (Karnaugh map). A combination that never appears is unknown, so treat it as a don't care only if the question allows it.
 4. Circle the groups and write the sum of products.
 5. Draw the gates.
 
@@ -79,8 +79,8 @@ $$
 | Gate | How many | Transistors |
 | --- | --- | --- |
 | NOT, for each complemented input | 4 | 8 |
-| 3-input AND (NAND plus inverter) | 1 | 8 |
-| 2-input OR (NOR plus inverter) | 1 | 6 |
+| 3-input AND (NAND, NOT AND, plus inverter) | 1 | 8 |
+| 2-input OR (NOR, NOT OR, plus inverter) | 1 | 6 |
 | Total | | 22 |
 
 ### d) One CMOS circuit directly
@@ -91,7 +91,7 @@ $$
 \overline{F} = x_4\,(x_1+x_2+x_3)
 $$
 
-So the NMOS network is x4 in series with a parallel group of x1, x2 and x3. The PMOS network is the dual.
+So the NMOS (n-channel MOSFET) network is x4 in series with a parallel group of x1, x2 and x3. The PMOS (p-channel MOSFET) network is the dual.
 
 <figure class="diagram"><svg viewBox="0 0 640 404" role="img" aria-label="Eight transistor CMOS circuit for F"><text x="320" y="18" text-anchor="middle" style="fill:var(--text);font-size:14px">VDD</text><path d="M290.0 24H350.0M320.0 24V34" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M270.0 34V116.0H258.0V144.0H270.0V226" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M251.0 116.0V144.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="246.0" cy="130.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M241.0 130.0H232.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="228" y="135" text-anchor="end" style="fill:var(--text);font-size:14px">x4</text><path d="M370.0 34V52.0H358.0V80.0H370.0V98.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M351.0 52.0V80.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="346.0" cy="66.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M341.0 66.0H332.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="328" y="71" text-anchor="end" style="fill:var(--text);font-size:14px">x1</text><path d="M370.0 98.0V116.0H358.0V144.0H370.0V162.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M351.0 116.0V144.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="346.0" cy="130.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M341.0 130.0H332.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="328" y="135" text-anchor="end" style="fill:var(--text);font-size:14px">x2</text><path d="M370.0 162.0V180.0H358.0V208.0H370.0V226.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M351.0 180.0V208.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="346.0" cy="194.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M341.0 194.0H332.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="328" y="199" text-anchor="end" style="fill:var(--text);font-size:14px">x3</text><path d="M270.0 34H370.0M270.0 226H370.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M320.0 226V242M320.0 234H450.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="458" y="239" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><circle cx="320.0" cy="234" r="4" style="fill:var(--accent-2)"/><path d="M320.0 242V260.0H308.0V288.0H320.0V306.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 260.0V288.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M301.0 274.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="279" text-anchor="end" style="fill:var(--text);font-size:14px">x4</text><path d="M220.0 306.0V324.0H208.0V352.0H220.0V370.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M201.0 324.0V352.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M201.0 338.0H182.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="178" y="343" text-anchor="end" style="fill:var(--text);font-size:14px">x1</text><path d="M320.0 306.0V324.0H308.0V352.0H320.0V370.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 324.0V352.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M301.0 338.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="343" text-anchor="end" style="fill:var(--text);font-size:14px">x2</text><path d="M420.0 306.0V324.0H408.0V352.0H420.0V370.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M401.0 324.0V352.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M401.0 338.0H382.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="378" y="343" text-anchor="end" style="fill:var(--text);font-size:14px">x3</text><path d="M220.0 306.0H420.0M220.0 370.0H420.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M320.0 370V380M302.0 380H338.0M308.0 387H332.0M314.0 394H326.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="16" y="130" text-anchor="start" style="fill:var(--muted);font-size:14px">pull-up (PMOS)</text><text x="16" y="306" text-anchor="start" style="fill:var(--muted);font-size:14px">pull-down (NMOS)</text></svg></figure>
 

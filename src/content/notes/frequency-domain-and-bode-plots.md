@@ -51,7 +51,7 @@ $$
 
 | Frequency | Magnitude | Phase |
 | --- | --- | --- |
-| Much below ω_c | 0 dB | about 0° |
+| Much below ω_c | 0 dB (decibels) | about 0° |
 | At ω_c | −3 dB | −45° |
 | Ten times ω_c | −20 dB | about −84° |
 

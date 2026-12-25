@@ -7,11 +7,13 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [multivariable calculus](/notes/multivariable-calculus/).
+
 All three say the same kind of thing: adding up a derivative over a region equals adding up the field on its boundary.
 
 ## The building blocks
 
-A vector field F = (P, Q, R) puts an arrow at every point.
+A vector field F = (P, Q, R) puts an arrow at every point. A subscript means a partial derivative, so Pₓ is ∂P/∂x. The two symbols below are the divergence (∇·) and the curl (∇×).
 
 $$
 \nabla\cdot\mathbf{F} = P_x + Q_y + R_z

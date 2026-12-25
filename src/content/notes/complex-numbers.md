@@ -1,11 +1,13 @@
 ---
 title: "Complex numbers"
-topic: "Signals"
-order: 1
+topic: "Introductory calculus"
 summary: "A complex number a + jb is a point in a plane, where j² = -1. Engineers write j because i means current."
 date: 2026-12-25
 draft: false
+order: 7
 ---
+
+**Read first:** [trig identities](/notes/trig-identities/), [series](/notes/sequences-and-series/).
 
 A complex number a + jb is a point in a plane, where j² = -1. Engineers write j because i means current.
 
@@ -35,7 +37,7 @@ It also gives the angle sum identities: expand e^(j(A+B)) = e^(jA) e^(jB) and ma
 
 ## Where it shows up
 
-AC circuits use impedance: R for a resistor, jωL for an inductor and 1/(jωC) for a capacitor.
+AC (alternating current) circuits use impedance: R for a resistor, jωL for an inductor and 1/(jωC) for a capacitor.
 
 ## Fun fact
 

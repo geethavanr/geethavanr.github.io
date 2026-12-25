@@ -7,6 +7,8 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [functions](/notes/functions-refresher/).
+
 Memorize a small core, then derive the rest when you need it.
 
 ## Know these by heart
@@ -34,6 +36,8 @@ $$
 - **Cosine** pairs cos with cos and sin with sin, and flips the sign. Addition inside means subtraction outside, and the reverse.
 
 ## Derive: tan and cot identities
+
+The other three functions are flips: sec x = 1/cos x, csc x = 1/sin x and cot x = cos x / sin x.
 
 Start from the Pythagorean identity every time.
 

@@ -1,10 +1,10 @@
 ---
 title: "How VHDL and Verilog code works"
 topic: "Digital logic"
-order: 15
 summary: "The structure of a design file in both languages, how the statements behave and templates to start from."
 date: 2026-12-25
 draft: false
+order: 16
 ---
 
 **Read first:** [VHDL and Verilog](/notes/vhdl-and-verilog/).
@@ -62,7 +62,7 @@ end architecture;
 
 ## Templates
 
-| Want | VHDL | Verilog |
+| Want | VHDL (VHSIC Hardware Description Language, where VHSIC means very high speed integrated circuit) | Verilog |
 | --- | --- | --- |
 | Combinational, one line | `y <= a and b;` | `assign y = a & b;` |
 | Combinational block | `process (all)` | `always @(*)` |

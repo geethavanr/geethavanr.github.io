@@ -7,7 +7,7 @@ date: 2026-12-25
 draft: false
 ---
 
-**Read first:** [logic gates and K-maps](/notes/logic-gates-and-kmaps/). The [multiplexer](/notes/logic-gates-and-kmaps/) circuit and CMOS version are there.
+**Read first:** [logic gates and K-maps](/notes/logic-gates-and-kmaps/). The [multiplexer](/notes/logic-gates-and-kmaps/) circuit and CMOS (complementary metal oxide semiconductor) version are there.
 
 ## Multiplexers
 
@@ -46,7 +46,7 @@ That is exactly a multiplexer with x as the select. Apply it again on each side,
 | 10 | C | D2 = C |
 | 11 | 1 | D3 = 1 |
 
-**XOR** with a 2-to-1 multiplexer: select with A, then D0 = B and D1 = B'.
+**XOR (exclusive OR)** with a 2-to-1 multiplexer: select with A, then D0 = B and D1 = B'.
 
 ## Demultiplexer
 
@@ -104,7 +104,7 @@ $$
 
 The cost is wiring, which doubles with every extra bit. So designs often use thermometer code for the upper bits and binary for the lower ones.
 
-VHDL for these is on the [VHDL building blocks](/notes/vhdl-building-blocks/) page.
+VHDL (VHSIC Hardware Description Language, where VHSIC means very high speed integrated circuit) for these is on the [VHDL building blocks](/notes/vhdl-building-blocks/) page.
 
 ## Fun fact
 

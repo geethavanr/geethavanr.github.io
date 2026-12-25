@@ -7,6 +7,8 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [limits](/notes/limits-and-continuity/), [trig identities](/notes/trig-identities/).
+
 A derivative is the instantaneous rate of change of a function: the slope of its tangent line at a point.
 
 ## What a derivative is

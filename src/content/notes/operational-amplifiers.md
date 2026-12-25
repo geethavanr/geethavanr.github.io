@@ -13,7 +13,7 @@ $$
 V_{out} = A\,(V_+ - V_-)
 $$
 
-A is huge, often around 100,000 or more. The output cannot go past the supply rails.
+A is huge, often around 100,000 or more. The output cannot go past the supply rails, which are the voltages that power the op-amp.
 
 **Read first:** [Intro circuits: Ohm’s and Kirchhoff’s laws](/notes/intro-circuits/), [Electronic circuits: DC](/notes/dc-circuits/).
 
@@ -48,7 +48,7 @@ If the + input is grounded, rule 1 puts the − input at 0 V too. It is not actu
 1. Check for negative feedback. If there is none, the golden rules do not apply.
 2. Find V+.
 3. Set V− equal to V+.
-4. Write KCL at the − input (no current goes into the op-amp).
+4. Write KCL (Kirchhoff’s current law) at the − input (no current goes into the op-amp).
 5. Solve for Vout, then check it is within the rails.
 
 ## Worked example: inverting amplifier

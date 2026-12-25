@@ -1,10 +1,10 @@
 ---
 title: "Intro circuits: Ohm’s and Kirchhoff’s laws"
 topic: "Circuits"
-order: 1
 summary: "Three rules solve most introductory resistor circuits: Ohm’s law, the current law and the voltage law."
 date: 2026-12-25
 draft: false
+order: 1
 ---
 
 Three rules solve most introductory resistor circuits: Ohm’s law, the current law and the voltage law.
@@ -23,8 +23,8 @@ $$
 V = IR
 $$
 
-- **Current law (KCL):** current into a node equals current out, because charge does not pile up there.
-- **Voltage law (KVL):** voltage rises and drops around any closed loop add to zero, assuming no changing magnetic flux through it.
+- **Current law (KCL, Kirchhoff’s current law):** current into a node equals current out, because charge does not pile up there.
+- **Voltage law (KVL, Kirchhoff’s voltage law):** voltage rises and drops around any closed loop add to zero, assuming no changing magnetic flux through it.
 
 ## Series and parallel
 

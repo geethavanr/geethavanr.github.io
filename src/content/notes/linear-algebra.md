@@ -7,6 +7,8 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [functions](/notes/functions-refresher/).
+
 A matrix is a machine that transforms vectors: it can stretch, rotate, shear or flatten space.
 
 ## Start with vectors
@@ -28,7 +30,7 @@ $$
 \begin{bmatrix}a & b\\ c & d\end{bmatrix}^{-1} = \frac{1}{ad-bc}\begin{bmatrix}d & -b\\ -c & a\end{bmatrix}
 $$
 
-## Vectors and matrices
+## Products and determinants
 
 - **Dot product:** a · b = |a||b| cos θ; zero means perpendicular for nonzero vectors.
 - **Matrix times vector:** a weighted mix of the matrix’s columns.

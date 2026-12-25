@@ -7,11 +7,13 @@ date: 2026-12-25
 draft: false
 ---
 
+**Read first:** [intro circuits](/notes/intro-circuits/).
+
 ## MOSFETs: NMOS and PMOS
 
-A MOSFET is a voltage-controlled switch. The gate voltage decides whether a conducting channel forms between the source and drain. The gate sits on a thin insulating oxide, so ideally no DC current flows into it. The fourth terminal is the body (substrate or well).
+A MOSFET (metal oxide semiconductor field effect transistor) is a voltage-controlled switch. The gate voltage decides whether a conducting channel forms between the source and drain. The gate sits on a thin insulating oxide, so ideally no DC (direct current) current flows into it. The fourth terminal is the body (substrate or well).
 
-|  | NMOS | PMOS |
+|  | NMOS (n-channel MOSFET) | PMOS (p-channel MOSFET) |
 | --- | --- | --- |
 | Source and drain | n-type | p-type |
 | Body | p-type | n-type (often an n-well) |
@@ -49,12 +51,12 @@ In a steady state one transistor is off, so there is no direct path from V\_DD t
 
 ## CMOS logic gates
 
-Every static CMOS gate has a PMOS pull-up network to V\_DD and an NMOS pull-down network to ground. The two are complements, so for any valid input exactly one of them conducts.
+Every static CMOS (complementary metal oxide semiconductor) gate has a PMOS pull-up network to V\_DD and an NMOS pull-down network to ground. The two are complements, so for any valid input exactly one of them conducts.
 
 | Gate | Pull-up (PMOS) | Pull-down (NMOS) | Output is 0 when |
 | --- | --- | --- | --- |
-| NAND | Parallel | Series | A and B are both 1 |
-| NOR | Series | Parallel | A or B is 1 |
+| NAND (NOT AND) | Parallel | Series | A and B are both 1 |
+| NOR (NOT OR) | Series | Parallel | A or B is 1 |
 
 Series in one network means parallel in the other. A single CMOS stage is naturally inverting, so AND is a NAND followed by an inverter.
 
@@ -107,4 +109,4 @@ The charge slowly leaks through several paths:
 
 So a dynamic node has to be rewritten or refreshed before it drifts past the switching threshold. That sets a minimum clock frequency. A static latch avoids this by using feedback to restore the level, at the cost of more transistors.
 
-DRAM relies on the same idea with a dedicated storage capacitor, which is why it needs refreshing. Flash memory traps charge on a well-insulated floating gate (or charge-trap layer) and can keep it for years without power.
+DRAM (dynamic random access memory) relies on the same idea with a dedicated storage capacitor, which is why it needs refreshing. Flash memory traps charge on a well-insulated floating gate (or charge-trap layer) and can keep it for years without power.

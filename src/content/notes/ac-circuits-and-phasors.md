@@ -7,7 +7,9 @@ date: 2026-12-25
 draft: false
 ---
 
-A phasor replaces a sine wave with one complex number, so AC circuits can be solved with algebra.
+**Read first:** [complex numbers](/notes/complex-numbers/), [capacitors and inductors](/notes/capacitors-inductors-transformers/).
+
+A phasor replaces a sine wave with one complex number, so AC (alternating current) circuits can be solved with algebra.
 
 ## From sine wave to phasor
 
@@ -25,7 +27,7 @@ This works for linear circuits in steady state at a single frequency. A derivati
 | Inductor | jωL | Voltage leads current by 90° |
 | Capacitor | 1/(jωC) | Current leads voltage by 90° |
 
-Ohm’s law, KCL and KVL all still work with phasors.
+Ohm’s law, KCL (Kirchhoff’s current law) and KVL (Kirchhoff’s voltage law) all still work with phasors.
 
 ## Worked example: series RC
 
@@ -65,12 +67,12 @@ The conjugate makes the angle of S equal θ_v − θ_i, the angle of the load.
 
 Inductive loads have Q > 0 and capacitive loads Q < 0. Also S = |I_rms|²Z.
 
-**Example (the series RC above):** peak V = 10∠0° V and I = 7.07∠45° mA, so S = ½(10)(7.07∠−45°) mVA = 25 mW − j25 mvar.
+**Example (the series RC (resistor and capacitor) above):** peak V = 10∠0° V and I = 7.07∠45° mA, so S = ½(10)(7.07∠−45°) mVA = 25 mW − j25 mvar.
 
 ## Filters, resonance and power
 
 - An RC low-pass, measured across C, has its cutoff at ω = 1/RC.
-- An ideal LC circuit resonates at ω₀ = 1/√(LC).
+- An ideal LC (inductor and capacitor) circuit resonates at ω₀ = 1/√(LC).
 - Average power is V\_rms I\_rms cos θ, and cos θ is the power factor.
 
 ## Fun fact
