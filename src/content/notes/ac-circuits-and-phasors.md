@@ -39,6 +39,34 @@ The two add as vectors to 10∠0°, even though their magnitudes add to 14.14.
 
 <figure class="diagram"><svg viewBox="0 0 760 370" role="img" aria-label="Resistor and capacitor phasors add to the source" font-size="13"><defs><marker id="ph-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent-2)"></path></marker><marker id="ph-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"></path></marker></defs><text x="24" y="28" font-size="15" font-weight="600" style="fill:var(--text)">Resistor and capacitor phasors add to the source</text><path d="M240 200H560M280 340V60" fill="none" style="stroke:var(--muted)"></path><path d="M400 100L500 200M400 300L500 200" stroke-dasharray="4 4" fill="none" style="stroke:var(--muted)"></path><g transform="translate(20 0)"></g><path d="M300 200H500" stroke-width="2.5" marker-end="url(#ph-i)" style="stroke:var(--text)"></path><path d="M300 200L400 100M300 200L400 300" stroke-width="2.5" marker-end="url(#ph-a)" style="stroke:var(--accent-2)"></path><text x="512" y="190" font-weight="600" style="fill:var(--text)">source 10 V at 0°</text><text x="410" y="92" style="fill:var(--text)">resistor 7.07 V at 45°</text><text x="410" y="318" style="fill:var(--text)">capacitor 7.07 V at -45°</text></svg></figure>
 
+## Complex conjugate and magnitude
+
+The conjugate of z = a + jb is z* = a − jb: same size, opposite angle. Multiplying them gives the magnitude squared:
+
+$$
+zz^* = a^2+b^2 = |z|^2
+$$
+
+## Complex power
+
+With **peak** phasors, divide by 2. With **rms** phasors, do not:
+
+$$
+S = \tfrac12\mathbf{V}\mathbf{I}^* = \mathbf{V}_{rms}\mathbf{I}_{rms}^* = P + jQ
+$$
+
+The conjugate makes the angle of S equal θ_v − θ_i, the angle of the load.
+
+| Part | Meaning | Unit |
+| --- | --- | --- |
+| P, the real part | Average power actually used | W |
+| Q, the imaginary part | Power sloshing into and out of L and C | var |
+| the size of S | Apparent power | VA |
+
+Inductive loads have Q > 0 and capacitive loads Q < 0. Also S = |I_rms|²Z.
+
+**Example (the series RC above):** peak V = 10∠0° V and I = 7.07∠45° mA, so S = ½(10)(7.07∠−45°) mVA = 25 mW − j25 mvar.
+
 ## Filters, resonance and power
 
 - An RC low-pass, measured across C, has its cutoff at ω = 1/RC.
