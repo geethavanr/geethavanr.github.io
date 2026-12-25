@@ -1,7 +1,7 @@
 ---
 title: "VHDL and Verilog"
 topic: "Digital logic"
-order: 8
+order: 9
 summary: "Hardware description languages: what they describe, how they become real circuits, and examples in both."
 date: 2026-12-25
 draft: false

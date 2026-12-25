@@ -1,8 +1,8 @@
 ---
-title: "Adders, multiplexers and decoders"
+title: "Adders, overflow and parity"
 topic: "Digital logic"
 order: 6
-summary: "Half, full and carry ripple adders with K-maps and timing graphs, plus multiplexers and decoders."
+summary: "Half, full and carry ripple adders with K-maps and timing graphs, signed overflow and parity."
 date: 2026-12-25
 draft: false
 ---
@@ -64,23 +64,29 @@ It is simple, but slow for wide numbers, because a carry may have to travel thro
 
 Each step is one carry delay, so the worst-case time grows with the number of bits. A carry lookahead adder computes carries in parallel using generate (AB) and propagate (A XOR B), at the cost of more gates.
 
-## Multiplexer
+## Signed overflow
 
-A multiplexer selects one of its inputs.
+With two's complement numbers, overflow means the true result does not fit in n bits. XOR the carry **into** the top bit with the carry **out** of it:
 
 $$
-Y = \overline{S}D_0 + SD_1
+V = C_n \oplus C_{n-1}
 $$
 
-<figure class="diagram"><svg viewBox="0 0 640 170" role="img" aria-label="Two to one multiplexer"><path d="M270 20L340 45V125L270 150Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M220 55H270M220 115H270M305 138V165M340 85H390" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="212" y="60" text-anchor="end" style="fill:var(--text);font-size:14px">D0</text><text x="212" y="120" text-anchor="end" style="fill:var(--text);font-size:14px">D1</text><text x="318" y="166" text-anchor="start" style="fill:var(--text);font-size:14px">S</text><text x="398" y="90" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><text x="302" y="90" text-anchor="middle" style="fill:var(--text);font-size:14px">MUX</text></svg></figure>
+In 4 bits, 0101 (5) + 0100 (4) = 1001, which reads as −7. Here C3 = 1 and C4 = 0, so V = 1: overflow. For unsigned numbers, the carry out Cn is the overflow instead.
 
-## Decoder
+## Parity
 
-An n-to-2ⁿ decoder turns a binary number into one active line.
+A parity bit is an extra bit used to detect errors.
 
-| A1 A0 | Y3 Y2 Y1 Y0 |
-| --- | --- |
-| 00 | 0001 |
-| 01 | 0010 |
-| 10 | 0100 |
-| 11 | 1000 |
+| Ones in the data | Even parity bit | Odd parity bit |
+| --- | --- | --- |
+| even count | 0 | 1 |
+| odd count | 1 | 0 |
+
+Even parity makes the total number of 1s, data plus parity, even. It is the XOR of all the data bits. Odd parity is its inverse.
+
+<figure class="diagram"><svg viewBox="0 0 640 185" role="img" aria-label="A tree of XOR gates producing the parity of four bits"><text x="62" y="45" text-anchor="end" style="fill:var(--text);font-size:14px">d3 = 1</text><text x="62" y="85" text-anchor="end" style="fill:var(--text);font-size:14px">d2 = 0</text><text x="62" y="125" text-anchor="end" style="fill:var(--text);font-size:14px">d1 = 1</text><text x="62" y="165" text-anchor="end" style="fill:var(--text);font-size:14px">d0 = 1</text><path d="M150 36Q184 36 200 60Q184 84 150 84Q164 60 150 36Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M142 36Q156 60 142 84" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M120 48H148M120 72H148" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M200 60H225" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M150 116Q184 116 200 140Q184 164 150 164Q164 140 150 116Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M142 116Q156 140 142 164" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M120 128H148M120 152H148" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M200 140H225" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M330 76Q364 76 380 100Q364 124 330 124Q344 100 330 76Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M322 76Q336 100 322 124" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M300 88H328M300 112H328" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M380 100H405" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M70 40H105V48H120M70 80H105V72H120M70 120H105V128H120M70 160H105V152H120M225 60H260V88H300M225 140H260V112H300" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="232" y="52" text-anchor="middle" style="fill:var(--muted);font-size:14px">1</text><text x="232" y="132" text-anchor="middle" style="fill:var(--muted);font-size:14px">0</text><text x="415" y="105" text-anchor="start" style="fill:var(--text);font-size:14px">even parity bit = 1</text></svg></figure>
+
+It catches any single flipped bit, or any odd number of them, but misses an even number. It cannot say which bit is wrong.
+
+Next: [multiplexers, decoders and thermometer code](/notes/multiplexers-decoders-and-thermometer-code/).

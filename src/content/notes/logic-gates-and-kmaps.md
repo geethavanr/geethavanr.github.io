@@ -103,4 +103,24 @@ $$
 
 Change the stored bits and the same hardware becomes any two-input function: 0001 is AND, 0111 is OR, 0110 is XOR. An n-input LUT stores 2ⁿ bits. Real FPGAs commonly use 4 to 6 inputs, and chain LUTs for bigger functions. See [VHDL and Verilog](/notes/vhdl-and-verilog/) for how code gets mapped onto them.
 
+## Buffers
+
+A buffer's output equals its input: Y = A. It changes no logic, but it restores a weak signal, can drive a larger load and adds a little delay. In CMOS it is two inverters in a row, 4 transistors.
+
+<figure class="diagram"><svg viewBox="0 0 640 145" role="img" aria-label="Symbols of a buffer and a tri-state buffer"><path d="M110 48L150 70L110 92Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M70 70H110M150 70H190" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="62" y="75" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="198" y="75" text-anchor="start" style="fill:var(--text);font-size:14px">Y = A</text><text x="130" y="130" text-anchor="middle" style="fill:var(--text);font-size:14px">buffer</text><path d="M410 48L450 70L410 92Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M370 70H410M450 70H490M430 59V30H390" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="362" y="75" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="498" y="75" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><text x="382" y="35" text-anchor="end" style="fill:var(--text);font-size:14px">EN</text><text x="430" y="130" text-anchor="middle" style="fill:var(--text);font-size:14px">tri-state buffer</text></svg></figure>
+
+### Tri-state buffers
+
+A tri-state buffer has a third output state, **high impedance (Z)**: it is disconnected from the wire. This lets several devices share one wire, as long as only one is enabled at a time.
+
+| EN | A | Y |
+| --- | --- | --- |
+| 0 | 0 or 1 | Z |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+The CMOS core is a tri-state **inverter**. When EN = 0, both the pull-up and pull-down are cut off. Put an inverter in front to make it a buffer.
+
+<figure class="diagram"><svg viewBox="0 0 640 340" role="img" aria-label="Tri-state inverter with two PMOS and two NMOS in series"><text x="320" y="18" text-anchor="middle" style="fill:var(--text);font-size:14px">VDD</text><path d="M290 24H350M320 24V34" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M320.0 34V52.0H308.0V80.0H320.0V98.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 52.0V80.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="296.0" cy="66.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M291.0 66.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="71" text-anchor="end" style="fill:var(--text);font-size:14px">EN'</text><path d="M320.0 98.0V116.0H308.0V144.0H320.0V162.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 116.0V144.0" style="stroke:var(--text);stroke-width:3;fill:none"/><circle cx="296.0" cy="130.0" r="4.5" style="fill:none;stroke:var(--text);stroke-width:2"/><path d="M291.0 130.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="135" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><path d="M320 162V178M320 170H390" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="398" y="175" text-anchor="start" style="fill:var(--text);font-size:14px">Y</text><path d="M320.0 178V196.0H308.0V224.0H320.0V242.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 196.0V224.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M301.0 210.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="215" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><path d="M320.0 242.0V260.0H308.0V288.0H320.0V306.0" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M301.0 260.0V288.0" style="stroke:var(--text);stroke-width:3;fill:none"/><path d="M301.0 274.0H282.0" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="278" y="279" text-anchor="end" style="fill:var(--text);font-size:14px">EN</text><path d="M320 306V316M302 316H338M308 323H332M314 330H326" style="stroke:var(--text);stroke-width:2;fill:none"/></svg></figure>
+
 NAND and NOR are **universal**: any logic function can be built from only one of them. Next: [CMOS circuits from K-maps](/notes/cmos-circuits-from-kmaps/).

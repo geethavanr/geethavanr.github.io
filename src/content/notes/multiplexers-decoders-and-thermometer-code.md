@@ -1,0 +1,88 @@
+---
+title: "Multiplexers, decoders and thermometer code"
+topic: "Digital logic"
+order: 7
+summary: "Multiplexers and Shannon's theorem, demultiplexers, decoders, encoders and thermometer code."
+date: 2026-12-25
+draft: false
+---
+
+**Read first:** [logic gates and K-maps](/notes/logic-gates-and-kmaps/). The [multiplexer](/notes/logic-gates-and-kmaps/) circuit and CMOS version are there.
+
+## Multiplexers
+
+A 2ⁿ-to-1 multiplexer has n select lines and passes one of its 2ⁿ inputs to the output.
+
+$$
+Y = \overline{S_1}\,\overline{S_0}D_0 + \overline{S_1}S_0D_1 + S_1\overline{S_0}D_2 + S_1S_0D_3
+$$
+
+## Shannon's expansion theorem
+
+Any function can be split around one variable:
+
+$$
+F = \overline{x}\,F(x{=}0) + x\,F(x{=}1)
+$$
+
+That is exactly a multiplexer with x as the select. Apply it again on each side, and any function becomes a tree of multiplexers, which is why lookup tables work.
+
+**Example:** F = AB + B'C. Setting B = 0 gives C, and setting B = 1 gives A:
+
+<figure class="diagram"><svg viewBox="0 0 640 190" role="img" aria-label="F built with one multiplexer selected by B"><path d="M280 30L350 60V130L280 160Z" style="stroke:var(--text);stroke-width:2;fill:none"/><path d="M220 65H280M220 125H280M315 145V175M350 95H410" style="stroke:var(--text);stroke-width:2;fill:none"/><text x="212" y="70" text-anchor="end" style="fill:var(--text);font-size:14px">C</text><text x="212" y="130" text-anchor="end" style="fill:var(--text);font-size:14px">A</text><text x="325" y="180" text-anchor="start" style="fill:var(--text);font-size:14px">B</text><text x="418" y="100" text-anchor="start" style="fill:var(--text);font-size:14px">F</text><text x="315" y="100" text-anchor="middle" style="fill:var(--text);font-size:14px">MUX</text></svg></figure>
+
+## Demultiplexer
+
+The reverse of a multiplexer: one data input goes to whichever output the select picks.
+
+$$
+Y_0 = \overline{S}D \qquad Y_1 = SD
+$$
+
+## Decoder
+
+n inputs drive 2ⁿ outputs, with exactly one active. Each output is a minterm of the inputs.
+
+| A1 A0 | Y3 Y2 Y1 Y0 |
+| --- | --- |
+| 00 | 0001 |
+| 01 | 0010 |
+| 10 | 0100 |
+| 11 | 1000 |
+
+They are used to select memory rows. A decoder with an enable input is also a demultiplexer.
+
+## Encoder
+
+The reverse of a decoder: 2ⁿ input lines become an n-bit number. For 4 inputs with exactly one active:
+
+$$
+A_1 = D_2 + D_3 \qquad A_0 = D_1 + D_3
+$$
+
+A **priority encoder** allows several active inputs, reports the highest one, and adds a "valid" output so that no input can be told apart from input 0.
+
+## Thermometer code
+
+A thermometer decoder turns an n-bit binary number into 2ⁿ − 1 lines, and turns on as many lines as the value.
+
+| Binary B1 B0 | T2 T1 T0 |
+| --- | --- |
+| 00 | 000 |
+| 01 | 001 |
+| 10 | 011 |
+| 11 | 111 |
+
+$$
+T_0 = B_1 + B_0 \qquad T_1 = B_1 \qquad T_2 = B_1B_0
+$$
+
+<figure class="diagram"><svg viewBox="0 0 640 200" role="img" aria-label="Thermometer code filling up one segment per count"><rect x="120" y="110" width="50" height="32" style="fill:none;stroke:var(--muted);stroke-width:2"/><rect x="120" y="74" width="50" height="32" style="fill:none;stroke:var(--muted);stroke-width:2"/><rect x="120" y="38" width="50" height="32" style="fill:none;stroke:var(--muted);stroke-width:2"/><text x="145" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px">0 = 00</text><text x="145" y="190" text-anchor="middle" style="fill:var(--muted);font-size:14px">000</text><rect x="240" y="110" width="50" height="32" style="fill:var(--accent-2);stroke:var(--muted);stroke-width:2"/><rect x="240" y="74" width="50" height="32" style="fill:none;stroke:var(--muted);stroke-width:2"/><rect x="240" y="38" width="50" height="32" style="fill:none;stroke:var(--muted);stroke-width:2"/><text x="265" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px">1 = 01</text><text x="265" y="190" text-anchor="middle" style="fill:var(--muted);font-size:14px">001</text><rect x="360" y="110" width="50" height="32" style="fill:var(--accent-2);stroke:var(--muted);stroke-width:2"/><rect x="360" y="74" width="50" height="32" style="fill:var(--accent-2);stroke:var(--muted);stroke-width:2"/><rect x="360" y="38" width="50" height="32" style="fill:none;stroke:var(--muted);stroke-width:2"/><text x="385" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px">2 = 10</text><text x="385" y="190" text-anchor="middle" style="fill:var(--muted);font-size:14px">011</text><rect x="480" y="110" width="50" height="32" style="fill:var(--accent-2);stroke:var(--muted);stroke-width:2"/><rect x="480" y="74" width="50" height="32" style="fill:var(--accent-2);stroke:var(--muted);stroke-width:2"/><rect x="480" y="38" width="50" height="32" style="fill:var(--accent-2);stroke:var(--muted);stroke-width:2"/><text x="505" y="170" text-anchor="middle" style="fill:var(--text);font-size:14px">3 = 11</text><text x="505" y="190" text-anchor="middle" style="fill:var(--muted);font-size:14px">111</text></svg></figure>
+
+**Why it is used so often:** going up by one switches on exactly one more line. In binary, 011 to 100 flips three bits at once, and if they do not switch together the output can briefly jump to a wrong value. Thermometer control of equal-sized units avoids that and always moves in the right direction. It suits digital-to-analog converters, adjustable driver strength and switched capacitor banks.
+
+The cost is wiring, which doubles with every extra bit. So designs often use thermometer code for the upper bits and binary for the lower ones.
+
+## Fun fact
+
+The name comes from a thermometer: the filled column rises one mark at a time, with no gaps.
