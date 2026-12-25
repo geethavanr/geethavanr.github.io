@@ -1,7 +1,7 @@
 ---
 title: "VHDL and Verilog"
 topic: "Digital logic"
-order: 9
+order: 10
 summary: "Hardware description languages: what they describe, how they become real circuits, and examples in both."
 date: 2026-12-25
 draft: false
@@ -21,6 +21,43 @@ VHDL and Verilog describe **hardware**, not a list of steps for a processor. Sep
 4. **Timing analysis:** check that every path meets setup and hold.
 
 An FPGA builds logic from small lookup tables, which are tiny programmable truth tables, plus flip-flops and programmable wiring.
+
+## Introduction to CAD tools
+
+Computer aided design tools turn a design into working hardware. Common ones are Intel Quartus Prime and AMD Vivado for FPGAs, with ModelSim or GHDL for simulation.
+
+| Stage | What happens |
+| --- | --- |
+| Design entry | Write HDL or draw a schematic |
+| Functional simulation | Check the logic, ignoring delays |
+| Synthesis | Turn it into lookup tables and flip-flops |
+| Fitting (place and route) | Assign them to places on the chip |
+| Timing analysis | Check the delays against the clock |
+| Programming | Load the design onto the board |
+
+## Introduction to VHDL
+
+Every design has an **entity**, which lists its inputs and outputs, and an **architecture**, which says what is inside.
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity mux2 is                        -- the ports: what connects outside
+    port (d0, d1, s : in  std_logic;
+          y         : out std_logic);
+end entity;
+
+architecture rtl of mux2 is           -- the inside
+begin
+    y <= (not s and d0) or (s and d1);
+end architecture;
+```
+
+- `std_logic` is a single bit; `std_logic_vector(3 downto 0)` is four bits.
+- `<=` assigns a signal.
+- `signal` declares an internal wire, before `begin`.
+- `and`, `or` and `not` are built in. Use brackets when mixing them.
 
 ## Full adder in Verilog
 

@@ -1,7 +1,7 @@
 ---
 title: "Multiplexers, decoders and thermometer code"
 topic: "Digital logic"
-order: 7
+order: 8
 summary: "Multiplexers and Shannon's theorem, demultiplexers, decoders, encoders and thermometer code."
 date: 2026-12-25
 draft: false

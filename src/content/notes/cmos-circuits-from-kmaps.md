@@ -1,7 +1,7 @@
 ---
 title: "CMOS circuits from K-maps"
 topic: "Digital logic"
-order: 4
+order: 5
 summary: "How to turn a truth table, K-map or Boolean expression into PMOS and NMOS transistors."
 date: 2026-12-25
 draft: false

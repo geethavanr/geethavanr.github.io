@@ -1,7 +1,7 @@
 ---
 title: "Adders, overflow and parity"
 topic: "Digital logic"
-order: 6
+order: 7
 summary: "Half, full and carry ripple adders with K-maps and timing graphs, signed overflow and parity."
 date: 2026-12-25
 draft: false

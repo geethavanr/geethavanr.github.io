@@ -1,7 +1,7 @@
 ---
 title: "Timing diagrams, K-maps and circuits: practice"
 topic: "Digital logic"
-order: 5
+order: 6
 summary: "How to go from a timing diagram to a circuit and back, with a full worked K-map and CMOS question."
 date: 2026-12-25
 draft: false
