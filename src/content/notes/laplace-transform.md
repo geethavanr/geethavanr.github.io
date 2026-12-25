@@ -43,6 +43,52 @@ $$
 
 Inverting each term gives V(1 - e^(-t/RC)).
 
+## Why it is useful for circuits
+
+DC analysis has no time dependence. Transient analysis needs differential equations, and more independent capacitors and inductors raise the order. Laplace handles a linear circuit with constant component values at **any order**, and builds the initial conditions in. It does not solve every differential equation: nonlinear or time-varying ones generally need other methods.
+
+For the nth derivative:
+
+$$
+\mathcal{L}\{f^{(n)}\} = s^nF(s) - s^{n-1}f(0) - s^{n-2}f'(0) - \cdots - f^{(n-1)}(0)
+$$
+
+## Circuits in the s-domain
+
+Transforming i = C dv/dt and v = L di/dt gives circuit models:
+
+| Part | Impedance | Initial condition, as a series voltage source |
+| --- | --- | --- |
+| R | R | none |
+| L | sL | L i(0), aiding the current |
+| C | 1/(sC) | v(0)/s, keeping the capacitor's polarity |
+
+Then use the DC tools: KVL, KCL, dividers, node analysis.
+
+## Steps
+
+1. Find the capacitor voltages and inductor currents at the start.
+2. Redraw the circuit in the s-domain.
+3. Solve for the unknown with algebra.
+4. Split it into partial fractions.
+5. Invert each term using the table.
+
+## Worked example: series RLC
+
+R = 5 Ω, L = 1 H, C = 0.25 F, 10 V switched on, nothing stored. Divide the voltage across the capacitor:
+
+$$
+V_c(s) = \frac{10}{s}\cdot\frac{4/s}{5+s+4/s} = \frac{40}{s(s+1)(s+4)}
+$$
+
+$$
+V_c(s) = \frac{10}{s} - \frac{40/3}{s+1} + \frac{10/3}{s+4}
+$$
+
+$$
+v(t) = 10 - \tfrac{40}{3}e^{-t} + \tfrac{10}{3}e^{-4t}
+$$
+
 ## Poles and stability
 
 Poles are where a transfer function’s denominator is zero. A causal system with a rational transfer function is stable when every pole is in the left half-plane.

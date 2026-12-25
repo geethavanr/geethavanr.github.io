@@ -20,6 +20,16 @@ A signal is made of frequencies. A filter lets some of them through and weakens 
 
 The **cutoff frequency** is where the gain is 3 dB below the passband, which is half the power.
 
+## Bandwidth means frequencies here
+
+In everyday networking, bandwidth usually means how fast data moves. In circuits and signals it means the **range of frequencies** a circuit passes, measured in hertz, usually between the two −3 dB points:
+
+$$
+BW = f_{high} - f_{low}
+$$
+
+The two meanings are related: a channel with a wider frequency range can carry more data.
+
 ## Why they work
 
 A capacitor's impedance is 1/(jωC): huge at low frequency and small at high frequency. An inductor's is jωL, the opposite. A filter is a voltage divider whose ratio therefore depends on frequency.
