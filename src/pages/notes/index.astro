@@ -8,7 +8,7 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft))
 // Group notes by their "topic" field: { "Digital logic": [note, note], ... }
 const byTopic = Object.groupBy(notes, (n) => n.data.topic);
 // Tracks in reading order; any new topic is listed after these.
-const tracks = ['Introductory calculus', 'Introduction to programming', 'Linear algebra', 'Advanced calculus', 'Circuits', 'Signals', 'Digital logic'];
+const tracks = ['Introductory calculus', 'Introduction to programming', 'Physics: mechanics', 'Linear algebra', 'Advanced calculus', 'Circuits', 'Signals', 'Digital logic'];
 const rank = (t: string) => (tracks.indexOf(t) + 1) || tracks.length + 1;
 const topics = Object.keys(byTopic).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 ---
