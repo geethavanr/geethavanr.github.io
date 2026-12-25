@@ -1,7 +1,7 @@
 ---
 title: "RMS values"
 topic: "Circuits"
-order: 5
+order: 7
 summary: "Root mean square: the DC value that would deliver the same average power to a resistor."
 date: 2026-12-25
 draft: false

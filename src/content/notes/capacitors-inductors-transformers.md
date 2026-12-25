@@ -4,7 +4,7 @@ topic: "Circuits"
 summary: "A capacitor resists sudden changes in voltage, and an inductor resists sudden changes in current."
 date: 2026-12-25
 draft: false
-order: 4
+order: 6
 ---
 
 **Read first:** [electric and magnetic fields](/notes/electric-and-magnetic-fields/), [differential equations](/notes/differential-equations/).
